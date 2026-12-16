@@ -1,0 +1,268 @@
+/* The Runs section (view-home.js, view-stats.js): the character strip both tabs share, then
+   History's Progress chart, the paged run list and its side column. Filters, numbers and
+   character icons come from the kit (kit.css). */
+
+/* ---- The character strip ---- */
+/* Every run first and a little wider, then each character as its select-screen portrait fading
+   into the page, its win rate in its own colour and its last ten runs underneath. The picked one
+   carries a gold line; the others step back. No tile edges: the art and the space do it. */
+.runs-strip { display: grid; grid-template-columns: 1.25fr repeat(6, minmax(0, 1fr)); gap: 8px; }
+.runs-all, .runs-char {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; min-width: 0; min-height: 176px;
+  padding: 0 12px 16px; overflow: hidden; isolation: isolate; transition: opacity var(--fast);
+}
+.runs-char::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; background: var(--portrait) var(--focus, 85%) 20% / cover no-repeat;
+  -webkit-mask: linear-gradient(180deg, #000 30%, transparent 96%); mask: linear-gradient(180deg, #000 30%, transparent 96%);
+  transition: transform .35s ease;
+}
+/* The select-screen art puts each character right of centre: keep their face in the narrow tile. */
+.runs-char.c-ironclad { --focus: 88%; }
+.runs-char.c-defect { --focus: 100%; }
+.runs-char.c-regent, .runs-char.c-necrobinder { --focus: 95%; }
+.runs-char.c-silent, .runs-char.c-fool { --focus: 80%; }
+a.runs-char:hover::before { transform: scale(1.04); }
+.runs-strip > :is(.is-off, .runs-all:not(.is-on)) { opacity: .5; }
+.runs-strip > :is(.is-off, .runs-all:not(.is-on)):hover { opacity: 1; }
+.runs-strip > .is-on::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; border-radius: var(--r-pill); background: var(--gold); }
+.runs-char.is-none::before { filter: grayscale(.9) brightness(.5); }
+.runs-char.is-none .runs-rate { color: var(--ink-4); }
+.runs-rate { font: 700 var(--title-lg)/1 var(--display); color: var(--c, var(--ink)); font-variant-numeric: tabular-nums; text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
+.runs-all > .runs-rate { font-size: var(--title-2xl); color: var(--gold); }
+.runs-all:hover > .runs-rate { color: var(--gold-hover); }
+.runs-record { color: var(--ink-3); font-size: var(--text-sm); line-height: 1.35; font-variant-numeric: tabular-nums; }
+.runs-record > b { color: var(--ink); font-weight: 600; white-space: nowrap; }
+/* The name on its own line over "6 of 21", once the record is written as b + span (no " · "),
+   so a narrow tile never breaks the count in two. */
+.runs-record > b:has(+ span) { display: block; }
+.runs-strip .outcomes { height: 6px; margin-top: 4px; }
+
+/* ---- Progress ---- */
+/* The last ten runs' win rate as a gold line over a gold wash, the all-time rate dashed across,
+   and every run under it as one mark in how it ended. */
+.trend-chart { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding-left: 40px; }
+.trend-plot { position: relative; height: 170px; margin-top: 8px; cursor: pointer; }
+.trend-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.trend-grid { stroke: var(--line-soft); stroke-width: 1; }
+.trend-avg { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 4 4; }
+/* Gold at the line, clear at the baseline (the chart's #trend-fill); .4 keeps it a wash under the line. */
+.trend-area { fill: url(#trend-fill); opacity: .4; }
+.trend-line { fill: none; stroke: var(--gold); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.trend-y { position: absolute; left: -40px; transform: translateY(-50%); color: var(--ink-3); font-size: var(--text-2xs); font-variant-numeric: tabular-nums; }
+/* Where the line is now. */
+.trend-end {
+  position: absolute; width: 10px; height: 10px; transform: translate(-50%, -50%); border-radius: 50%;
+  background: var(--gold); box-shadow: 0 0 0 4px var(--gold-soft);
+}
+.trend-cross { position: absolute; top: 0; bottom: 0; width: 1px; transform: translateX(-50%); background: var(--line-strong); pointer-events: none; }
+.trend-dot {
+  position: absolute; z-index: 1; width: 10px; height: 10px; transform: translate(-50%, -50%); border-radius: 50%;
+  background: var(--gold); box-shadow: 0 0 0 2px var(--bg); pointer-events: none;
+}
+.trend-tip {
+  position: absolute; top: -8px; z-index: 2; display: flex; flex-direction: column; padding: 6px 12px; transform: translate(10px, 0);
+  border-radius: var(--r-sm); border: 1px solid var(--float-line); background: var(--float); box-shadow: var(--shadow-2);
+  white-space: nowrap; pointer-events: none;
+}
+.trend-tip.is-flip { transform: translate(calc(-100% - 10px), 0); }
+.trend-tip b { font: 700 var(--title-xs)/1.2 var(--display); }
+.trend-tip span { color: var(--ink-3); font-size: var(--text-xs); }
+/* A hundred runs and more: the marks may be thinner than the kit's 2px floor, but never push the page wide. */
+.trend-chart > .outcomes { gap: 1px; }
+.trend-chart > .outcomes > i { min-width: 0; transition: transform .1s; }
+.trend-chart > .outcomes > i.is-lit { transform: scaleY(1.5); }
+.trend-x { display: flex; justify-content: space-between; color: var(--ink-3); font-size: var(--text-2xs); font-variant-numeric: tabular-nums; }
+.sp-keys { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--ink-3); font-size: var(--text-xs); }
+.sp-key { display: inline-flex; align-items: center; gap: 6px; }
+.sp-key i { width: 8px; height: 8px; border-radius: var(--r-2xs); background: var(--bad); }
+.sp-key i.is-win { background: var(--good); }
+.sp-key i.is-boss { background: var(--warn); }
+#progress > .sp-keys { padding-left: 40px; }
+
+/* ---- Run list ---- */
+/* Result choices take the tone of the result they filter. */
+.seg-item.tone-win { --sc: var(--good); }
+.seg-item.tone-boss { --sc: var(--warn); }
+.seg-item.tone-loss { --sc: var(--bad-ink); }
+#runs-list { scroll-margin-top: calc(var(--topbar-h) + 12px); }
+
+/* Each run is a banner over the scene it ended in: the character on the left, the foe that
+   ended it on the right, standing in its arena. The scene stays faint behind the text and
+   comes up on the right, so every row reads first and looks like where it happened second.
+   Fixed columns, so bars, foes and floors line up down the page. */
+.run-list { display: flex; flex-direction: column; gap: 8px; }
+.run-row {
+  position: relative; display: grid; grid-template-columns: 60px minmax(0, 1fr) minmax(160px, 240px) 264px 52px 16px; align-items: center; gap: 20px;
+  min-height: 84px; padding: 6px 16px 6px 12px; border-radius: var(--r-lg); border: 1px solid var(--line-soft); overflow: hidden; isolation: isolate;
+  background: var(--sunk); transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+.run-row::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--scene, none) 70% 40% / cover no-repeat; opacity: .5; transition: transform .35s ease, opacity .2s; }
+.run-row::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(18, 23, 42, .98) 0%, rgba(18, 23, 42, .93) 42%, rgba(18, 23, 42, .45) 100%),
+    linear-gradient(90deg, color-mix(in srgb, var(--c) 20%, transparent), transparent 26%);
+}
+.run-row:hover { border-color: var(--gold-line); transform: var(--lift); box-shadow: var(--shadow-2); }
+.run-row:hover::before { transform: scale(1.03); opacity: .7; }
+.run-row-art { width: 60px; height: 68px; }
+.run-row-char, .run-row-foe-art { display: block; width: 100%; height: 100%; object-fit: contain; filter: var(--art-drop); }
+.run-row-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.run-row-when { color: var(--ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.run-row-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+/* What ended the run: its name right against its picture, one frame, so the eye lands once. */
+.run-row-foe { display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-width: 0; }
+.run-row-foe-name {
+  min-width: 0; font: 700 var(--title-sm)/1.2 var(--display); text-align: right;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.run-row-foe-name .icon { margin-right: 6px; vertical-align: -2px; color: var(--ink-3); }
+.run-row-foe-pic { flex: none; width: 76px; height: 68px; display: grid; place-items: center; }
+/* An event is a painting, not a figure: crop it into a small frame. */
+.run-row-foe.is-event .run-row-foe-art { height: 52px; object-fit: cover; border-radius: var(--r-md); box-shadow: 0 0 0 1px var(--line), var(--shadow-2); filter: none; }
+/* A compact row has no bars, so its end shows as an icon and a name. */
+.run-row-end { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.run-row-end .icon { color: var(--ink-3); }
+.run-row-end.is-medal .icon { color: var(--gold); }
+.run-row-end.is-skull .icon { color: var(--bad-ink); }
+.run-row.is-boss .run-row-end.is-skull .icon { color: var(--warn); }
+.run-row-end b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.run-row-floor { display: flex; flex-direction: column; align-items: center; }
+.run-row-floor b { font: 700 var(--title-lg)/1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.run-row-floor span { margin-top: 2px; color: var(--ink-3); font-size: var(--text-2xs); text-transform: uppercase; letter-spacing: var(--label-track); }
+.run-row-go { color: var(--ink-3); transition: transform .12s, color .12s; }
+.run-row:hover .run-row-go { color: var(--gold); transform: translateX(3px); }
+/* In a detail page's side column (runRow compact): rows on a hairline, not banners. The figure,
+   when, what ended it and the floor; the end mark's colour already says how it went. */
+.run-list.is-compact { gap: 0; }
+.run-row.is-compact {
+  grid-template-columns: 36px minmax(0, 1fr) auto; grid-template-areas: 'art main floor'; gap: 12px;
+  min-height: 52px; padding: 6px 0; border: 0; border-top: 1px solid var(--line-soft); border-radius: 0; overflow: visible; background: none;
+}
+.run-row.is-compact:first-child { border-top: 0; }
+.run-row.is-compact::before, .run-row.is-compact::after { content: none; }
+.run-row.is-compact:hover { border-color: var(--line-soft); transform: none; box-shadow: none; }
+.run-row.is-compact > .run-row-art { grid-area: art; width: 36px; height: 40px; }
+.run-row.is-compact > .run-row-main { grid-area: main; gap: 2px; }
+.run-row.is-compact > .run-row-floor { grid-area: floor; }
+.run-row.is-compact .run-row-when { color: var(--ink-3); font-size: var(--text-xs); }
+.run-row.is-compact .run-row-end b { font: 700 var(--title-xs)/1.25 var(--display); transition: color var(--fast); }
+.run-row.is-compact:hover .run-row-end b { color: var(--gold-hover); }
+.run-row.is-compact .run-row-floor b { font-size: var(--title-sm); }
+
+/* How far the run got: Act 1, 2 and 3 as three bars in a row, filled in the run's result colour. */
+.climb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.climb-act { height: 6px; border-radius: var(--r-pill); background: rgba(143, 148, 168, .2); }
+.climb-act i { display: block; height: 100%; border-radius: var(--r-pill); background: var(--bad); }
+.climb.is-win .climb-act i { background: var(--good); }
+.climb.is-boss .climb-act i { background: var(--warn); }
+/* With glances (act-glance.js): each bar can be pointed at past its thin line, across to the
+   middle of the gap, and the act pointed at thickens while the other two step back. */
+.climb.is-live .climb-act { position: relative; transition: opacity var(--fast), transform var(--fast); }
+.climb.is-live .climb-act::before { content: ''; position: absolute; inset: -8px -3px; }
+.climb.is-live:hover .climb-act:not(:hover) { opacity: .35; }
+.climb.is-live .climb-act:hover { transform: scaleY(1.67); }
+
+/* An act bar's glance (act-glance.js): the act's name over its HP line and map icons, as the run
+   page draws them. The line runs edge to edge, so the pop-over is one frame around one picture. */
+.act-glance {
+  width: 360px; max-width: calc(100vw - 16px); padding: 12px 12px 4px; overflow: hidden; border-radius: var(--r-md);
+  background: var(--float); border: 1px solid var(--float-line); box-shadow: var(--shadow-2);
+}
+.act-glance .act-line { margin: 0 -12px; }
+.act-glance .act-panel { border-radius: 0; }
+.act-glance.is-unreached { padding-bottom: 0; }
+.act-glance.is-unreached .run-act-head { opacity: .5; }
+
+.pagination { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+/* Page numbers are choices: the current one is raised, like a picked segment. */
+.page-btn {
+  min-width: var(--h-md); height: var(--h-md); padding: 0 8px; display: inline-grid; place-items: center; border-radius: var(--r-sm);
+  color: var(--ink-2); font-size: var(--text-md); font-weight: 600; font-variant-numeric: tabular-nums; transition: background-color var(--fast), color var(--fast);
+}
+a.page-btn:hover { background: var(--surface-2); color: var(--ink); }
+.page-btn[aria-current='page'] { background: var(--surface-3); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink); }
+.page-btn.is-off { opacity: .35; }
+.page-gap { padding: 0 4px; color: var(--ink-3); }
+
+/* ---- The side: how far runs get ---- */
+/* A bar per stage on one scale, its share of all runs beside it. Each bar is split by how its
+   runs went on: the part that reached the next stage, then in the outcome colours the part that
+   ended before it (red), or at the boss the wins (green) and the losses (amber). One grid, each
+   row a subgrid of it so the whole row takes the tap, and every bar starts in one place. */
+.funnel { display: grid; grid-template-columns: max-content minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; }
+.funnel-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+.funnel-label { color: var(--ink-2); font-size: var(--text-sm); }
+.funnel-bar { display: flex; height: 10px; border-radius: var(--r-pill); background: var(--surface-3); overflow: hidden; }
+.funnel-bar > i { flex: none; width: var(--w); height: 100%; background: var(--meter); }
+.funnel-bar > .is-early { background: var(--bad); }
+.funnel-bar > .is-boss { background: var(--warn); }
+.funnel-bar > .is-win { background: var(--good); }
+.funnel-n { min-width: 56px; text-align: right; font-variant-numeric: tabular-nums; }
+.funnel-n > b { font: 700 var(--title-xs)/1 var(--display); }
+
+/* ---- The side: what losing decks lacked ---- */
+/* Each need as its dot and name, a bar in its colour, and how many losses were short on it.
+   A row opens that need on Discoveries. */
+.need-rows { display: flex; flex-direction: column; }
+.need-row { display: grid; grid-template-columns: 10px minmax(0, 1fr) minmax(64px, 112px) auto; align-items: center; gap: 12px; min-height: 32px; }
+.need-row > .test-dot { width: 10px; height: 10px; background: var(--t); }
+/* The need's colour sits on its dot; the bar beside it borrows it. */
+.need-row:has(> .t-fd) { --t: var(--test-fd); }
+.need-row:has(> .t-fb) { --t: var(--test-fb); }
+.need-row:has(> .t-sd) { --t: var(--test-sd); }
+.need-row:has(> .t-sb) { --t: var(--test-sb); }
+.need-row:has(> .t-mo) { --t: var(--test-mo); }
+.need-name { color: var(--ink-2); font-size: var(--text-sm); transition: color var(--fast); }
+.need-track { height: 6px; border-radius: var(--r-pill); background: var(--surface-3); overflow: hidden; }
+.need-track i { display: block; height: 100%; border-radius: var(--r-pill); background: var(--t); }
+.need-n { color: var(--ink-3); font-size: var(--text-xs); font-weight: 600; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+a.need-row:hover .need-name { color: var(--gold-hover); }
+
+/* ---- The side: wins against losses ---- */
+/* Each yardstick a dumbbell: the losses' average at one end, the wins' at the other. */
+.diff-rows { display: flex; flex-direction: column; gap: 12px; }
+.diff-row { display: grid; grid-template-columns: minmax(96px, 136px) minmax(0, 1fr) 64px; align-items: center; gap: 12px; }
+.diff-name { color: var(--ink-2); font-size: var(--text-sm); }
+.diff-track { position: relative; height: 12px; background: linear-gradient(var(--line-soft), var(--line-soft)) 0 50% / 100% 2px no-repeat; }
+.diff-span { position: absolute; top: 50%; height: 2px; transform: translateY(-50%); background: var(--line-strong); }
+.diff-dot { position: absolute; top: 50%; width: 10px; height: 10px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--bad); box-shadow: 0 0 0 2px var(--bg); }
+.diff-dot.is-win { background: var(--good); }
+.diff-vals { display: flex; justify-content: flex-end; gap: 8px; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.diff-vals b { color: var(--good-ink); font-weight: 600; }
+.diff-vals span { color: var(--ink-3); }
+
+
+@media (max-width: 720px) {
+  /* The strip scrolls sideways, edge to edge, Every run first. */
+  .runs-strip {
+    grid-template-columns: 144px; grid-auto-flow: column; grid-auto-columns: 136px; overflow-x: auto; scroll-snap-type: x proximity;
+    margin: 0 calc(-1 * var(--page-x)); padding: 0 var(--page-x); scroll-padding: 0 var(--page-x); scrollbar-width: none;
+  }
+  .runs-strip > * { min-height: 148px; padding: 0 8px 16px; scroll-snap-align: start; }
+  .runs-strip > .is-on::after { left: 8px; right: 8px; }
+  .runs-record { font-size: var(--text-xs); }
+  .runs-all > .runs-rate { font-size: var(--title-xl); }
+  .runs-rate { font-size: var(--title-md); }
+
+  .trend-plot { height: 140px; }
+
+  /* The foe's name moves under the date, still beside its picture. */
+  .run-row {
+    grid-template-columns: 48px minmax(0, 1fr) 56px 36px; grid-template-areas: 'art main foe floor' 'art name foe floor' 'art climb foe floor';
+    gap: 4px 12px; padding: 8px 12px 8px 8px;
+  }
+  .run-row-art { grid-area: art; width: 48px; height: 56px; }
+  .run-row-main { grid-area: main; }
+  .run-row-climb { grid-area: climb; margin-top: 4px; }
+  .run-row-foe { display: contents; }
+  .run-row-foe-name { grid-area: name; text-align: left; -webkit-line-clamp: 1; }
+  .run-row-foe-pic { grid-area: foe; width: 56px; height: 56px; }
+  .run-row-floor { grid-area: floor; }
+  .run-row-floor b { font-size: var(--title-md); }
+  .run-row-go { display: none; }
+
+  .diff-row { grid-template-columns: minmax(0, 1fr) 64px; grid-template-areas: 'name vals' 'track track'; gap: 4px 12px; }
+  .diff-name { grid-area: name; }
+  .diff-vals { grid-area: vals; }
+  .diff-track { grid-area: track; }
+}

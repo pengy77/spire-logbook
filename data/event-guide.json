@@ -1,0 +1,3060 @@
+{
+ "about": "How each event's choices work, written by hand from the game's code (v0.115.0): its steps, how the game draws the options on each, and what each option does. Option ids are the game's, as run files record them in a choice's key (EVENT.pages.PAGE.options.OPTION.title), or for an Ancient the relic's id. A step is { page, label, draw, options } or, for options that sit side by side (each after a different earlier pick or roll), { label, draw, branches: [{ page, label, chance, draw, options }] }. page '*' matches the option on any page (a loop). An option: id, name (an Ancient's relic takes the catalog's), chance (to be offered, 0-1; none = always), chanceNote, card (an image in media/cards) or relic, text, hp, maxHp, gold (a number or [min, max]), adds (card ids added to your deck), only (a sentence: when it can show at all), needs (a sentence: when it isn't greyed out), roll (a name in rolls, or { of, times }: relic, potion, card), outcomes ([{ label, p }], a random result), table ({ cols, rows }), fight (an encounter id), keys (more PAGE.OPTION keys that count as this one). Text may use the game's colour tags.",
+ "rolls": {
+  "relic": {
+   "label": "Relic",
+   "odds": [
+    {
+     "label": "Common",
+     "p": 0.5,
+     "tone": "common"
+    },
+    {
+     "label": "Uncommon",
+     "p": 0.33,
+     "tone": "uncommon"
+    },
+    {
+     "label": "Rare",
+     "p": 0.17,
+     "tone": "rare"
+    }
+   ],
+   "note": "Then the next relic of that rarity in your run's shuffled relic pile. A rarity that's run out moves up one."
+  },
+  "potion": {
+   "label": "Potion",
+   "odds": [
+    {
+     "label": "Common",
+     "p": 0.65,
+     "tone": "common"
+    },
+    {
+     "label": "Uncommon",
+     "p": 0.25,
+     "tone": "uncommon"
+    },
+    {
+     "label": "Rare",
+     "p": 0.1,
+     "tone": "rare"
+    }
+   ],
+   "note": "A random potion of that rarity."
+  },
+  "card": {
+   "label": "Card",
+   "odds": [
+    {
+     "label": "Common",
+     "p": 0.6151,
+     "tone": "common"
+    },
+    {
+     "label": "Uncommon",
+     "p": 0.37,
+     "tone": "uncommon"
+    },
+    {
+     "label": "Rare",
+     "p": 0.0149,
+     "tone": "rare"
+    }
+   ],
+   "note": "Each card of a card reward, at Ascension 10: from your character's cards, with no pity bonus."
+  }
+ },
+ "events": {
+  "NEOW": {
+   "from": "Neow.cs",
+   "offers": "relic",
+   "note": "Odds for a single-player run with all 6 characters unlocked.",
+   "steps": [
+    {
+     "label": "Relics",
+     "draw": "Three: two blessings, then a drawback",
+     "branches": [
+      {
+       "label": "Blessings",
+       "draw": "2 of these, at random",
+       "options": [
+        {
+         "id": "BOOMING_CONCH",
+         "chance": 0.131,
+         "text": "In Elite fights: draw 2 extra cards and gain 1 Energy at the start."
+        },
+        {
+         "id": "FISHING_ROD",
+         "chance": 0.131,
+         "text": "Every 3 normal fights, Upgrade a random card in your deck."
+        },
+        {
+         "id": "KALEIDOSCOPE",
+         "chance": 0.131,
+         "text": "Get 2 card rewards made of other characters' cards.",
+         "only": "Only if all 6 characters are unlocked"
+        },
+        {
+         "id": "LEAD_PAPERWEIGHT",
+         "chance": 0.131,
+         "text": "Choose 1 of 2 Colorless cards to add to your deck."
+        },
+        {
+         "id": "NEOWS_TORMENT",
+         "chance": 0.131,
+         "text": "Add Neow's Fury (deal 10; put up to 2 cards from discard into hand)."
+        },
+        {
+         "id": "SCROLL_BOXES",
+         "chance": 0.131,
+         "text": "Choose 1 of 2 packs (2 Commons + 1 Uncommon each) to add."
+        },
+        {
+         "id": "WINGED_BOOTS",
+         "chance": 0.131,
+         "text": "Ignore map paths when picking your next room, 3 times."
+        },
+        {
+         "id": "ARCANE_SCROLL",
+         "chance": 0.1176,
+         "text": "Add a random Rare card from your character's pool to your deck."
+        },
+        {
+         "id": "GOLDEN_PEARL",
+         "chance": 0.1176,
+         "text": "Gain 150 Gold."
+        },
+        {
+         "id": "NEW_LEAF",
+         "chance": 0.1176,
+         "text": "Transform 1 card you choose."
+        },
+        {
+         "id": "PRECISE_SCISSORS",
+         "chance": 0.1176,
+         "text": "Remove 1 card from your deck."
+        },
+        {
+         "id": "LOST_COFFER",
+         "chance": 0.1167,
+         "text": "Get 1 card reward and 1 random potion."
+        },
+        {
+         "id": "PHIAL_HOLSTER",
+         "chance": 0.1167,
+         "text": "Gain 1 potion slot and 2 random potions."
+        },
+        {
+         "id": "NUTRITIOUS_OYSTER",
+         "chance": 0.0655,
+         "text": "Gain 11 Max HP.",
+         "chanceNote": "Wins a coin flip against Stone Humidifier to join the draw."
+        },
+        {
+         "id": "STONE_HUMIDIFIER",
+         "chance": 0.0655,
+         "text": "Gain 5 Max HP each time you Rest at a Rest Site.",
+         "chanceNote": "Wins a coin flip against Nutritious Oyster to join the draw."
+        },
+        {
+         "id": "NEOWS_TALISMAN",
+         "chance": 0.0655,
+         "text": "Upgrade 1 Strike and 1 Defend.",
+         "chanceNote": "Wins a coin flip against Pomander to join the draw."
+        },
+        {
+         "id": "POMANDER",
+         "chance": 0.0655,
+         "text": "Upgrade 1 card you choose.",
+         "chanceNote": "Wins a coin flip against Neow's Talisman to join the draw."
+        },
+        {
+         "id": "LAVA_ROCK",
+         "chance": 0.0588,
+         "text": "The Act 1 boss drops 2 relics.",
+         "chanceNote": "Wins a coin flip against Small Capsule to join the draw."
+        },
+        {
+         "id": "SMALL_CAPSULE",
+         "chance": 0.0588,
+         "text": "Obtain a random relic.",
+         "chanceNote": "Wins a coin flip against Lava Rock to join the draw."
+        }
+       ]
+      },
+      {
+       "label": "Drawback",
+       "draw": "1 of these, always third",
+       "options": [
+        {
+         "id": "CURSED_PEARL",
+         "chance": 0.1,
+         "text": "Gain 333 Gold. Add Greed (Eternal, Unplayable curse)."
+        },
+        {
+         "id": "DOWSING_ROD",
+         "chance": 0.1,
+         "text": "Add Dowsing: after 4 more ? rooms it becomes Abundance."
+        },
+        {
+         "id": "HEFTY_TABLET",
+         "chance": 0.1,
+         "text": "Choose 1 of 3 Rare cards to add. Add Injury."
+        },
+        {
+         "id": "LARGE_CAPSULE",
+         "chance": 0.1,
+         "text": "Obtain 2 random relics. Add a Strike and a Defend."
+        },
+        {
+         "id": "LEAFY_POULTICE",
+         "chance": 0.1,
+         "text": "Transform 1 Strike and 1 Defend. Lose 12 Max HP."
+        },
+        {
+         "id": "NEOWS_BONES",
+         "chance": 0.1,
+         "text": "Get 2 random Neow relics. Add 1 random curse."
+        },
+        {
+         "id": "NEOWS_SACRIFICE",
+         "chance": 0.1,
+         "text": "Procure Ambergris. Add Guilty (removed after 5 fights)."
+        },
+        {
+         "id": "PRECARIOUS_SHEARS",
+         "chance": 0.1,
+         "text": "Remove 2 cards. Lose 16 HP."
+        },
+        {
+         "id": "SILKEN_TRESS",
+         "chance": 0.1,
+         "text": "Lose all Gold. Every card in your next card reward gets Glam."
+        },
+        {
+         "id": "SILVER_CRUCIBLE",
+         "chance": 0.1,
+         "text": "Your first 3 card rewards are Upgraded; your first Treasure Chest is empty."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "SUNKEN_TREASURY": {
+   "from": "SunkenTreasury.cs",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "FIRST_CHEST",
+       "name": "First Chest",
+       "gold": [
+        52,
+        67
+       ]
+      },
+      {
+       "id": "SECOND_CHEST",
+       "name": "Second Chest",
+       "gold": [
+        303,
+        363
+       ],
+       "adds": [
+        "GREED"
+       ],
+       "text": "Greed is [gold]Eternal[/gold]: you can never remove it."
+      }
+     ]
+    }
+   ]
+  },
+  "THE_LEGENDS_WERE_TRUE": {
+   "from": "TheLegendsWereTrue.cs",
+   "when": "Only in Act 1, with 10 HP or more",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "NAB_THE_MAP",
+       "name": "Nab the Map",
+       "card": "spoils_map",
+       "adds": [
+        "SPOILS_MAP"
+       ],
+       "text": "Act 2's map gets a marked site worth 600 extra Gold."
+      },
+      {
+       "id": "SLOWLY_FIND_AN_EXIT",
+       "name": "Slowly Find an Exit",
+       "hp": -8,
+       "text": "A random potion, every one equally likely."
+      }
+     ]
+    }
+   ]
+  },
+  "DARV": {
+   "from": "Darv.cs",
+   "offers": "relic",
+   "when": "Act 2 or 3, in place of that act's Ancient",
+   "steps": [
+    {
+     "label": "Relics",
+     "draw": "A coin flip: 3 relics, or 2 and Dusty Tome. Act 3 has no Ectoplasm or Sozu, so the rest show 28%.",
+     "options": [
+      {
+       "id": "ASTROLABE",
+       "chance": 0.2273,
+       "text": "Transform 3 cards you choose, then Upgrade them."
+      },
+      {
+       "id": "BLACK_STAR",
+       "chance": 0.2273,
+       "text": "Elites drop an extra relic."
+      },
+      {
+       "id": "CALLING_BELL",
+       "chance": 0.2273,
+       "adds": [
+        "CURSE_OF_THE_BELL"
+       ],
+       "text": "A Common, an Uncommon and a Rare relic."
+      },
+      {
+       "id": "EMPTY_CAGE",
+       "chance": 0.2273,
+       "text": "Remove 2 cards you choose."
+      },
+      {
+       "id": "PANDORAS_BOX",
+       "chance": 0.2273,
+       "text": "Transform every Strike and Defend."
+      },
+      {
+       "id": "RUNIC_PYRAMID",
+       "chance": 0.2273,
+       "text": "You no longer discard your hand at the end of your turn."
+      },
+      {
+       "id": "SNECKO_EYE",
+       "chance": 0.2273,
+       "text": "Draw 2 extra cards each turn. Start every fight Confused."
+      },
+      {
+       "id": "PHILOSOPHERS_STONE",
+       "chance": 0.2273,
+       "text": "Gain 1 Energy each turn. All enemies start fights with 1 Strength."
+      },
+      {
+       "id": "VELVET_CHOKER",
+       "chance": 0.2273,
+       "text": "Gain 1 Energy each turn. Play at most 6 cards a turn."
+      },
+      {
+       "id": "ECTOPLASM",
+       "chance": 0.2273,
+       "only": "Only in Act 2",
+       "text": "Gain 1 Energy each turn. You can no longer gain Gold."
+      },
+      {
+       "id": "SOZU",
+       "chance": 0.2273,
+       "only": "Only in Act 2",
+       "text": "Gain 1 Energy each turn. You can no longer get potions."
+      },
+      {
+       "id": "DUSTY_TOME",
+       "chance": 0.5,
+       "text": "An upgraded Ancient card of your character, picked at random and named on the button."
+      }
+     ]
+    }
+   ]
+  },
+  "SLIPPERY_BRIDGE": {
+   "from": "SlipperyBridge.cs",
+   "when": "From floor 7 on",
+   "note": "No way across without losing a card.",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "OVERCOME",
+       "name": "Overcome",
+       "text": "Remove the card shown: at first a random non-Basic card."
+      },
+      {
+       "id": "HOLD_ON_0",
+       "name": "Hold On",
+       "hp": -3,
+       "text": "Show another random card instead, Basics included."
+      }
+     ]
+    },
+    {
+     "page": "*",
+     "label": "Each Hold On after",
+     "options": [
+      {
+       "id": "HOLD_ON_LOOP",
+       "name": "Hold On",
+       "keys": [
+        "HOLD_ON_0.HOLD_ON_1",
+        "HOLD_ON_1.HOLD_ON_2",
+        "HOLD_ON_2.HOLD_ON_3",
+        "HOLD_ON_3.HOLD_ON_4",
+        "HOLD_ON_4.HOLD_ON_5",
+        "HOLD_ON_5.HOLD_ON_6"
+       ],
+       "text": "Each costs 1 more HP than the last, with no cap.",
+       "table": {
+        "cols": [
+         "Holds",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7"
+        ],
+        "rows": [
+         [
+          "HP",
+          "−3",
+          "−7",
+          "−12",
+          "−18",
+          "−25",
+          "−33",
+          "−42"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "TANX": {
+   "from": "Tanx.cs",
+   "offers": "relic",
+   "steps": [
+    {
+     "label": "Relics",
+     "draw": "3 of these, at random. 33% each when Tri-Boomerang can't show.",
+     "options": [
+      {
+       "id": "CLAWS",
+       "chance": 0.3,
+       "text": "Transform up to 6 cards you choose into Maul."
+      },
+      {
+       "id": "CROSSBOW",
+       "chance": 0.3,
+       "text": "Each turn, add a random Attack to your hand, free that turn."
+      },
+      {
+       "id": "IRON_CLUB",
+       "chance": 0.3,
+       "text": "Every 4 cards you play, draw 1."
+      },
+      {
+       "id": "MEAT_CLEAVER",
+       "chance": 0.3,
+       "text": "Rest Sites offer Cook: remove 2 cards and gain Max HP."
+      },
+      {
+       "id": "SAI",
+       "chance": 0.3,
+       "text": "Gain 7 Block at the start of each turn."
+      },
+      {
+       "id": "SPIKED_GAUNTLETS",
+       "chance": 0.3,
+       "text": "Gain 1 Energy each turn. Powers cost 1 more."
+      },
+      {
+       "id": "TANXS_WHISTLE",
+       "chance": 0.3,
+       "adds": [
+        "WHISTLE"
+       ],
+       "text": "Costs 2: deal 33 damage and Stun the enemy."
+      },
+      {
+       "id": "THROWING_AXE",
+       "chance": 0.3,
+       "text": "The first card you play each fight is played twice."
+      },
+      {
+       "id": "WAR_HAMMER",
+       "chance": 0.3,
+       "text": "Each Elite you kill upgrades 4 random cards."
+      },
+      {
+       "id": "TRI_BOOMERANG",
+       "chance": 0.3,
+       "only": "Only with 3+ Attacks that can take Instinct",
+       "text": "Enchant 3 Attacks you choose with Instinct: double attack damage."
+      }
+     ]
+    }
+   ]
+  },
+  "FAKE_MERCHANT": {
+   "from": "FakeMerchant.cs",
+   "when": "Only in Acts 2–3, with 100 gold or a Foul Potion",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "label": "Stock",
+     "draw": "6 of these 9 at random, each 43–57 gold",
+     "options": [
+      {
+       "id": "FAKE_ANCHOR",
+       "name": "Anchor???",
+       "relic": "FAKE_ANCHOR",
+       "chance": 0.6667,
+       "text": "Start each fight with 4 Block."
+      },
+      {
+       "id": "FAKE_BLOOD_VIAL",
+       "name": "Blood Vial???",
+       "relic": "FAKE_BLOOD_VIAL",
+       "chance": 0.6667,
+       "text": "Heal 1 HP at the start of each fight."
+      },
+      {
+       "id": "FAKE_HAPPY_FLOWER",
+       "name": "Happy Flower???",
+       "relic": "FAKE_HAPPY_FLOWER",
+       "chance": 0.6667,
+       "text": "Every 5 turns, gain 1 Energy."
+      },
+      {
+       "id": "FAKE_LEES_WAFFLE",
+       "name": "Lee's Waffle???",
+       "relic": "FAKE_LEES_WAFFLE",
+       "chance": 0.6667,
+       "text": "On pickup, heal 10% of your Max HP."
+      },
+      {
+       "id": "FAKE_MANGO",
+       "name": "Mango???",
+       "relic": "FAKE_MANGO",
+       "chance": 0.6667,
+       "maxHp": 3
+      },
+      {
+       "id": "FAKE_ORICHALCUM",
+       "name": "Orichalcum???",
+       "relic": "FAKE_ORICHALCUM",
+       "chance": 0.6667,
+       "text": "End your turn without Block: gain 3 Block."
+      },
+      {
+       "id": "FAKE_SNECKO_EYE",
+       "name": "Snecko Eye???",
+       "relic": "FAKE_SNECKO_EYE",
+       "chance": 0.6667,
+       "text": "Start each fight Confused, with no extra draw."
+      },
+      {
+       "id": "FAKE_STRIKE_DUMMY",
+       "name": "Strike Dummy???",
+       "relic": "FAKE_STRIKE_DUMMY",
+       "chance": 0.6667,
+       "text": "Strike cards deal 1 more damage."
+      },
+      {
+       "id": "FAKE_VENERABLE_TEA_SET",
+       "name": "Venerable Tea Set???",
+       "relic": "FAKE_VENERABLE_TEA_SET",
+       "chance": 0.6667,
+       "text": "After a Rest Site, your next fight starts with 1 extra Energy."
+      }
+     ]
+    },
+    {
+     "page": "INITIAL",
+     "label": "Fight",
+     "options": [
+      {
+       "id": "THROW_FOUL_POTION",
+       "name": "Throw a Foul Potion",
+       "relic": "FAKE_MERCHANTS_RUG",
+       "gold": 300,
+       "fight": "FAKE_MERCHANT_EVENT_ENCOUNTER",
+       "only": "Only if you have a Foul Potion",
+       "text": "Win: every unsold relic, and The Merchant's Rug???"
+      }
+     ]
+    }
+   ]
+  },
+  "THIS_OR_THAT": {
+   "from": "ThisOrThat.cs",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "PLAIN",
+       "name": "This",
+       "hp": -6,
+       "gold": [
+        41,
+        68
+       ],
+       "text": "The gold is rolled when you arrive and shown on the button."
+      },
+      {
+       "id": "ORNATE",
+       "name": "That",
+       "roll": "relic",
+       "adds": [
+        "CLUMSY"
+       ],
+       "text": "A random relic, and Clumsy in your deck."
+      }
+     ]
+    }
+   ]
+  },
+  "ABYSSAL_BATHS": {
+   "from": "AbyssalBaths.cs",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "IMMERSE",
+       "name": "Immerse",
+       "maxHp": 2,
+       "hp": -1,
+       "text": "Take 3 damage after the Max HP heals 2. Then you can linger."
+      },
+      {
+       "id": "ABSTAIN",
+       "name": "Abstain",
+       "hp": 10
+      }
+     ]
+    },
+    {
+     "page": "*",
+     "label": "Each dip after",
+     "options": [
+      {
+       "id": "LINGER",
+       "name": "Linger",
+       "maxHp": 2,
+       "text": "Each dip does 1 more damage than the last. The game warns you before one would kill you, and still lets you.",
+       "table": {
+        "cols": [
+         "Dips",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6"
+        ],
+        "rows": [
+         [
+          "Max HP",
+          "+2",
+          "+4",
+          "+6",
+          "+8",
+          "+10",
+          "+12"
+         ],
+         [
+          "HP",
+          "−1",
+          "−3",
+          "−6",
+          "−10",
+          "−15",
+          "−21"
+         ]
+        ]
+       }
+      },
+      {
+       "id": "EXIT_BATHS",
+       "name": "Exit Baths",
+       "text": "Leave with the Max HP you gained."
+      }
+     ]
+    }
+   ]
+  },
+  "OROBAS": {
+   "from": "Orobas.cs",
+   "offers": "relic",
+   "steps": [
+    {
+     "label": "Relics",
+     "draw": "One from each pool, at random",
+     "branches": [
+      {
+       "label": "First",
+       "draw": "Sea Glass (2 in 3) or Prismatic Gem joins the two, then 1 of 3",
+       "options": [
+        {
+         "id": "ELECTRIC_SHRYMP",
+         "chance": 0.3333,
+         "text": "Enchant a Skill you choose with Imbued: it plays itself as each fight starts."
+        },
+        {
+         "id": "GLASS_EYE",
+         "chance": 0.3333,
+         "text": "5 card rewards of your character's cards: 2 Common, 2 Uncommon, 1 Rare."
+        },
+        {
+         "id": "SEA_GLASS",
+         "chance": 0.2222,
+         "text": "Any of 15 cards (5 per rarity) from a random other character, named on the button."
+        },
+        {
+         "id": "PRISMATIC_GEM",
+         "chance": 0.1111,
+         "text": "Gain 1 Energy each turn. Card rewards include other characters' cards."
+        }
+       ]
+      },
+      {
+       "label": "Second",
+       "options": [
+        {
+         "id": "ALCHEMICAL_COFFER",
+         "chance": 0.25,
+         "text": "Gain 4 potion slots, filled with random potions."
+        },
+        {
+         "id": "DRIFTWOOD",
+         "chance": 0.25,
+         "text": "You may reroll each card reward once."
+        },
+        {
+         "id": "RADIANT_PEARL",
+         "chance": 0.25,
+         "text": "Each fight starts with a Luminesce (gain 2 Energy) in your hand."
+        },
+        {
+         "id": "SAND_CASTLE",
+         "chance": 0.25,
+         "text": "Upgrade 6 random cards."
+        }
+       ]
+      },
+      {
+       "label": "Third",
+       "options": [
+        {
+         "id": "TOUCH_OF_OROBAS",
+         "chance": 0.5,
+         "chanceNote": "100% if Archaic Tooth can't show.",
+         "only": "Only while you have your starter relic",
+         "text": "Your starter relic becomes its Ancient version."
+        },
+        {
+         "id": "ARCHAIC_TOOTH",
+         "chance": 0.5,
+         "chanceNote": "100% if Touch of Orobas can't show.",
+         "only": "Only while that card is in your deck",
+         "text": "Your Bash, Neutralize, Unleash, Falling Star, Dualcast or Foolish Shot becomes its Ancient card."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "BUGSLAYER": {
+   "from": "Bugslayer.cs",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "EXTERMINATION",
+       "name": "Learn Extermination Technique",
+       "card": "exterminate",
+       "adds": [
+        "EXTERMINATE"
+       ],
+       "text": "Deal 3 damage to ALL enemies 4 times."
+      },
+      {
+       "id": "SQUASH",
+       "name": "Learn Squash Technique",
+       "card": "squash",
+       "adds": [
+        "SQUASH"
+       ],
+       "text": "Deal 10 damage. Apply 2 [gold]Vulnerable[/gold]."
+      }
+     ]
+    }
+   ]
+  },
+  "RANWID_THE_ELDER": {
+   "from": "RanwidTheElder.cs",
+   "when": "From Act 2, only with 100 gold, a potion and a relic he’ll take",
+   "note": "He won't take Starter, Event or Ancient relics, or one that's used up.",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "POTION",
+       "name": "Give a potion",
+       "roll": "relic",
+       "text": "One of your potions, picked at random and named on the button."
+      },
+      {
+       "id": "GOLD",
+       "name": "Give 100 Gold",
+       "gold": -100,
+       "roll": "relic"
+      },
+      {
+       "id": "RELIC",
+       "name": "Give a relic",
+       "roll": {
+        "of": "relic",
+        "times": 2
+       },
+       "text": "One of your relics, picked at random and named on the button. You get two back."
+      }
+     ]
+    }
+   ]
+  },
+  "ROOM_FULL_OF_CHEESE": {
+   "from": "RoomFullOfCheese.cs",
+   "when": "Only in Acts 1 and 2",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "GORGE",
+       "name": "Gorge",
+       "text": "Pick 2 of 8 random Common cards of your character to add."
+      },
+      {
+       "id": "SEARCH",
+       "name": "Search",
+       "hp": -14,
+       "relic": "CHOSEN_CHEESE",
+       "text": "The Chosen Cheese: gain 1 Max HP after every fight."
+      }
+     ]
+    }
+   ]
+  },
+  "SPIRALING_WHIRLPOOL": {
+   "from": "SpiralingWhirlpool.cs",
+   "when": "Only with an unenchanted Basic Strike or Defend",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "OBSERVE",
+       "name": "Observe",
+       "text": "Enchant a Basic Strike or Defend with Spiral: it's played twice."
+      },
+      {
+       "id": "DRINK",
+       "name": "Drink",
+       "text": "Heal 33% of your Max HP, rounded down."
+      }
+     ]
+    }
+   ]
+  },
+  "BRAIN_LEECH": {
+   "from": "BrainLeech.cs",
+   "when": "Only in Acts 1–2",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "SHARE_KNOWLEDGE",
+       "name": "Share Knowledge",
+       "roll": "card",
+       "text": "Pick 1 of 5; you can't skip."
+      },
+      {
+       "id": "RIP",
+       "name": "Rip the Leech Off",
+       "hp": -5,
+       "text": "A Colorless card reward: pick 1 of 3, or skip.",
+       "outcomes": [
+        {
+         "label": "Uncommon",
+         "p": 0.9851
+        },
+        {
+         "label": "Rare",
+         "p": 0.0149
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "INFESTED_AUTOMATON": {
+   "from": "InfestedAutomaton.cs",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "STUDY",
+       "name": "Study",
+       "text": "A random Power from your character's cards.",
+       "outcomes": [
+        {
+         "label": "Uncommon",
+         "p": 0.9851
+        },
+        {
+         "label": "Rare",
+         "p": 0.0149
+        }
+       ]
+      },
+      {
+       "id": "TOUCH_CORE",
+       "name": "Touch the Core",
+       "text": "A random 0-cost card from your character's cards.",
+       "outcomes": [
+        {
+         "label": "Common",
+         "p": 0.6151
+        },
+        {
+         "label": "Uncommon",
+         "p": 0.37
+        },
+        {
+         "label": "Rare",
+         "p": 0.0149
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "POTION_COURIER": {
+   "from": "PotionCourier.cs",
+   "when": "From Act 2",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "GRAB_POTIONS",
+       "name": "Grab Potions",
+       "text": "3 Foul Potions: 12 damage to everyone, or 100 Gold thrown at the Merchant."
+      },
+      {
+       "id": "RANSACK",
+       "name": "Ransack",
+       "text": "A random Uncommon potion."
+      }
+     ]
+    }
+   ]
+  },
+  "COLOSSAL_FLOWER": {
+   "from": "ColossalFlower.cs",
+   "when": "Only with 19 HP or more",
+   "note": "All the way down costs 18 HP.",
+   "steps": [
+    {
+     "label": "Dig",
+     "draw": "Take the nectar, or pay HP to go deeper",
+     "branches": [
+      {
+       "page": "INITIAL",
+       "label": "Start",
+       "options": [
+        {
+         "id": "EXTRACT_CURRENT_PRIZE_1",
+         "name": "Extract Nectar",
+         "gold": 35
+        },
+        {
+         "id": "REACH_DEEPER_1",
+         "name": "Reach Deeper",
+         "hp": -5
+        }
+       ]
+      },
+      {
+       "page": "REACH_DEEPER_1",
+       "label": "Deeper",
+       "options": [
+        {
+         "id": "EXTRACT_CURRENT_PRIZE_2",
+         "name": "Extract Nectar",
+         "gold": 75
+        },
+        {
+         "id": "REACH_DEEPER_2",
+         "name": "Reach Deeper",
+         "hp": -6
+        }
+       ]
+      },
+      {
+       "page": "REACH_DEEPER_2",
+       "label": "Deepest",
+       "options": [
+        {
+         "id": "EXTRACT_INSTEAD",
+         "name": "Extract Nectar",
+         "gold": 135
+        },
+        {
+         "id": "POLLINOUS_CORE",
+         "name": "Enter the Center",
+         "hp": -7,
+         "relic": "POLLINOUS_CORE",
+         "text": "Pollinous Core: every 4 turns, draw 2 extra cards."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "VAKUU": {
+   "from": "Vakuu.cs",
+   "offers": "relic",
+   "steps": [
+    {
+     "label": "Relics",
+     "draw": "One from each pool, at random",
+     "branches": [
+      {
+       "label": "First",
+       "options": [
+        {
+         "id": "BLOOD_SOAKED_ROSE",
+         "chance": 0.3333,
+         "adds": [
+          "ENTHRALLED"
+         ],
+         "text": "Gain 1 Energy each turn."
+        },
+        {
+         "id": "WHISPERING_EARRING",
+         "chance": 0.3333,
+         "text": "Gain 1 Energy each turn. Vakuu plays your first turn of each fight."
+        },
+        {
+         "id": "FIDDLE",
+         "chance": 0.3333,
+         "text": "Draw 2 extra cards each turn, but none during your turn."
+        }
+       ]
+      },
+      {
+       "label": "Second",
+       "options": [
+        {
+         "id": "PRESERVED_FOG",
+         "chance": 0.3333,
+         "adds": [
+          "FOLLY"
+         ],
+         "text": "Remove 3 cards you choose."
+        },
+        {
+         "id": "SERE_TALON",
+         "chance": 0.3333,
+         "maxHp": -9,
+         "adds": [
+          "WISH",
+          "WISH",
+          "WISH"
+         ]
+        },
+        {
+         "id": "DISTINGUISHED_CAPE",
+         "chance": 0.3333,
+         "adds": [
+          "APPARITION",
+          "APPARITION",
+          "APPARITION"
+         ],
+         "text": "And 2 different random curses."
+        }
+       ]
+      },
+      {
+       "label": "Third",
+       "options": [
+        {
+         "id": "CHOICES_PARADOX",
+         "chance": 0.25,
+         "text": "Each fight, pick 1 of 5 random cards for your hand; it gains Retain."
+        },
+        {
+         "id": "MUSIC_BOX",
+         "chance": 0.25,
+         "text": "The first Attack you play each turn makes an Ethereal copy."
+        },
+        {
+         "id": "LORDS_PARASOL",
+         "chance": 0.25,
+         "text": "At a Merchant, you get everything he sells, free."
+        },
+        {
+         "id": "JEWELED_MASK",
+         "chance": 0.25,
+         "text": "Each fight, a random Power from your draw pile goes to your hand, free that fight."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "CRYSTAL_SPHERE": {
+   "from": "CrystalSphere.cs and CrystalSphereMinigame.cs",
+   "when": "From Act 2, only with 100 Gold or more",
+   "note": "Hidden in the sphere: a relic, 3 potions, 3 card rewards, 110 Gold and a Doubt curse.",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "draw": "Each divination clears a 3×3 patch or 1 tile; a prize counts once fully uncovered",
+     "options": [
+      {
+       "id": "UNCOVER_FUTURE",
+       "name": "Uncover Future",
+       "gold": [
+        -99,
+        -51
+       ],
+       "text": "Divine 3 times."
+      },
+      {
+       "id": "PAYMENT_PLAN",
+       "name": "Payment Plan",
+       "adds": [
+        "DEBT"
+       ],
+       "text": "Divine 6 times."
+      }
+     ]
+    }
+   ]
+  },
+  "SUNKEN_STATUE": {
+   "from": "SunkenStatue.cs",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "GRAB_SWORD",
+       "name": "Grab the Sword",
+       "relic": "SWORD_OF_STONE",
+       "text": "Sword of Stone becomes a stronger relic after you beat 5 Elites."
+      },
+      {
+       "id": "DIVE_INTO_WATER",
+       "name": "Dive into the Water",
+       "gold": [
+        101,
+        121
+       ],
+       "hp": -7
+      }
+     ]
+    }
+   ]
+  },
+  "TEZCATARA": {
+   "from": "Tezcatara.cs",
+   "offers": "relic",
+   "steps": [
+    {
+     "label": "Relics",
+     "draw": "One from each pool, at random",
+     "branches": [
+      {
+       "label": "First",
+       "draw": "Cocoa and Cookie: 50% each when Soup can't show",
+       "options": [
+        {
+         "id": "VERY_HOT_COCOA",
+         "chance": 0.3333,
+         "text": "Start each fight with 4 extra Energy."
+        },
+        {
+         "id": "YUMMY_COOKIE",
+         "chance": 0.3333,
+         "text": "Upgrade 4 cards you choose."
+        },
+        {
+         "id": "NUTRITIOUS_SOUP",
+         "chance": 0.3333,
+         "only": "Only with a Basic Strike in your deck",
+         "text": "Your Basic Strikes get Tezcatara's Ember: cost 0, 3 more damage, Eternal."
+        }
+       ]
+      },
+      {
+       "label": "Second",
+       "options": [
+        {
+         "id": "BIIIG_HUG",
+         "chance": 0.3333,
+         "text": "Remove 4 cards you choose. Each reshuffle adds a Soot to your draw pile."
+        },
+        {
+         "id": "STORYBOOK",
+         "chance": 0.3333,
+         "adds": [
+          "BRIGHTEST_FLAME"
+         ],
+         "text": "Costs 0: gain 2 Energy, draw 2, lose 2 Max HP."
+        },
+        {
+         "id": "TOASTY_MITTENS",
+         "chance": 0.3333,
+         "text": "Each turn, Exhaust 1 card from your hand and gain 1 Strength."
+        }
+       ]
+      },
+      {
+       "label": "Third",
+       "options": [
+        {
+         "id": "GOLDEN_COMPASS",
+         "chance": 0.25,
+         "text": "Your Act 2 map becomes a single special path."
+        },
+        {
+         "id": "PUMPKIN_CANDLE",
+         "chance": 0.25,
+         "text": "Gain 1 Energy each turn. It goes out after 5 fights; relight it at Rest Sites."
+        },
+        {
+         "id": "TOY_BOX",
+         "chance": 0.25,
+         "text": "Get 5 Wax relics; the left-most melts away every 3 fights."
+        },
+        {
+         "id": "SEAL_OF_GOLD",
+         "chance": 0.25,
+         "text": "Each turn, spend 3 Gold to gain 1 Energy."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "WELCOME_TO_WONGOS": {
+   "from": "WelcomeToWongos.cs and WongosMysteryTicket.cs",
+   "when": "Act 2 only, with 100 gold or more",
+   "note": "The Featured relic leaves your relic pile when you arrive, bought or not.",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "draw": "An item you can't afford is greyed out",
+     "options": [
+      {
+       "id": "BARGAIN_BIN",
+       "name": "Wongo's Bargain Bin",
+       "gold": -100,
+       "text": "A Common relic."
+      },
+      {
+       "id": "FEATURED_ITEM",
+       "name": "Wongo's Featured Item",
+       "gold": -200,
+       "text": "A Rare relic, named on the button."
+      },
+      {
+       "id": "MYSTERY_BOX",
+       "name": "Wongo's Mystery Box",
+       "gold": -300,
+       "relic": "WONGOS_MYSTERY_TICKET",
+       "roll": {
+        "of": "relic",
+        "times": 3
+       },
+       "text": "The relics come after 5 fights."
+      },
+      {
+       "id": "LEAVE",
+       "name": "Leave",
+       "text": "Downgrade a random upgraded card."
+      }
+     ]
+    }
+   ]
+  },
+  "SAPPHIRE_SEED": {
+   "from": "SapphireSeed.cs",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "EAT",
+       "name": "Consume",
+       "hp": 9,
+       "text": "Upgrade a card you choose."
+      },
+      {
+       "id": "PLANT",
+       "name": "Plant and Nourish",
+       "text": "Enchant a card with [purple]Sown[/purple]: gain 1 Energy the first time it's played each fight."
+      }
+     ]
+    }
+   ]
+  },
+  "SYMBIOTE": {
+   "from": "Symbiote.cs",
+   "when": "From Act 2",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "APPROACH",
+       "name": "Approach",
+       "text": "[gold]Enchant[/gold] an Attack you choose with [purple]Corrupted[/purple]: 50% more damage, but lose 2 HP.",
+       "needs": "Greyed out if no Attack can take Corrupted."
+      },
+      {
+       "id": "KILL_WITH_FIRE",
+       "name": "Kill with Fire",
+       "text": "[gold]Transform[/gold] a card you choose."
+      }
+     ]
+    }
+   ]
+  },
+  "THE_FUTURE_OF_POTIONS": {
+   "from": "TheFutureOfPotions.cs",
+   "when": "Only with 2 or more potions",
+   "note": "A Common potion's card is an Attack or Skill; other potions can give a Power.",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "draw": "One for each potion in your first 3 slots; you must pick one",
+     "options": [
+      {
+       "id": "POTION",
+       "name": "Insert Potion",
+       "text": "Choose 1 of 3 Upgraded cards of its rarity, in a random type shown."
+      }
+     ]
+    }
+   ]
+  },
+  "REFLECTIONS": {
+   "from": "Reflections.cs",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "TOUCH_A_MIRROR",
+       "name": "Touch a Mirror",
+       "text": "Downgrade 2 random upgraded cards, then [gold]Upgrade[/gold] 4 random ones, maybe the same."
+      },
+      {
+       "id": "SHATTER",
+       "name": "Shatter",
+       "adds": [
+        "BAD_LUCK"
+       ],
+       "text": "Copy every card in your deck, curses too."
+      }
+     ]
+    }
+   ]
+  },
+  "TINKER_TIME": {
+   "from": "TinkerTime.cs and MadScience.cs",
+   "note": "Every version costs 1 energy. Upgraded, it is Innate.",
+   "steps": [
+    {
+     "page": "CHOOSE_CARD_TYPE",
+     "label": "Card type",
+     "draw": "2 of these 3, at random",
+     "options": [
+      {
+       "id": "ATTACK",
+       "name": "Weapon",
+       "chance": 0.6667,
+       "card": "mad_science_attack",
+       "text": "Deal 12 damage."
+      },
+      {
+       "id": "SKILL",
+       "name": "Protector",
+       "chance": 0.6667,
+       "card": "mad_science_skill",
+       "text": "Gain 8 [gold]Block[/gold]."
+      },
+      {
+       "id": "POWER",
+       "name": "Gadget",
+       "chance": 0.6667,
+       "card": "mad_science_power",
+       "text": "Nothing but its effect."
+      }
+     ]
+    },
+    {
+     "label": "Effect",
+     "draw": "2 of the type's 3, at random",
+     "branches": [
+      {
+       "page": "CHOOSE_RIDER",
+       "label": "Weapon",
+       "options": [
+        {
+         "id": "SAPPING",
+         "name": "Sapping",
+         "chance": 0.6667,
+         "text": "Apply 2 [gold]Weak[/gold] and 2 [gold]Vulnerable[/gold]."
+        },
+        {
+         "id": "VIOLENCE",
+         "name": "Violence",
+         "chance": 0.6667,
+         "text": "Hits 3 times: 36 damage."
+        },
+        {
+         "id": "CHOKING",
+         "name": "Choking",
+         "chance": 0.6667,
+         "text": "This turn, every card you play makes the enemy lose 6 HP."
+        }
+       ]
+      },
+      {
+       "page": "CHOOSE_RIDER",
+       "label": "Protector",
+       "options": [
+        {
+         "id": "ENERGIZED",
+         "name": "Energized",
+         "chance": 0.6667,
+         "text": "Gain 2 energy."
+        },
+        {
+         "id": "WISDOM",
+         "name": "Wisdom",
+         "chance": 0.6667,
+         "text": "Draw 3 cards."
+        },
+        {
+         "id": "CHAOS",
+         "name": "Chaos",
+         "chance": 0.6667,
+         "text": "Add a random card to your hand, free to play this turn."
+        }
+       ]
+      },
+      {
+       "page": "CHOOSE_RIDER",
+       "label": "Gadget",
+       "options": [
+        {
+         "id": "EXPERTISE",
+         "name": "Expertise",
+         "chance": 0.6667,
+         "text": "Gain 2 [gold]Strength[/gold] and 2 [gold]Dexterity[/gold]."
+        },
+        {
+         "id": "CURIOUS",
+         "name": "Curious",
+         "chance": 0.6667,
+         "text": "Powers cost 1 less."
+        },
+        {
+         "id": "IMPROVEMENT",
+         "name": "Improvement",
+         "chance": 0.6667,
+         "text": "After each fight you play it in, upgrade a random card in your deck for good."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "WATERFALL_OF_OBVIOUS_SECRETS": {
+   "from": "WaterfallOfObviousSecrets.cs",
+   "steps": [
+    {
+     "page": "ENTER",
+     "options": [
+      {
+       "id": "BE_NICE",
+       "name": "Be Nice",
+       "adds": [
+        "DINGY_DAGGER"
+       ],
+       "text": "A 0-cost Attack you can upgrade any number of times."
+      },
+      {
+       "id": "BEAT_UP",
+       "name": "Beat Up",
+       "roll": "relic",
+       "adds": [
+        "GUILTY",
+        "GUILTY"
+       ]
+      },
+      {
+       "id": "NEGOTIATE",
+       "name": "Negotiate",
+       "gold": -70,
+       "text": "A random Rare card from your character's cards.",
+       "needs": "Needs the gold"
+      }
+     ]
+    }
+   ]
+  },
+  "TABLET_OF_TRUTH": {
+   "from": "TabletOfTruth.cs",
+   "note": "The four random upgrades cost 45 Max HP in all.",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "DECIPHER_1",
+       "name": "Decipher",
+       "maxHp": -3,
+       "text": "[gold]Upgrade[/gold] a random card."
+      },
+      {
+       "id": "SMASH",
+       "name": "Smash",
+       "hp": 20
+      }
+     ]
+    },
+    {
+     "page": "*",
+     "label": "Each Decipher after",
+     "options": [
+      {
+       "id": "DECIPHER",
+       "name": "Keep Deciphering",
+       "table": {
+        "cols": [
+         "Decipher",
+         "2nd",
+         "3rd",
+         "4th",
+         "5th"
+        ],
+        "rows": [
+         [
+          "Max HP",
+          "−6",
+          "−12",
+          "−24",
+          "to 1"
+         ],
+         [
+          "Upgrade",
+          "1 random",
+          "1 random",
+          "1 random",
+          "all"
+         ]
+        ]
+       }
+      },
+      {
+       "id": "GIVE_UP",
+       "name": "Give Up"
+      }
+     ]
+    }
+   ]
+  },
+  "MORPHIC_GROVE": {
+   "from": "MorphicGrove.cs",
+   "when": "Only with 100 gold or more",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "GROUP",
+       "name": "Group",
+       "text": "Lose all your gold. Transform 2 cards you choose."
+      },
+      {
+       "id": "LONER",
+       "name": "Loner",
+       "maxHp": 5
+      }
+     ]
+    }
+   ]
+  },
+  "AROMA_OF_CHAOS": {
+   "from": "AromaOfChaos.cs",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "LET_GO",
+       "name": "Let Go",
+       "text": "Transform a card you choose."
+      },
+      {
+       "id": "MAINTAIN_CONTROL",
+       "name": "Maintain Control",
+       "text": "Upgrade a card you choose."
+      }
+     ]
+    }
+   ]
+  },
+  "PAEL": {
+   "from": "Pael.cs",
+   "offers": "relic",
+   "steps": [
+    {
+     "label": "Relics",
+     "draw": "One from each pool, at random",
+     "branches": [
+      {
+       "label": "First",
+       "options": [
+        {
+         "id": "PAELS_FLESH",
+         "chance": 0.3333,
+         "text": "From your 3rd turn on, gain 1 extra Energy every turn."
+        },
+        {
+         "id": "PAELS_HORN",
+         "chance": 0.3333,
+         "text": "Add 2 Relax to your deck."
+        },
+        {
+         "id": "PAELS_TEARS",
+         "chance": 0.3333,
+         "text": "If you end your turn with unspent Energy, gain 2 extra Energy next turn."
+        }
+       ]
+      },
+      {
+       "label": "Second",
+       "draw": "Weighted 2 : 2 : 2 : 1",
+       "options": [
+        {
+         "id": "PAELS_WING",
+         "chance": 0.2857,
+         "chanceNote": "40% if Claw or Tooth can't show, 67% if neither can.",
+         "text": "You may sacrifice card rewards to Pael; every 2 sacrifices, obtain a relic."
+        },
+        {
+         "id": "PAELS_CLAW",
+         "chance": 0.2857,
+         "chanceNote": "40% if Tooth can't show.",
+         "only": "Only with 3+ Defends it can enchant",
+         "text": "Enchant all your Defends with Goopy (Exhaust; +1 Block permanently each play)."
+        },
+        {
+         "id": "PAELS_TOOTH",
+         "chance": 0.2857,
+         "chanceNote": "40% if Claw can't show.",
+         "only": "Only with 5+ cards you can remove",
+         "text": "Remove 5 upgradable cards you choose; after each fight 1 comes back Upgraded."
+        },
+        {
+         "id": "PAELS_GROWTH",
+         "chance": 0.1429,
+         "chanceNote": "20% if Claw or Tooth can't show, 33% if neither can.",
+         "text": "Enchant a card you choose with Clone (can be copied at Rest Sites)."
+        }
+       ]
+      },
+      {
+       "label": "Third",
+       "options": [
+        {
+         "id": "PAELS_EYE",
+         "chance": 0.3333,
+         "chanceNote": "50% if you already have a pet.",
+         "text": "First time each fight you end a turn without playing cards: Exhaust your hand, take an extra turn."
+        },
+        {
+         "id": "PAELS_BLOOD",
+         "chance": 0.3333,
+         "chanceNote": "50% if you already have a pet.",
+         "text": "Draw 1 extra card at the start of each turn."
+        },
+        {
+         "id": "PAELS_LEGION",
+         "chance": 0.3333,
+         "only": "Only if you have no pet",
+         "text": "A pet that doubles the Block from one card, then sleeps 2 turns."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "TRIAL": {
+   "from": "Trial.cs",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "ACCEPT",
+       "name": "Accept",
+       "keys": [
+        "REJECT.ACCEPT"
+       ],
+       "text": "One of three trials starts, at random: below."
+      },
+      {
+       "id": "REJECT",
+       "name": "Reject",
+       "text": "You can't leave: you're asked again, and the only other way out is Double Down, which abandons your run."
+      }
+     ]
+    },
+    {
+     "label": "The trial",
+     "draw": "Each verdict adds a curse, except a guilty Noble",
+     "branches": [
+      {
+       "page": "MERCHANT",
+       "label": "Merchant",
+       "chance": 0.3333,
+       "options": [
+        {
+         "id": "GUILTY",
+         "name": "Guilty",
+         "roll": {
+          "of": "relic",
+          "times": 2
+         },
+         "adds": [
+          "REGRET"
+         ]
+        },
+        {
+         "id": "INNOCENT",
+         "name": "Innocent",
+         "adds": [
+          "SHAME"
+         ],
+         "text": "Upgrade 2 cards you choose."
+        }
+       ]
+      },
+      {
+       "page": "NOBLE",
+       "label": "Noble",
+       "chance": 0.3333,
+       "options": [
+        {
+         "id": "GUILTY",
+         "name": "Guilty",
+         "hp": 10
+        },
+        {
+         "id": "INNOCENT",
+         "name": "Innocent",
+         "gold": 300,
+         "adds": [
+          "REGRET"
+         ]
+        }
+       ]
+      },
+      {
+       "page": "NONDESCRIPT",
+       "label": "Nondescript",
+       "chance": 0.3333,
+       "options": [
+        {
+         "id": "GUILTY",
+         "name": "Guilty",
+         "adds": [
+          "DOUBT"
+         ],
+         "text": "2 card rewards."
+        },
+        {
+         "id": "INNOCENT",
+         "name": "Innocent",
+         "adds": [
+          "DOUBT"
+         ],
+         "text": "Transform 2 cards you choose."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "DOLL_ROOM": {
+   "from": "DollRoom.cs",
+   "when": "Only in Act 2",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "RANDOM",
+       "name": "Pick at Random",
+       "text": "One of the dolls below."
+      },
+      {
+       "id": "TAKE_SOME_TIME",
+       "name": "Take Some Time",
+       "hp": -5,
+       "text": "Choose 1 of 2 dolls."
+      },
+      {
+       "id": "EXAMINE",
+       "name": "Examine Each and Make the Best Choice",
+       "hp": -15,
+       "text": "Choose any of the 3 dolls."
+      }
+     ]
+    },
+    {
+     "page": "*",
+     "label": "Dolls",
+     "draw": "Take Some Time shows 2 of these 3, at random",
+     "options": [
+      {
+       "id": "DAUGHTER_OF_THE_WIND",
+       "name": "Daughter of the Wind",
+       "relic": "DAUGHTER_OF_THE_WIND",
+       "text": "Whenever you play an Attack, gain 1 Block."
+      },
+      {
+       "id": "MR_STRUGGLES",
+       "name": "Mr. Struggles",
+       "relic": "MR_STRUGGLES",
+       "text": "Each turn, deal the turn number as damage to ALL enemies."
+      },
+      {
+       "id": "BING_BONG",
+       "name": "Bing Bong",
+       "relic": "BING_BONG",
+       "text": "Whenever you add a card to your deck, add another copy."
+      }
+     ]
+    }
+   ]
+  },
+  "ZEN_WEAVER": {
+   "from": "ZenWeaver.cs",
+   "when": "Only with 125 gold or more",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "BREATHING_TECHNIQUES",
+       "name": "Breathing Techniques",
+       "card": "enlightenment",
+       "gold": -25,
+       "adds": [
+        "ENLIGHTENMENT"
+       ]
+      },
+      {
+       "id": "EMOTIONAL_AWARENESS",
+       "name": "Emotional Awareness",
+       "gold": -125,
+       "text": "Remove a card you choose."
+      },
+      {
+       "id": "ARACHNID_ACUPUNCTURE",
+       "name": "Arachnid Acupuncture",
+       "gold": -250,
+       "text": "Remove 2 cards you choose.",
+       "needs": "Needs the gold"
+      }
+     ]
+    }
+   ]
+  },
+  "SELF_HELP_BOOK": {
+   "from": "SelfHelpBook.cs",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "READ_THE_BACK",
+       "name": "Read the Back",
+       "text": "Enchant an Attack with [purple]Sharp[/purple]: +2 damage.",
+       "needs": "Greyed out without an Attack that can be enchanted."
+      },
+      {
+       "id": "READ_PASSAGE",
+       "name": "Read a Random Passage",
+       "text": "Enchant a Skill with [purple]Nimble[/purple]: +2 [gold]Block[/gold].",
+       "needs": "Greyed out without a Block Skill that can be enchanted."
+      },
+      {
+       "id": "READ_ENTIRE_BOOK",
+       "name": "Read the Entire Book",
+       "text": "Enchant a Power with [purple]Swift[/purple]: draw 2 the first time it's played.",
+       "needs": "Greyed out without a Power that can be enchanted."
+      },
+      {
+       "id": "NO_OPTIONS",
+       "name": "Move On",
+       "only": "Only if none of the three can be picked."
+      }
+     ]
+    }
+   ]
+  },
+  "BATTLEWORN_DUMMY": {
+   "from": "BattlewornDummy.cs",
+   "note": "The dummy never attacks, and the fight gives no gold or card reward.",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "draw": "Kill the dummy within 3 turns to win the prize",
+     "options": [
+      {
+       "id": "SETTING_1",
+       "name": "Setting 1",
+       "text": "A 75 HP dummy. Win: any potion, all equally likely."
+      },
+      {
+       "id": "SETTING_2",
+       "name": "Setting 2",
+       "fight": "BATTLEWORN_DUMMY_EVENT_V2_ENCOUNTER",
+       "text": "A 150 HP dummy. Win: [gold]Upgrade[/gold] 2 random cards."
+      },
+      {
+       "id": "SETTING_3",
+       "name": "Setting 3",
+       "roll": "relic",
+       "fight": "BATTLEWORN_DUMMY_EVENT_V3_ENCOUNTER",
+       "text": "A 300 HP dummy."
+      }
+     ]
+    }
+   ]
+  },
+  "ROUND_TEA_PARTY": {
+   "from": "RoundTeaParty.cs",
+   "when": "Only with 12 HP or more",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "ENJOY_TEA",
+       "name": "Enjoy Your Tea",
+       "relic": "ROYAL_POISON",
+       "text": "Heal to full HP. Royal Poison: lose 4 HP at the start of each fight."
+      },
+      {
+       "id": "PICK_FIGHT",
+       "name": "Pick a Fight",
+       "hp": -11,
+       "roll": "relic"
+      }
+     ]
+    }
+   ]
+  },
+  "WOOD_CARVINGS": {
+   "from": "WoodCarvings.cs",
+   "when": "Only with a starter card in your deck",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "draw": "Bird and Torus [gold]Transform[/gold] a starter card you choose",
+     "options": [
+      {
+       "id": "BIRD",
+       "name": "Bird",
+       "card": "peck",
+       "adds": [
+        "PECK"
+       ]
+      },
+      {
+       "id": "SNAKE",
+       "name": "Snake",
+       "text": "[gold]Enchant[/gold] a card you choose with [purple]Slither[/purple]: its cost is random 0–3 when drawn.",
+       "needs": "Greyed out if no card can take Slither."
+      },
+      {
+       "id": "TORUS",
+       "name": "Torus",
+       "card": "toric_toughness",
+       "adds": [
+        "TORIC_TOUGHNESS"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "AMALGAMATOR": {
+   "from": "Amalgamator.cs",
+   "when": "Only with 2 basic Strikes and 2 basic Defends",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "COMBINE_STRIKES",
+       "name": "Combine Strikes",
+       "card": "ultimate_strike",
+       "adds": [
+        "ULTIMATE_STRIKE"
+       ],
+       "text": "Remove 2 basic Strikes you choose."
+      },
+      {
+       "id": "COMBINE_DEFENDS",
+       "name": "Combine Defends",
+       "card": "ultimate_defend",
+       "adds": [
+        "ULTIMATE_DEFEND"
+       ],
+       "text": "Remove 2 basic Defends you choose."
+      }
+     ]
+    }
+   ]
+  },
+  "NONUPEIPE": {
+   "from": "Nonupeipe.cs",
+   "offers": "relic",
+   "steps": [
+    {
+     "label": "Relics",
+     "draw": "3 of these, at random. 33% each when Beautiful Bracelet can't show.",
+     "options": [
+      {
+       "id": "BLESSED_ANTLER",
+       "chance": 0.3,
+       "text": "Gain 1 Energy each turn. Each fight, 3 Dazed are shuffled into your draw pile."
+      },
+      {
+       "id": "BRILLIANT_SCARF",
+       "chance": 0.3,
+       "text": "The 6th card you play each turn is free."
+      },
+      {
+       "id": "DELICATE_FROND",
+       "chance": 0.3,
+       "text": "Each fight starts by filling your empty potion slots with random potions."
+      },
+      {
+       "id": "DIAMOND_DIADEM",
+       "chance": 0.3,
+       "text": "Start each fight with 20 Block; it isn't removed on your 2nd turn."
+      },
+      {
+       "id": "FUR_COAT",
+       "chance": 0.3,
+       "text": "8 random fights are marked: enemies there have 1 HP."
+      },
+      {
+       "id": "GLITTER",
+       "chance": 0.3,
+       "text": "Every card reward is enchanted with Glam: Replay once per fight."
+      },
+      {
+       "id": "JEWELRY_BOX",
+       "chance": 0.3,
+       "adds": [
+        "APOTHEOSIS"
+       ],
+       "text": "Play it to Upgrade ALL your cards."
+      },
+      {
+       "id": "LOOMING_FRUIT",
+       "chance": 0.3,
+       "maxHp": 31
+      },
+      {
+       "id": "SIGNET_RING",
+       "chance": 0.3,
+       "gold": 888
+      },
+      {
+       "id": "BEAUTIFUL_BRACELET",
+       "chance": 0.3,
+       "only": "Only with 4+ cards that can take Swift",
+       "text": "Enchant 4 random cards with Swift: the first time you play each, draw 2."
+      }
+     ]
+    }
+   ]
+  },
+  "SHRINE_OF_THE_WARLORD": {
+   "from": "ShrineOfTheWarlord.cs",
+   "when": "Only if Tanx isn't this act's Ancient",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "TAKE_WEAPON",
+       "name": "Take the Weapon",
+       "adds": [
+        "MIGHTY_WEAPON"
+       ],
+       "text": "Costs 1: deal 25 damage to ALL enemies, add 2 Dazed to your draw pile."
+      },
+      {
+       "id": "TAKE_SHIELD",
+       "name": "Take the Shield",
+       "adds": [
+        "MIGHTY_SHIELD"
+       ],
+       "text": "Costs 1: gain 20 Block, add 3 Dazed to your draw pile."
+      },
+      {
+       "id": "TAKE_WINGS",
+       "name": "Take the Wings",
+       "relic": "MIGHTY_WINGS",
+       "adds": [
+        "CLUMSY"
+       ],
+       "text": "Mighty Wings: a hit of 30+ attack damage gives you 2 Strength."
+      }
+     ]
+    }
+   ]
+  },
+  "SPIRIT_GRAFTER": {
+   "from": "SpiritGrafter.cs",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "LET_IT_IN",
+       "name": "Let It In",
+       "hp": 25,
+       "card": "metamorphosis",
+       "adds": [
+        "METAMORPHOSIS"
+       ]
+      },
+      {
+       "id": "REJECTION",
+       "name": "Rejection",
+       "hp": -10,
+       "text": "[gold]Upgrade[/gold] a card you choose."
+      }
+     ]
+    }
+   ]
+  },
+  "RELIC_TRADER": {
+   "from": "RelicTrader.cs",
+   "when": "From Act 2, only with 5 relics he'll trade",
+   "note": "You must trade. He won't take Starter, Event or Ancient relics, used-up ones or pickup-effect ones.",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "draw": "Each trades one of your relics, at random, for a new one; both are named",
+     "options": [
+      {
+       "id": "TOP",
+       "name": "Take the Top One",
+       "roll": "relic"
+      },
+      {
+       "id": "MIDDLE",
+       "name": "Take the Middle One",
+       "roll": "relic"
+      },
+      {
+       "id": "BOTTOM",
+       "name": "Take the Bottom One",
+       "roll": "relic"
+      }
+     ]
+    }
+   ]
+  },
+  "DENSE_VEGETATION": {
+   "from": "DenseVegetation.cs",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "TRUDGE_ON",
+       "name": "Trudge On",
+       "gold": [
+        61,
+        99
+       ],
+       "hp": -8
+      },
+      {
+       "id": "REST",
+       "name": "Rest",
+       "text": "Heal as much as resting at a Rest Site would."
+      }
+     ]
+    },
+    {
+     "page": "REST",
+     "label": "After resting",
+     "options": [
+      {
+       "id": "FIGHT",
+       "name": "Fight!",
+       "fight": "DENSE_VEGETATION_EVENT_ENCOUNTER"
+      }
+     ]
+    }
+   ]
+  },
+  "JUNGLE_MAZE_ADVENTURE": {
+   "from": "JungleMazeAdventure.cs",
+   "note": "Each gold amount is rolled when you arrive and shown on its button.",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "SOLO_QUEST",
+       "name": "Solo Quest",
+       "hp": -18,
+       "gold": [
+        135,
+        164
+       ]
+      },
+      {
+       "id": "JOIN_FORCES",
+       "name": "Join Forces",
+       "gold": [
+        35,
+        64
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "TEA_MASTER": {
+   "from": "TeaMaster.cs",
+   "when": "Acts 1 and 2, with 150 gold or more",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "BONE_TEA",
+       "name": "Bone Tea",
+       "gold": -50,
+       "relic": "BONE_TEA",
+       "text": "Upgrade your starting hand in your next fight."
+      },
+      {
+       "id": "EMBER_TEA",
+       "name": "Ember Tea",
+       "gold": -150,
+       "relic": "EMBER_TEA",
+       "text": "Gain 2 [gold]Strength[/gold] at the start of your next 5 fights."
+      },
+      {
+       "id": "TEA_OF_DISCOURTESY",
+       "name": "Tea of Discourtesy",
+       "relic": "TEA_OF_DISCOURTESY",
+       "text": "Your next fight starts with 2 [gold]Dazed[/gold] in your draw pile."
+      }
+     ]
+    }
+   ]
+  },
+  "HUNGRY_FOR_MUSHROOMS": {
+   "from": "HungryForMushrooms.cs, BigMushroom.cs and FragrantMushroom.cs",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "BIG_MUSHROOM",
+       "name": "Big Mushroom",
+       "relic": "BIG_MUSHROOM",
+       "maxHp": 20,
+       "text": "Draw 2 fewer cards on the first turn of every fight."
+      },
+      {
+       "id": "FRAGRANT_MUSHROOM",
+       "name": "Fragrant Mushroom",
+       "relic": "FRAGRANT_MUSHROOM",
+       "hp": -15,
+       "text": "Upgrade 2 random cards."
+      }
+     ]
+    }
+   ]
+  },
+  "LUMINOUS_CHOIR": {
+   "from": "LuminousChoir.cs",
+   "when": "Only with 149 Gold or more",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "REACH_INTO_THE_FLESH",
+       "name": "Reach into the Flesh",
+       "adds": [
+        "SPORE_MIND"
+       ],
+       "text": "Remove 2 cards you choose."
+      },
+      {
+       "id": "OFFER_TRIBUTE",
+       "name": "Offer Tribute",
+       "gold": [
+        -149,
+        -100
+       ],
+       "roll": "relic"
+      }
+     ]
+    }
+   ]
+  },
+  "LOST_WISP": {
+   "from": "LostWisp.cs",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "CLAIM",
+       "name": "Capture the Wisp",
+       "relic": "LOST_WISP",
+       "adds": [
+        "DECAY"
+       ],
+       "text": "Lost Wisp: whenever you play a Power, deal 8 damage to ALL enemies."
+      },
+      {
+       "id": "SEARCH",
+       "name": "Search the Nearby Area",
+       "gold": [
+        45,
+        75
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "DROWNING_BEACON": {
+   "from": "DrowningBeacon.cs",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "BOTTLE",
+       "name": "Bottle",
+       "text": "A Glowwater Potion: Exhaust your hand, draw 10 cards."
+      },
+      {
+       "id": "CLIMB",
+       "name": "Climb",
+       "maxHp": -13,
+       "relic": "FRESNEL_LENS",
+       "text": "Fresnel Lens: cards you add that gain Block get Nimble 2."
+      }
+     ]
+    }
+   ]
+  },
+  "THE_LANTERN_KEY": {
+   "from": "TheLanternKey.cs and LanternKey.cs",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "RETURN_THE_KEY",
+       "name": "Return the Key",
+       "gold": 100
+      },
+      {
+       "id": "KEEP_THE_KEY",
+       "name": "Keep the Key",
+       "keys": [
+        "KEEP_THE_KEY.FIGHT"
+       ],
+       "fight": "MYSTERIOUS_KNIGHT_EVENT_ENCOUNTER",
+       "adds": [
+        "LANTERN_KEY"
+       ],
+       "text": "Win for the key: your first Act 3 ? room is War Historian Repy."
+      }
+     ]
+    }
+   ]
+  },
+  "FIELD_OF_MAN_SIZED_HOLES": {
+   "from": "FieldOfManSizedHoles.cs",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "RESIST",
+       "name": "Resist",
+       "adds": [
+        "NORMALITY"
+       ],
+       "text": "Remove 2 cards you choose."
+      },
+      {
+       "id": "ENTER_YOUR_HOLE",
+       "name": "Enter Your Hole",
+       "text": "A card you choose gets Perfect Fit: when shuffled in, it goes on top."
+      }
+     ]
+    }
+   ]
+  },
+  "BYRDONIS_NEST": {
+   "from": "ByrdonisNest.cs",
+   "when": "Only if you have no pet",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "EAT",
+       "name": "Eat the Egg",
+       "maxHp": 7
+      },
+      {
+       "id": "TAKE",
+       "name": "Take the Egg",
+       "card": "byrdonis_egg",
+       "adds": [
+        "BYRDONIS_EGG"
+       ],
+       "text": "Hatch it at a Rest Site."
+      }
+     ]
+    }
+   ]
+  },
+  "MUSEUM_OF_TORTURE": {
+   "from": "MuseumOfTorture.cs",
+   "when": "Act 2 only",
+   "steps": [
+    {
+     "page": "DISPLAY",
+     "options": [
+      {
+       "id": "TAKE",
+       "name": "Take It",
+       "text": "The relic is named before you choose. Adds a random curse.",
+       "outcomes": [
+        {
+         "label": "Obsidian Vice",
+         "p": 0.3333
+        },
+        {
+         "label": "Thumbscrew",
+         "p": 0.3333
+        },
+        {
+         "label": "Tormentous Collar",
+         "p": 0.3334
+        }
+       ]
+      },
+      {
+       "id": "BREAK_OUT",
+       "name": "Break Out",
+       "maxHp": -10
+      }
+     ]
+    }
+   ]
+  },
+  "UNREST_SITE": {
+   "from": "UnrestSite.cs",
+   "when": "Only at 70% HP or less",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "REST",
+       "name": "Rest Anyways",
+       "adds": [
+        "POOR_SLEEP"
+       ],
+       "text": "Heal to full HP."
+      },
+      {
+       "id": "KILL",
+       "name": "Kill the Trees",
+       "maxHp": -8,
+       "roll": "relic"
+      }
+     ]
+    }
+   ]
+  },
+  "WELLSPRING": {
+   "from": "Wellspring.cs",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "BOTTLE",
+       "name": "Bottle",
+       "text": "A random potion.",
+       "outcomes": [
+        {
+         "label": "Common",
+         "p": 0.3333,
+         "tone": "common"
+        },
+        {
+         "label": "Uncommon",
+         "p": 0.3333,
+         "tone": "uncommon"
+        },
+        {
+         "label": "Rare",
+         "p": 0.3334,
+         "tone": "rare"
+        }
+       ]
+      },
+      {
+       "id": "BATHE",
+       "name": "Bathe",
+       "adds": [
+        "GUILTY"
+       ],
+       "text": "Remove a card you choose."
+      }
+     ]
+    }
+   ]
+  },
+  "STONE_OF_ALL_TIME": {
+   "from": "StoneOfAllTime.cs",
+   "when": "Act 2 only, with a potion",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "LIFT",
+       "name": "Drink and Lift",
+       "maxHp": 10,
+       "text": "Lose a random potion, named on the button."
+      },
+      {
+       "id": "PUSH",
+       "name": "Push",
+       "hp": -6,
+       "text": "Enchant an Attack with [purple]Vigorous[/purple]: +8 damage the first time it's played.",
+       "needs": "Greyed out without an Attack that can be enchanted."
+      }
+     ]
+    }
+   ]
+  },
+  "COLORFUL_PHILOSOPHERS": {
+   "from": "ColorfulPhilosophers.cs",
+   "note": "Each color gives a Common, an Uncommon and a Rare card reward from that character.",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "draw": "3 of the other 5 colors, at random",
+     "options": [
+      {
+       "id": "NECROBINDER",
+       "name": "Pink",
+       "chance": 0.6,
+       "text": "Necrobinder cards."
+      },
+      {
+       "id": "IRONCLAD",
+       "name": "Red",
+       "chance": 0.6,
+       "text": "Ironclad cards."
+      },
+      {
+       "id": "REGENT",
+       "name": "Orange",
+       "chance": 0.6,
+       "text": "Regent cards."
+      },
+      {
+       "id": "FOOL",
+       "name": "Yellow",
+       "chance": 0.6,
+       "text": "Fool cards."
+      },
+      {
+       "id": "SILENT",
+       "name": "Green",
+       "chance": 0.6,
+       "text": "Silent cards."
+      },
+      {
+       "id": "DEFECT",
+       "name": "Blue",
+       "chance": 0.6,
+       "text": "Defect cards."
+      }
+     ]
+    }
+   ]
+  },
+  "WATERLOGGED_SCRIPTORIUM": {
+   "from": "WaterloggedScriptorium.cs",
+   "when": "Only with 55 Gold or more",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "BLOODY_INK",
+       "name": "Bloody Ink",
+       "maxHp": 6
+      },
+      {
+       "id": "TENTACLE_QUILL",
+       "name": "Tentacle Quill",
+       "gold": -55,
+       "text": "[gold]Enchant[/gold] a card you choose with [purple]Steady[/purple]: it gains [gold]Retain[/gold]."
+      },
+      {
+       "id": "PRICKLY_SPONGE",
+       "name": "Prickly Sponge",
+       "gold": -120,
+       "text": "[gold]Enchant[/gold] 2 cards you choose with [purple]Steady[/purple].",
+       "needs": "Greyed out if you can't pay."
+      }
+     ]
+    }
+   ]
+  },
+  "WAR_HISTORIAN_REPY": {
+   "from": "WarHistorianRepy.cs",
+   "when": "Only with a Lantern Key, as your first ? room in Act 3",
+   "note": "With a second Lantern Key, you then take the other one too.",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "UNLOCK_CAGE",
+       "name": "Unlock the Cage",
+       "relic": "HISTORY_COURSE",
+       "text": "History Course: at the start of your turn, play a copy of your last Attack."
+      },
+      {
+       "id": "UNLOCK_CHEST",
+       "name": "Unlock the Chest",
+       "roll": {
+        "of": "relic",
+        "times": 2
+       },
+       "text": "Plus 2 random potions."
+      }
+     ]
+    }
+   ]
+  },
+  "TRASH_HEAP": {
+   "from": "TrashHeap.cs",
+   "when": "Only with 6 HP or more",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "DIVE_IN",
+       "name": "Dive In",
+       "hp": -8,
+       "outcomes": [
+        {
+         "label": "Darkstone Periapt",
+         "p": 0.2
+        },
+        {
+         "label": "Dream Catcher",
+         "p": 0.2
+        },
+        {
+         "label": "Hand Drill",
+         "p": 0.2
+        },
+        {
+         "label": "Maw Bank",
+         "p": 0.2
+        },
+        {
+         "label": "The Boot",
+         "p": 0.2
+        }
+       ]
+      },
+      {
+       "id": "GRAB",
+       "name": "Grab Random Junk",
+       "gold": 100,
+       "outcomes": [
+        {
+         "label": "Caltrops",
+         "p": 0.1
+        },
+        {
+         "label": "Clash",
+         "p": 0.1
+        },
+        {
+         "label": "Distraction",
+         "p": 0.1
+        },
+        {
+         "label": "Dual Wield",
+         "p": 0.1
+        },
+        {
+         "label": "Entrench",
+         "p": 0.1
+        },
+        {
+         "label": "Hello World",
+         "p": 0.1
+        },
+        {
+         "label": "Outmaneuver",
+         "p": 0.1
+        },
+        {
+         "label": "Rebound",
+         "p": 0.1
+        },
+        {
+         "label": "Rip and Tear",
+         "p": 0.1
+        },
+        {
+         "label": "Stack",
+         "p": 0.1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "WUPPY_IN_TROUBLE": {
+   "from": "WuppyInTrouble.cs",
+   "when": "Only if you have no pet",
+   "note": "Wuppy takes all attack damage for you in fights, until its HP runs out.",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "HELP_IMMEDIATELY",
+       "name": "Help Immediately",
+       "relic": "WUPPY",
+       "adds": [
+        "INJURY"
+       ],
+       "text": "Wuppy has 60 HP."
+      },
+      {
+       "id": "BE_CAUTIOUS",
+       "name": "Be Cautious",
+       "relic": "WUPPY",
+       "text": "Lose 5% of your current HP. Wuppy has 30 HP."
+      },
+      {
+       "id": "IGNORE",
+       "name": "Ignore",
+       "text": "A random potion; every potion equally likely."
+      }
+     ]
+    }
+   ]
+  },
+  "WHISPERING_HOLLOW": {
+   "from": "WhisperingHollow.cs",
+   "when": "Only with 44 gold or more",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "GOLD",
+       "name": "Exchange Gold",
+       "gold": [
+        -44,
+        -26
+       ],
+       "roll": {
+        "of": "potion",
+        "times": 2
+       }
+      },
+      {
+       "id": "HUG",
+       "name": "Hug the Tree",
+       "hp": -9,
+       "text": "Transform a card you choose."
+      }
+     ]
+    }
+   ]
+  },
+  "DOORS_OF_LIGHT_AND_DARK": {
+   "from": "DoorsOfLightAndDark.cs",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "LIGHT",
+       "name": "Light Door",
+       "text": "Upgrade a card you choose."
+      },
+      {
+       "id": "DARK",
+       "name": "Dark Door",
+       "text": "Remove a card you choose."
+      }
+     ]
+    }
+   ]
+  },
+  "PUNCH_OFF": {
+   "from": "PunchOff.cs",
+   "when": "Only from floor 6 on",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "NAB",
+       "name": "Nab",
+       "adds": [
+        "INJURY"
+       ],
+       "roll": "relic"
+      },
+      {
+       "id": "I_CAN_TAKE_THEM",
+       "name": "I Can Take Them"
+      }
+     ]
+    },
+    {
+     "page": "I_CAN_TAKE_THEM",
+     "label": "The fight",
+     "options": [
+      {
+       "id": "FIGHT",
+       "name": "Fight",
+       "roll": "relic",
+       "fight": "PUNCH_CONSTRUCT_NORMAL",
+       "text": "Two of them. Win: a random potion too, plus the usual rewards."
+      }
+     ]
+    }
+   ]
+  },
+  "GRAVE_OF_THE_FORGOTTEN": {
+   "from": "GraveOfTheForgotten.cs",
+   "when": "Only with a card that Exhausts and can be enchanted",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "options": [
+      {
+       "id": "CONFRONT",
+       "name": "Confront with Truth",
+       "adds": [
+        "DECAY"
+       ],
+       "text": "A card you choose that Exhausts loses Exhaust."
+      },
+      {
+       "id": "ACCEPT",
+       "name": "Accept the Forgotten Soul",
+       "relic": "FORGOTTEN_SOUL",
+       "text": "Whenever you Exhaust a card, deal 1 damage to a random enemy."
+      }
+     ]
+    }
+   ]
+  },
+  "ENDLESS_CONVEYOR": {
+   "from": "EndlessConveyor.cs",
+   "when": "Only with 120 gold or more",
+   "note": "Out of gold, the dish is greyed out, even a free Golden Fysh.",
+   "steps": [
+    {
+     "page": "INITIAL",
+     "draw": "Beside the first dish, which you see before paying",
+     "options": [
+      {
+       "id": "OBSERVE_CHEF",
+       "name": "Observe the Chef",
+       "text": "Upgrade a random card."
+      }
+     ]
+    },
+    {
+     "page": "ALL",
+     "label": "Dishes",
+     "draw": "One at a time, by weight, never twice running. Odds after the first, if all can show.",
+     "options": [
+      {
+       "id": "CAVIAR",
+       "name": "Caviar",
+       "chance": 0.2209,
+       "gold": -40,
+       "maxHp": 4
+      },
+      {
+       "id": "CLAM_ROLL",
+       "name": "Clam Roll",
+       "chance": 0.2209,
+       "gold": -40,
+       "hp": 10,
+       "only": "Only if you're below Max HP"
+      },
+      {
+       "id": "SPICY_SNAPPY",
+       "name": "Spicy Snappy",
+       "chance": 0.1279,
+       "gold": -40,
+       "text": "Upgrade a random card."
+      },
+      {
+       "id": "JELLY_LIVER",
+       "name": "Jelly Liver",
+       "chance": 0.1279,
+       "gold": -40,
+       "text": "Transform a card you choose."
+      },
+      {
+       "id": "FRIED_EEL",
+       "name": "Fried Eel",
+       "chance": 0.1279,
+       "gold": -40,
+       "text": "A random Colorless card.",
+       "outcomes": [
+        {
+         "label": "Uncommon",
+         "p": 0.9851
+        },
+        {
+         "label": "Rare",
+         "p": 0.0149
+        }
+       ]
+      },
+      {
+       "id": "SUSPICIOUS_CONDIMENT",
+       "name": "Suspicious Condiment",
+       "chance": 0.1279,
+       "gold": -40,
+       "text": "A random potion; every potion equally likely.",
+       "only": "Only with an empty potion slot"
+      },
+      {
+       "id": "GOLDEN_FYSH",
+       "name": "Golden Fysh",
+       "chance": 0.0465,
+       "gold": 75,
+       "only": "Only from the 2nd dish on"
+      },
+      {
+       "id": "SEAPUNK_SALAD",
+       "name": "Seapunk Salad",
+       "gold": -40,
+       "adds": [
+        "FEEDING_FRENZY"
+       ],
+       "only": "Only as the 5th, 10th, 15th… dish, and always then"
+      }
+     ]
+    },
+    {
+     "page": "GRAB_SOMETHING_OFF_THE_BELT",
+     "label": "After each grab",
+     "draw": "Beside the next dish",
+     "options": [
+      {
+       "id": "LEAVE",
+       "name": "Leave"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

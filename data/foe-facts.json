@@ -1,0 +1,7770 @@
+{
+ "version": "v0.115.0",
+ "ascension": true,
+ "encounters": {
+  "AEONGLASS_BOSS": {
+   "name": "Aeonglass",
+   "kind": "boss",
+   "act": 3,
+   "zone": "GLORY",
+   "monsters": [
+    "AEONGLASS"
+   ]
+  },
+  "AXEBOTS_NORMAL": {
+   "name": "Axebot",
+   "kind": "hard",
+   "act": 3,
+   "zone": "GLORY",
+   "monsters": [
+    "AXEBOT"
+   ]
+  },
+  "BATTLEWORN_DUMMY_EVENT_V2_ENCOUNTER": {
+   "name": "Battleworn Dummy · Setting 2",
+   "kind": "event",
+   "act": null,
+   "zone": null,
+   "monsters": [
+    "BATTLE_FRIEND_V2"
+   ],
+   "event": "BATTLEWORN_DUMMY"
+  },
+  "BATTLEWORN_DUMMY_EVENT_V3_ENCOUNTER": {
+   "name": "Battleworn Dummy · Setting 3",
+   "kind": "event",
+   "act": null,
+   "zone": null,
+   "monsters": [
+    "BATTLE_FRIEND_V3"
+   ],
+   "event": "BATTLEWORN_DUMMY"
+  },
+  "BOWLBUGS_NORMAL": {
+   "name": "Bowlbug Swarm",
+   "kind": "hard",
+   "act": 2,
+   "zone": "HIVE",
+   "monsters": [
+    "BOWLBUG_EGG",
+    "BOWLBUG_NECTAR",
+    "BOWLBUG_ROCK",
+    "BOWLBUG_SILK"
+   ]
+  },
+  "BOWLBUGS_WEAK": {
+   "name": "Bowlbugs",
+   "kind": "easy",
+   "act": 2,
+   "zone": "HIVE",
+   "monsters": [
+    "BOWLBUG_EGG",
+    "BOWLBUG_NECTAR",
+    "BOWLBUG_ROCK"
+   ]
+  },
+  "BYGONE_EFFIGY_ELITE": {
+   "name": "Bygone Effigy",
+   "kind": "elite",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "BYGONE_EFFIGY"
+   ]
+  },
+  "BYRDONIS_ELITE": {
+   "name": "Byrdonis",
+   "kind": "elite",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "BYRDONIS"
+   ]
+  },
+  "CEREMONIAL_BEAST_BOSS": {
+   "name": "Ceremonial Beast",
+   "kind": "boss",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "CEREMONIAL_BEAST"
+   ]
+  },
+  "CHOMPERS_NORMAL": {
+   "name": "An Automaton Pair",
+   "kind": "hard",
+   "act": 2,
+   "zone": "HIVE",
+   "monsters": [
+    "CHOMPER"
+   ]
+  },
+  "CONSTRUCT_MENAGERIE_NORMAL": {
+   "name": "Construct Menagerie",
+   "kind": "hard",
+   "act": 3,
+   "zone": "GLORY",
+   "monsters": [
+    "CUBEX_CONSTRUCT",
+    "PUNCH_CONSTRUCT"
+   ]
+  },
+  "CORPSE_SLUGS_NORMAL": {
+   "name": "Many Corpse Slugs",
+   "kind": "hard",
+   "act": 1,
+   "zone": "UNDERDOCKS",
+   "monsters": [
+    "CORPSE_SLUG"
+   ]
+  },
+  "CORPSE_SLUGS_WEAK": {
+   "name": "Corpse Slugs",
+   "kind": "easy",
+   "act": 1,
+   "zone": "UNDERDOCKS",
+   "monsters": [
+    "CORPSE_SLUG"
+   ]
+  },
+  "CUBEX_CONSTRUCT_NORMAL": {
+   "name": "Cubex Construct",
+   "kind": "hard",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "CUBEX_CONSTRUCT"
+   ]
+  },
+  "CULTISTS_NORMAL": {
+   "name": "Cultists",
+   "kind": "hard",
+   "act": 1,
+   "zone": "UNDERDOCKS",
+   "monsters": [
+    "CALCIFIED_CULTIST",
+    "DAMP_CULTIST"
+   ]
+  },
+  "DECIMILLIPEDE_ELITE": {
+   "name": "The Decimillipede",
+   "kind": "elite",
+   "act": 2,
+   "zone": "HIVE",
+   "monsters": [
+    "DECIMILLIPEDE_SEGMENT_BACK",
+    "DECIMILLIPEDE_SEGMENT_FRONT",
+    "DECIMILLIPEDE_SEGMENT_MIDDLE"
+   ]
+  },
+  "DENSE_VEGETATION_EVENT_ENCOUNTER": {
+   "name": "Wrigglers",
+   "kind": "event",
+   "act": null,
+   "zone": null,
+   "monsters": [
+    "WRIGGLER"
+   ],
+   "event": "DENSE_VEGETATION"
+  },
+  "DEVOTED_SCULPTOR_WEAK": {
+   "name": "Devoted Sculptor",
+   "kind": "easy",
+   "act": 3,
+   "zone": "GLORY",
+   "monsters": [
+    "DEVOTED_SCULPTOR"
+   ]
+  },
+  "ENTOMANCER_ELITE": {
+   "name": "Entomancer",
+   "kind": "elite",
+   "act": 2,
+   "zone": "HIVE",
+   "monsters": [
+    "ENTOMANCER"
+   ]
+  },
+  "EXOSKELETONS_NORMAL": {
+   "name": "Many Exoskeletons",
+   "kind": "hard",
+   "act": 2,
+   "zone": "HIVE",
+   "monsters": [
+    "EXOSKELETON"
+   ]
+  },
+  "EXOSKELETONS_WEAK": {
+   "name": "Exoskeletons",
+   "kind": "easy",
+   "act": 2,
+   "zone": "HIVE",
+   "monsters": [
+    "EXOSKELETON"
+   ]
+  },
+  "FABRICATOR_NORMAL": {
+   "name": "Fabricator",
+   "kind": "hard",
+   "act": 3,
+   "zone": "GLORY",
+   "monsters": [
+    "FABRICATOR"
+   ]
+  },
+  "FAKE_MERCHANT_EVENT_ENCOUNTER": {
+   "name": "The Merchant???",
+   "kind": "event",
+   "act": null,
+   "zone": null,
+   "monsters": [
+    "FAKE_MERCHANT_MONSTER"
+   ],
+   "event": "FAKE_MERCHANT"
+  },
+  "FLYCONID_NORMAL": {
+   "name": "Shroom and Slime",
+   "kind": "hard",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "FLYCONID",
+    "LEAF_SLIME_M",
+    "TWIG_SLIME_M"
+   ]
+  },
+  "FOGMOG_NORMAL": {
+   "name": "Fogmog",
+   "kind": "hard",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "EYE_WITH_TEETH",
+    "FOGMOG"
+   ]
+  },
+  "FOSSIL_STALKER_NORMAL": {
+   "name": "Fossil Stalker",
+   "kind": "hard",
+   "act": 1,
+   "zone": "UNDERDOCKS",
+   "monsters": [
+    "FOSSIL_STALKER"
+   ]
+  },
+  "FROG_KNIGHT_NORMAL": {
+   "name": "Frog Knight",
+   "kind": "hard",
+   "act": 3,
+   "zone": "GLORY",
+   "monsters": [
+    "FROG_KNIGHT"
+   ]
+  },
+  "FUZZY_WURM_CRAWLER_WEAK": {
+   "name": "Fuzzy Wurm Crawler",
+   "kind": "easy",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "FUZZY_WURM_CRAWLER"
+   ]
+  },
+  "GLOBE_HEAD_NORMAL": {
+   "name": "A Lone Globe Head",
+   "kind": "hard",
+   "act": 3,
+   "zone": "GLORY",
+   "monsters": [
+    "GLOBE_HEAD"
+   ]
+  },
+  "GREMLIN_MERC_NORMAL": {
+   "name": "Two Gremlins in a Trenchcoat",
+   "kind": "hard",
+   "act": 1,
+   "zone": "UNDERDOCKS",
+   "monsters": [
+    "FAT_GREMLIN",
+    "GREMLIN_MERC",
+    "SNEAKY_GREMLIN"
+   ]
+  },
+  "HAUNTED_SHIP_NORMAL": {
+   "name": "Haunted Ship",
+   "kind": "hard",
+   "act": 1,
+   "zone": "UNDERDOCKS",
+   "monsters": [
+    "HAUNTED_SHIP"
+   ]
+  },
+  "HUNTER_KILLER_NORMAL": {
+   "name": "Hunter Killer",
+   "kind": "hard",
+   "act": 2,
+   "zone": "HIVE",
+   "monsters": [
+    "HUNTER_KILLER"
+   ]
+  },
+  "INFESTED_PRISMS_ELITE": {
+   "name": "Infested Prism",
+   "kind": "elite",
+   "act": 2,
+   "zone": "HIVE",
+   "monsters": [
+    "INFESTED_PRISM"
+   ]
+  },
+  "INKLETS_NORMAL": {
+   "name": "Inklets",
+   "kind": "hard",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "INKLET"
+   ]
+  },
+  "KAISER_CRAB_BOSS": {
+   "name": "Kaiser Crab",
+   "kind": "boss",
+   "act": 2,
+   "zone": "HIVE",
+   "monsters": [
+    "CRUSHER",
+    "ROCKET"
+   ]
+  },
+  "KNIGHTS_ELITE": {
+   "name": "Knight Gang",
+   "kind": "elite",
+   "act": 3,
+   "zone": "GLORY",
+   "monsters": [
+    "FLAIL_KNIGHT",
+    "MAGI_KNIGHT",
+    "SPECTRAL_KNIGHT"
+   ]
+  },
+  "KNOWLEDGE_DEMON_BOSS": {
+   "name": "Knowledge Demon",
+   "kind": "boss",
+   "act": 2,
+   "zone": "HIVE",
+   "monsters": [
+    "KNOWLEDGE_DEMON"
+   ]
+  },
+  "LAGAVULIN_MATRIARCH_BOSS": {
+   "name": "Lagavulin Matriarch",
+   "kind": "boss",
+   "act": 1,
+   "zone": "UNDERDOCKS",
+   "monsters": [
+    "LAGAVULIN_MATRIARCH"
+   ]
+  },
+  "LIVING_FOG_NORMAL": {
+   "name": "Living Fog",
+   "kind": "hard",
+   "act": 1,
+   "zone": "UNDERDOCKS",
+   "monsters": [
+    "GAS_BOMB",
+    "LIVING_FOG"
+   ]
+  },
+  "LOUSE_PROGENITOR_NORMAL": {
+   "name": "Louse Progenitor",
+   "kind": "hard",
+   "act": 2,
+   "zone": "HIVE",
+   "monsters": [
+    "LOUSE_PROGENITOR"
+   ]
+  },
+  "MAWLER_NORMAL": {
+   "name": "Mawler",
+   "kind": "hard",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "MAWLER"
+   ]
+  },
+  "MECHA_KNIGHT_ELITE": {
+   "name": "Mecha Knight",
+   "kind": "elite",
+   "act": 3,
+   "zone": "GLORY",
+   "monsters": [
+    "MECHA_KNIGHT"
+   ]
+  },
+  "MYSTERIOUS_KNIGHT_EVENT_ENCOUNTER": {
+   "name": "Mysterious Knight",
+   "kind": "event",
+   "act": null,
+   "zone": null,
+   "monsters": [
+    "MYSTERIOUS_KNIGHT"
+   ]
+  },
+  "MYTES_NORMAL": {
+   "name": "Mass of Mytes",
+   "kind": "hard",
+   "act": 2,
+   "zone": "HIVE",
+   "monsters": [
+    "MYTE"
+   ]
+  },
+  "NIBBITS_NORMAL": {
+   "name": "A Pair of Nibbits",
+   "kind": "hard",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "NIBBIT"
+   ]
+  },
+  "NIBBITS_WEAK": {
+   "name": "A Lone Nibbit",
+   "kind": "easy",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "NIBBIT"
+   ]
+  },
+  "OVERGROWTH_CRAWLERS": {
+   "name": "Overgrowth Crawlers",
+   "kind": "hard",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "FUZZY_WURM_CRAWLER",
+    "SHRINKER_BEETLE"
+   ]
+  },
+  "OVICOPTER_NORMAL": {
+   "name": "Ovicopter",
+   "kind": "hard",
+   "act": 2,
+   "zone": "HIVE",
+   "monsters": [
+    "OVICOPTER",
+    "TOUGH_EGG"
+   ]
+  },
+  "OWL_MAGISTRATE_NORMAL": {
+   "name": "Owl Magistrate",
+   "kind": "hard",
+   "act": 3,
+   "zone": "GLORY",
+   "monsters": [
+    "OWL_MAGISTRATE"
+   ]
+  },
+  "PHANTASMAL_GARDENERS_ELITE": {
+   "name": "Phantasmal Gardeners",
+   "kind": "elite",
+   "act": 1,
+   "zone": "UNDERDOCKS",
+   "monsters": [
+    "PHANTASMAL_GARDENER"
+   ]
+  },
+  "PHROG_PARASITE_ELITE": {
+   "name": "Phrog Parasite",
+   "kind": "elite",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "PHROG_PARASITE",
+    "WRIGGLER"
+   ]
+  },
+  "PUNCH_CONSTRUCT_NORMAL": {
+   "name": "Punch Construct",
+   "kind": "hard",
+   "act": 1,
+   "zone": "UNDERDOCKS",
+   "monsters": [
+    "PUNCH_CONSTRUCT"
+   ]
+  },
+  "QUEEN_BOSS": {
+   "name": "Queen",
+   "kind": "boss",
+   "act": 3,
+   "zone": "GLORY",
+   "monsters": [
+    "QUEEN",
+    "TORCH_HEAD_AMALGAM"
+   ]
+  },
+  "RUBY_RAIDERS_NORMAL": {
+   "name": "Ruby Raiders",
+   "kind": "hard",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "ASSASSIN_RUBY_RAIDER",
+    "AXE_RUBY_RAIDER",
+    "BRUTE_RUBY_RAIDER",
+    "CROSSBOW_RUBY_RAIDER",
+    "TRACKER_RUBY_RAIDER"
+   ]
+  },
+  "SCROLLS_OF_BITING_NORMAL": {
+   "name": "Many Scrolls of Biting",
+   "kind": "hard",
+   "act": 3,
+   "zone": "GLORY",
+   "monsters": [
+    "SCROLL_OF_BITING"
+   ]
+  },
+  "SCROLLS_OF_BITING_WEAK": {
+   "name": "Scrolls of Biting",
+   "kind": "easy",
+   "act": 3,
+   "zone": "GLORY",
+   "monsters": [
+    "SCROLL_OF_BITING"
+   ]
+  },
+  "SEAPUNK_NORMAL": {
+   "name": "Underdocks Wildlife",
+   "kind": "hard",
+   "act": 1,
+   "zone": "UNDERDOCKS",
+   "monsters": [
+    "CALCIFIED_CULTIST",
+    "SEAPUNK"
+   ]
+  },
+  "SEAPUNK_WEAK": {
+   "name": "Seapunk",
+   "kind": "easy",
+   "act": 1,
+   "zone": "UNDERDOCKS",
+   "monsters": [
+    "SEAPUNK"
+   ]
+  },
+  "SEWER_CLAM_NORMAL": {
+   "name": "Sewer Clam",
+   "kind": "hard",
+   "act": 1,
+   "zone": "UNDERDOCKS",
+   "monsters": [
+    "SEWER_CLAM"
+   ]
+  },
+  "SHRINKER_BEETLE_WEAK": {
+   "name": "Shrinker Beetle",
+   "kind": "easy",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "SHRINKER_BEETLE"
+   ]
+  },
+  "SKULKING_COLONY_ELITE": {
+   "name": "Skulking Colony",
+   "kind": "elite",
+   "act": 1,
+   "zone": "UNDERDOCKS",
+   "monsters": [
+    "SKULKING_COLONY"
+   ]
+  },
+  "SLIMED_BERSERKER_NORMAL": {
+   "name": "Slimed Berserker",
+   "kind": "hard",
+   "act": 3,
+   "zone": "GLORY",
+   "monsters": [
+    "SLIMED_BERSERKER"
+   ]
+  },
+  "SLIMES_NORMAL": {
+   "name": "Swarm of Slimes",
+   "kind": "hard",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "LEAF_SLIME_M",
+    "LEAF_SLIME_S",
+    "TWIG_SLIME_M",
+    "TWIG_SLIME_S"
+   ]
+  },
+  "SLIMES_WEAK": {
+   "name": "Group of Slimes",
+   "kind": "easy",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "LEAF_SLIME_M",
+    "LEAF_SLIME_S",
+    "TWIG_SLIME_M",
+    "TWIG_SLIME_S"
+   ]
+  },
+  "SLITHERING_STRANGLER_NORMAL": {
+   "name": "Strangler and Friend",
+   "kind": "hard",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "LEAF_SLIME_M",
+    "LEAF_SLIME_S",
+    "SLITHERING_STRANGLER",
+    "SNAPPING_JAXFRUIT",
+    "TWIG_SLIME_M",
+    "TWIG_SLIME_S"
+   ]
+  },
+  "SLUDGE_SPINNER_WEAK": {
+   "name": "Sludge Spinner",
+   "kind": "easy",
+   "act": 1,
+   "zone": "UNDERDOCKS",
+   "monsters": [
+    "SLUDGE_SPINNER"
+   ]
+  },
+  "SLUMBERING_BEETLE_NORMAL": {
+   "name": "Slumber Party",
+   "kind": "hard",
+   "act": 2,
+   "zone": "HIVE",
+   "monsters": [
+    "BOWLBUG_ROCK",
+    "BOWLBUG_SILK",
+    "SLUMBERING_BEETLE"
+   ]
+  },
+  "SNAPPING_JAXFRUIT_NORMAL": {
+   "name": "Overgrowth Flora",
+   "kind": "hard",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "FLYCONID",
+    "SNAPPING_JAXFRUIT"
+   ]
+  },
+  "SOUL_FYSH_BOSS": {
+   "name": "Soul Fysh",
+   "kind": "boss",
+   "act": 1,
+   "zone": "UNDERDOCKS",
+   "monsters": [
+    "SOUL_FYSH"
+   ]
+  },
+  "SOUL_NEXUS_ELITE": {
+   "name": "Soul Nexus",
+   "kind": "elite",
+   "act": 3,
+   "zone": "GLORY",
+   "monsters": [
+    "SOUL_NEXUS"
+   ]
+  },
+  "SPINY_TOAD_NORMAL": {
+   "name": "Spiny Toad",
+   "kind": "hard",
+   "act": 2,
+   "zone": "HIVE",
+   "monsters": [
+    "SPINY_TOAD"
+   ]
+  },
+  "TERROR_EEL_ELITE": {
+   "name": "Terror Eel",
+   "kind": "elite",
+   "act": 1,
+   "zone": "UNDERDOCKS",
+   "monsters": [
+    "TERROR_EEL"
+   ]
+  },
+  "TEST_SUBJECT_BOSS": {
+   "name": "Test Subject",
+   "kind": "boss",
+   "act": 3,
+   "zone": "GLORY",
+   "monsters": [
+    "TEST_SUBJECT"
+   ]
+  },
+  "THE_INSATIABLE_BOSS": {
+   "name": "The Insatiable",
+   "kind": "boss",
+   "act": 2,
+   "zone": "HIVE",
+   "monsters": [
+    "THE_INSATIABLE"
+   ]
+  },
+  "THE_KIN_BOSS": {
+   "name": "The Kin",
+   "kind": "boss",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "KIN_FOLLOWER",
+    "KIN_PRIEST"
+   ]
+  },
+  "THE_LOST_AND_FORGOTTEN_NORMAL": {
+   "name": "Lost and Forgotten",
+   "kind": "hard",
+   "act": 3,
+   "zone": "GLORY",
+   "monsters": [
+    "THE_FORGOTTEN",
+    "THE_LOST"
+   ]
+  },
+  "THE_OBSCURA_NORMAL": {
+   "name": "The Obscura",
+   "kind": "hard",
+   "act": 2,
+   "zone": "HIVE",
+   "monsters": [
+    "PARAFRIGHT",
+    "THE_OBSCURA"
+   ]
+  },
+  "THIEVING_HOPPER_WEAK": {
+   "name": "Thieving Hopper",
+   "kind": "easy",
+   "act": 2,
+   "zone": "HIVE",
+   "monsters": [
+    "THIEVING_HOPPER"
+   ]
+  },
+  "TOADPOLES_WEAK": {
+   "name": "Toadpoles",
+   "kind": "easy",
+   "act": 1,
+   "zone": "UNDERDOCKS",
+   "monsters": [
+    "TOADPOLE"
+   ]
+  },
+  "TUNNELER_WEAK": {
+   "name": "Tunneler",
+   "kind": "easy",
+   "act": 2,
+   "zone": "HIVE",
+   "monsters": [
+    "TUNNELER"
+   ]
+  },
+  "TURRET_OPERATOR_WEAK": {
+   "name": "Turret Operator",
+   "kind": "easy",
+   "act": 3,
+   "zone": "GLORY",
+   "monsters": [
+    "LIVING_SHIELD",
+    "TURRET_OPERATOR"
+   ]
+  },
+  "TWO_TAILED_RATS_NORMAL": {
+   "name": "Two-Tailed Rats",
+   "kind": "hard",
+   "act": 1,
+   "zone": "UNDERDOCKS",
+   "monsters": [
+    "TWO_TAILED_RAT"
+   ]
+  },
+  "VANTOM_BOSS": {
+   "name": "Vantom",
+   "kind": "boss",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "VANTOM"
+   ]
+  },
+  "VINE_SHAMBLER_NORMAL": {
+   "name": "Vine Shambler",
+   "kind": "hard",
+   "act": 1,
+   "zone": "OVERGROWTH",
+   "monsters": [
+    "VINE_SHAMBLER"
+   ]
+  },
+  "WATERFALL_GIANT_BOSS": {
+   "name": "Waterfall Giant",
+   "kind": "boss",
+   "act": 1,
+   "zone": "UNDERDOCKS",
+   "monsters": [
+    "WATERFALL_GIANT"
+   ]
+  }
+ },
+ "monsters": {
+  "AEONGLASS": {
+   "name": "Aeonglass",
+   "hp": [
+    535,
+    535
+   ],
+   "powers": [
+    {
+     "power": "ARTIFACT",
+     "amount": 3,
+     "text": "Negates debuffs."
+    }
+   ],
+   "moves": {
+    "EBB": {
+     "name": "Ebb",
+     "intent": "Attack + Defend",
+     "dmg": 26,
+     "hits": null,
+     "block": 33,
+     "heal": null,
+     "effects": []
+    },
+    "EYE_LASERS": {
+     "name": "Eye Lasers",
+     "intent": "Attack",
+     "dmg": 12,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "INCREASING_INTENSITY": {
+     "name": "Increasing Intensity",
+     "intent": "Status + Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "EBB",
+     "EYE_LASERS",
+     "INCREASING_INTENSITY"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "AXEBOT": {
+   "name": "Axebot",
+   "hp": [
+    80,
+    80
+   ],
+   "powers": [
+    {
+     "power": "STOCK",
+     "amount": 2,
+     "text": "When killed, a new Axebot is summoned in its place."
+    }
+   ],
+   "moves": {
+    "BOOT_UP": {
+     "name": "Boot Up",
+     "intent": "Defend + Buff",
+     "dmg": null,
+     "hits": null,
+     "block": 10,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 3,
+       "target": "self"
+      }
+     ]
+    },
+    "ONE_TWO": {
+     "name": "The One-Two",
+     "intent": "Attack",
+     "dmg": 11,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "HAMMER_UPPERCUT": {
+     "name": "Hammer Uppercut",
+     "intent": "Attack + Debuff",
+     "dmg": 18,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "WEAK",
+       "amount": 2,
+       "target": "player"
+      },
+      {
+       "power": "FRAIL",
+       "amount": 2,
+       "target": "player"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "BOOT_UP",
+     "ONE_TWO",
+     "HAMMER_UPPERCUT"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "BATTLE_FRIEND_V2": {
+   "name": "Battle Friend V2.0",
+   "hp": [
+    150,
+    150
+   ],
+   "powers": [
+    {
+     "power": "BATTLEWORN_DUMMY_TIME_LIMIT",
+     "amount": 3,
+     "text": "You have 3 more turns to defeat the Battleworn Dummy."
+    }
+   ],
+   "moves": {
+    "NOTHING": {
+     "name": "Nothing",
+     "intent": "Unknown",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "NOTHING"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "BATTLE_FRIEND_V3": {
+   "name": "Battle Friend V3.0",
+   "hp": [
+    300,
+    300
+   ],
+   "powers": [
+    {
+     "power": "BATTLEWORN_DUMMY_TIME_LIMIT",
+     "amount": 3,
+     "text": "You have 3 more turns to defeat the Battleworn Dummy."
+    }
+   ],
+   "moves": {
+    "NOTHING": {
+     "name": "Nothing",
+     "intent": "Unknown",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "NOTHING"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "BOWLBUG_EGG": {
+   "name": "Bowlbug (Egg)",
+   "hp": [
+    23,
+    24
+   ],
+   "powers": [],
+   "moves": {
+    "BITE": {
+     "name": "Bite",
+     "intent": "Attack + Defend",
+     "dmg": 8,
+     "hits": null,
+     "block": 7,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "BITE"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "BOWLBUG_NECTAR": {
+   "name": "Bowlbug (Nectar)",
+   "hp": [
+    36,
+    39
+   ],
+   "powers": [],
+   "moves": {
+    "THRASH": {
+     "name": "Thrash",
+     "intent": "Attack",
+     "dmg": 3,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "BUFF": {
+     "name": "Buff",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 15,
+       "target": "self"
+      }
+     ]
+    },
+    "THRASH2": {
+     "name": "Thrash2",
+     "intent": "Attack",
+     "dmg": 3,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "THRASH",
+     "BUFF",
+     "THRASH2"
+    ],
+    "loop": 2,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "BOWLBUG_ROCK": {
+   "name": "Bowlbug (Rock)",
+   "hp": [
+    46,
+    49
+   ],
+   "powers": [
+    {
+     "power": "IMBALANCED",
+     "amount": 1,
+     "text": "If this creature's attacks are fully blocked, it becomes Stunned."
+    }
+   ],
+   "moves": {
+    "HEADBUTT": {
+     "name": "Headbutt",
+     "intent": "Attack",
+     "dmg": 16,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "DIZZY": {
+     "name": "Dizzy",
+     "intent": "Stun",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "HEADBUTT",
+     "DIZZY"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": false,
+    "unknown": true,
+    "then": {
+     "DIZZY": [
+      "HEADBUTT"
+     ]
+    }
+   }
+  },
+  "BOWLBUG_SILK": {
+   "name": "Bowlbug (Silk)",
+   "hp": [
+    41,
+    44
+   ],
+   "powers": [],
+   "moves": {
+    "THRASH": {
+     "name": "Thrash",
+     "intent": "Attack",
+     "dmg": 5,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "TOXIC_SPIT": {
+     "name": "Toxic Spit",
+     "intent": "Debuff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "WEAK",
+       "amount": 1,
+       "target": "player"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "THRASH",
+     "TOXIC_SPIT"
+    ],
+    "opening": 0,
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "BYGONE_EFFIGY": {
+   "name": "Bygone Effigy",
+   "hp": [
+    132,
+    132
+   ],
+   "powers": [
+    {
+     "power": "SLOW",
+     "amount": 1,
+     "text": "Whenever you play a card, this enemy receives 10% more damage from Attacks this turn."
+    }
+   ],
+   "moves": {
+    "SLEEP": {
+     "name": "Sleep",
+     "intent": "Sleep",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "WAKE": {
+     "name": "Wake",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 10,
+       "target": "self"
+      }
+     ]
+    },
+    "SLEEP_MOVE_2": {
+     "name": "Sleep",
+     "intent": "Sleep",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SLASHES": {
+     "name": "Slashes",
+     "intent": "Attack",
+     "dmg": 15,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "SLEEP",
+     "WAKE",
+     "SLASHES"
+    ],
+    "loop": 2,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "BYRDONIS": {
+   "name": "Byrdonis",
+   "hp": [
+    90,
+    90
+   ],
+   "powers": [
+    {
+     "power": "TERRITORIAL",
+     "amount": 1,
+     "text": "At the end of this creature's turn, it gains Strength."
+    }
+   ],
+   "moves": {
+    "PECK": {
+     "name": "Peck",
+     "intent": "Attack",
+     "dmg": 4,
+     "hits": 3,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SWOOP": {
+     "name": "Swoop",
+     "intent": "Attack",
+     "dmg": 19,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "SWOOP",
+     "PECK"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "CEREMONIAL_BEAST": {
+   "name": "Ceremonial Beast",
+   "hp": [
+    262,
+    262
+   ],
+   "powers": [],
+   "moves": {
+    "STAMP": {
+     "name": "Stamp",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "PLOW",
+       "amount": 150,
+       "target": "self"
+      }
+     ]
+    },
+    "PLOW": {
+     "name": "Plow",
+     "intent": "Attack + Buff",
+     "dmg": 20,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "STUN": {
+     "name": "Stun",
+     "intent": "Stun",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "BEAST_CRY": {
+     "name": "Beast Cry",
+     "intent": "Debuff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "RINGING",
+       "amount": 1,
+       "target": "player"
+      }
+     ]
+    },
+    "STOMP": {
+     "name": "Stomp",
+     "intent": "Attack",
+     "dmg": 17,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "CRUSH": {
+     "name": "Crush",
+     "intent": "Attack + Buff",
+     "dmg": 19,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 3,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "STAMP",
+     "PLOW"
+    ],
+    "loop": 1,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "CHOMPER": {
+   "name": "Chomper",
+   "hp": [
+    63,
+    67
+   ],
+   "powers": [
+    {
+     "power": "ARTIFACT",
+     "amount": 2,
+     "text": "Negates debuffs."
+    }
+   ],
+   "moves": {
+    "CLAMP": {
+     "name": "Clamp",
+     "intent": "Attack",
+     "dmg": 9,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SCREECH": {
+     "name": "Screech",
+     "intent": "Status",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "CLAMP",
+     "SCREECH"
+    ],
+    "opening": 0,
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "CUBEX_CONSTRUCT": {
+   "name": "Cubex Construct",
+   "hp": [
+    70,
+    70
+   ],
+   "powers": [
+    {
+     "power": "ARTIFACT",
+     "amount": 1,
+     "text": "Negates debuffs."
+    }
+   ],
+   "moves": {
+    "CHARGE_UP": {
+     "name": "Charge Up",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    },
+    "REPEATER_BLAST": {
+     "name": "Repeater Blast",
+     "intent": "Attack + Buff",
+     "dmg": 8,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    },
+    "REPEATER_BLAST_MOVE_2": {
+     "name": "Repeater Blast",
+     "intent": "Attack + Buff",
+     "dmg": 8,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    },
+    "EXPEL": {
+     "name": "Expel",
+     "intent": "Attack",
+     "dmg": 6,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "CHARGE_UP",
+     "REPEATER_BLAST",
+     "REPEATER_BLAST_MOVE_2",
+     "EXPEL"
+    ],
+    "loop": 1,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "PUNCH_CONSTRUCT": {
+   "name": "Punch Construct",
+   "hp": [
+    60,
+    60
+   ],
+   "powers": [
+    {
+     "power": "ARTIFACT",
+     "amount": 1,
+     "text": "Negates debuffs."
+    }
+   ],
+   "moves": {
+    "READY": {
+     "name": "READY",
+     "intent": "Defend",
+     "dmg": null,
+     "hits": null,
+     "block": 10,
+     "heal": null,
+     "effects": []
+    },
+    "STRONG_PUNCH": {
+     "name": "Strong Punch",
+     "intent": "Attack",
+     "dmg": 16,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "FAST_PUNCH": {
+     "name": "Fast Punch",
+     "intent": "Attack + Debuff",
+     "dmg": 6,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "FRAIL",
+       "amount": 1,
+       "target": "player"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "READY",
+     "STRONG_PUNCH",
+     "FAST_PUNCH"
+    ],
+    "opening": 0,
+    "loop": null,
+    "random": false,
+    "unknown": true,
+    "then": {
+     "STRONG_PUNCH": [
+      "READY"
+     ]
+    }
+   }
+  },
+  "CORPSE_SLUG": {
+   "name": "Corpse Slug",
+   "hp": [
+    27,
+    29
+   ],
+   "powers": [
+    {
+     "power": "RAVENOUS",
+     "amount": 5,
+     "text": "When an enemy dies, Corpse Slug immediately eats it, becoming Stunned and gaining 1 Strength."
+    }
+   ],
+   "moves": {
+    "WHIP_SLAP": {
+     "name": "Whip Slap",
+     "intent": "Attack",
+     "dmg": 3,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "GLOMP": {
+     "name": "Glomp",
+     "intent": "Attack",
+     "dmg": 9,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "GOOP": {
+     "name": "Goop",
+     "intent": "Debuff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "FRAIL",
+       "amount": 2,
+       "target": "player"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "WHIP_SLAP",
+     "GLOMP",
+     "GOOP"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false,
+    "start": "unknown"
+   }
+  },
+  "CALCIFIED_CULTIST": {
+   "name": "Calcified Cultist",
+   "hp": [
+    39,
+    42
+   ],
+   "powers": [],
+   "moves": {
+    "INCANTATION": {
+     "name": "Incantation",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "RITUAL",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    },
+    "DARK_STRIKE": {
+     "name": "Dark Strike",
+     "intent": "Attack",
+     "dmg": 11,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "INCANTATION",
+     "DARK_STRIKE"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "DAMP_CULTIST": {
+   "name": "Damp Cultist",
+   "hp": [
+    52,
+    54
+   ],
+   "powers": [],
+   "moves": {
+    "INCANTATION": {
+     "name": "Incantation",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "RITUAL",
+       "amount": 5,
+       "target": "self"
+      }
+     ]
+    },
+    "DARK_STRIKE": {
+     "name": "Dark Strike",
+     "intent": "Attack",
+     "dmg": 3,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "INCANTATION",
+     "DARK_STRIKE"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "DECIMILLIPEDE_SEGMENT_BACK": {
+   "name": "Decimillipede Segment (Back)",
+   "hp": [
+    46,
+    52
+   ],
+   "powers": [],
+   "moves": {
+    "WRITHE": {
+     "name": "Writhe",
+     "intent": "Attack",
+     "dmg": 6,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "BULK": {
+     "name": "Bulk",
+     "intent": "Attack + Buff",
+     "dmg": 7,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    },
+    "CONSTRICT": {
+     "name": "Constrict",
+     "intent": "Attack + Debuff",
+     "dmg": 9,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "WEAK",
+       "amount": 1,
+       "target": "player"
+      }
+     ]
+    },
+    "DEAD": {
+     "name": "Dead",
+     "intent": "Unknown",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "REATTACH": {
+     "name": "Reattach",
+     "intent": "Heal",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "WRITHE",
+     "BULK",
+     "CONSTRICT",
+     "DEAD",
+     "REATTACH"
+    ],
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "DECIMILLIPEDE_SEGMENT_FRONT": {
+   "name": "Decimillipede Segment (Front)",
+   "hp": [
+    46,
+    52
+   ],
+   "powers": [],
+   "moves": {
+    "WRITHE": {
+     "name": "Writhe",
+     "intent": "Attack",
+     "dmg": 6,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "BULK": {
+     "name": "Bulk",
+     "intent": "Attack + Buff",
+     "dmg": 7,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    },
+    "CONSTRICT": {
+     "name": "Constrict",
+     "intent": "Attack + Debuff",
+     "dmg": 9,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "WEAK",
+       "amount": 1,
+       "target": "player"
+      }
+     ]
+    },
+    "DEAD": {
+     "name": "Dead",
+     "intent": "Unknown",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "REATTACH": {
+     "name": "Reattach",
+     "intent": "Heal",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "WRITHE",
+     "BULK",
+     "CONSTRICT",
+     "DEAD",
+     "REATTACH"
+    ],
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "DECIMILLIPEDE_SEGMENT_MIDDLE": {
+   "name": "Decimillipede Segment (Middle)",
+   "hp": [
+    46,
+    52
+   ],
+   "powers": [],
+   "moves": {
+    "WRITHE": {
+     "name": "Writhe",
+     "intent": "Attack",
+     "dmg": 6,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "BULK": {
+     "name": "Bulk",
+     "intent": "Attack + Buff",
+     "dmg": 7,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    },
+    "CONSTRICT": {
+     "name": "Constrict",
+     "intent": "Attack + Debuff",
+     "dmg": 9,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "WEAK",
+       "amount": 1,
+       "target": "player"
+      }
+     ]
+    },
+    "DEAD": {
+     "name": "Dead",
+     "intent": "Unknown",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "REATTACH": {
+     "name": "Reattach",
+     "intent": "Heal",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "WRITHE",
+     "BULK",
+     "CONSTRICT",
+     "DEAD",
+     "REATTACH"
+    ],
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "WRIGGLER": {
+   "name": "Wriggler",
+   "hp": [
+    18,
+    22
+   ],
+   "powers": [],
+   "moves": {
+    "NASTY_BITE": {
+     "name": "Nasty Bite",
+     "intent": "Attack",
+     "dmg": 7,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "WRIGGLE": {
+     "name": "Wriggle",
+     "intent": "Buff + Status",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    },
+    "SPAWNED": {
+     "name": "Spawned",
+     "intent": "Stun",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "NASTY_BITE",
+     "WRIGGLE"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false,
+    "start": [
+     {
+      "move": "NASTY_BITE",
+      "at": "1st"
+     },
+     {
+      "move": "WRIGGLE",
+      "at": "2nd"
+     },
+     {
+      "move": "NASTY_BITE",
+      "at": "3rd"
+     },
+     {
+      "move": "WRIGGLE",
+      "at": "4th"
+     }
+    ]
+   }
+  },
+  "DEVOTED_SCULPTOR": {
+   "name": "Devoted Sculptor",
+   "hp": [
+    172,
+    172
+   ],
+   "powers": [],
+   "moves": {
+    "FORBIDDEN_INCANTATION": {
+     "name": "Forbidden Incantation",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "RITUAL",
+       "amount": 9,
+       "target": "self"
+      }
+     ]
+    },
+    "SAVAGE": {
+     "name": "Savage",
+     "intent": "Attack",
+     "dmg": 15,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "FORBIDDEN_INCANTATION",
+     "SAVAGE"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "ENTOMANCER": {
+   "name": "Entomancer",
+   "hp": [
+    165,
+    165
+   ],
+   "powers": [
+    {
+     "power": "PERSONAL_HIVE",
+     "amount": 1,
+     "text": "Whenever this enemy is hit by an Attack, add Dazed into your Draw Pile."
+    }
+   ],
+   "moves": {
+    "PHEROMONE_SPIT": {
+     "name": "Pheromone Spit",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      },
+      {
+       "power": "PERSONAL_HIVE",
+       "amount": 1,
+       "target": "self"
+      },
+      {
+       "power": "STRENGTH",
+       "amount": 1,
+       "target": "self"
+      }
+     ]
+    },
+    "BEES": {
+     "name": "Beeeees!",
+     "intent": "Attack",
+     "dmg": 3,
+     "hits": 7,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SPEAR": {
+     "name": "Spear!",
+     "intent": "Attack",
+     "dmg": 20,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "BEES",
+     "SPEAR",
+     "PHEROMONE_SPIT"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false,
+    "inferred": true
+   }
+  },
+  "EXOSKELETON": {
+   "name": "Exoskeleton",
+   "hp": [
+    26,
+    30
+   ],
+   "powers": [
+    {
+     "power": "HARD_TO_KILL",
+     "amount": 9,
+     "text": "Reduce all HP lost by this creature to ."
+    }
+   ],
+   "moves": {
+    "SKITTER": {
+     "name": "Skitter",
+     "intent": "Attack",
+     "dmg": 1,
+     "hits": 3,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "MANDIBLES": {
+     "name": "Mandibles",
+     "intent": "Attack",
+     "dmg": 9,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "ENRAGE": {
+     "name": "Enrage",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "SKITTER",
+     "MANDIBLES"
+    ],
+    "opening": 0,
+    "loop": null,
+    "random": true,
+    "unknown": false,
+    "odds": {
+     "SKITTER": {
+      "chance": 0.5,
+      "repeat": "never"
+     },
+     "MANDIBLES": {
+      "chance": 0.5,
+      "repeat": "never"
+     }
+    },
+    "then": {
+     "MANDIBLES": [
+      "ENRAGE"
+     ]
+    },
+    "start": [
+     {
+      "move": "SKITTER",
+      "at": "1st"
+     },
+     {
+      "move": "MANDIBLES",
+      "at": "2nd"
+     },
+     {
+      "move": "ENRAGE",
+      "at": "3rd"
+     },
+     {
+      "move": null,
+      "at": "4th"
+     }
+    ]
+   }
+  },
+  "FABRICATOR": {
+   "name": "Fabricator",
+   "hp": [
+    155,
+    155
+   ],
+   "powers": [],
+   "moves": {
+    "FABRICATE": {
+     "name": "Fabricate",
+     "intent": "Summon",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "FABRICATING_STRIKE": {
+     "name": "Fabricating Strike",
+     "intent": "Attack + Summon",
+     "dmg": 21,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "DISINTEGRATE": {
+     "name": "Disintegrate",
+     "intent": "Attack",
+     "dmg": 13,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "FABRICATE",
+     "FABRICATING_STRIKE",
+     "DISINTEGRATE"
+    ],
+    "opening": 0,
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "FAKE_MERCHANT_MONSTER": {
+   "name": "The Merchant???",
+   "hp": [
+    175,
+    175
+   ],
+   "powers": [],
+   "moves": {
+    "SWIPE": {
+     "name": "Swipe",
+     "intent": "Attack",
+     "dmg": 15,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SPEW_COINS": {
+     "name": "Spew Coins",
+     "intent": "Attack",
+     "dmg": 2,
+     "hits": 8,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "THROW_RELIC": {
+     "name": "Throw Relic",
+     "intent": "Attack + Debuff",
+     "dmg": 10,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "FRAIL",
+       "amount": 1,
+       "target": "player"
+      }
+     ]
+    },
+    "ENRAGE": {
+     "name": "Enrage",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "SWIPE",
+     "SPEW_COINS",
+     "THROW_RELIC",
+     "ENRAGE"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": true,
+    "unknown": false
+   }
+  },
+  "FLYCONID": {
+   "name": "Flyconid",
+   "hp": [
+    51,
+    53
+   ],
+   "powers": [],
+   "moves": {
+    "VULNERABLE_SPORES": {
+     "name": "Vulnerable Spores",
+     "intent": "Debuff",
+     "dmg": 9,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "VULNERABLE",
+       "amount": 2,
+       "target": "player"
+      }
+     ]
+    },
+    "FRAIL_SPORES": {
+     "name": "Frail Spores",
+     "intent": "Attack + Debuff",
+     "dmg": 9,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "FRAIL",
+       "amount": 2,
+       "target": "player"
+      }
+     ]
+    },
+    "SMASH": {
+     "name": "Smash",
+     "intent": "Attack",
+     "dmg": 12,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "VULNERABLE_SPORES",
+     "FRAIL_SPORES",
+     "SMASH"
+    ],
+    "opening": 0,
+    "loop": null,
+    "random": true,
+    "unknown": false
+   }
+  },
+  "LEAF_SLIME_M": {
+   "name": "Leaf Slime (M)",
+   "hp": [
+    33,
+    36
+   ],
+   "powers": [],
+   "moves": {
+    "CLUMP_SHOT": {
+     "name": "Clump Shot",
+     "intent": "Attack",
+     "dmg": 9,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "STICKY_SHOT": {
+     "name": "Sticky Shot",
+     "intent": "Status",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "STICKY_SHOT",
+     "CLUMP_SHOT"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "TWIG_SLIME_M": {
+   "name": "Twig Slime (M)",
+   "hp": [
+    27,
+    29
+   ],
+   "powers": [],
+   "moves": {
+    "POKEY_POUNCE": {
+     "name": "Pokey Pounce",
+     "intent": "Attack",
+     "dmg": 12,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "STICKY_SHOT": {
+     "name": "Sticky Shot",
+     "intent": "Status",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "STICKY_SHOT",
+     "POKEY_POUNCE",
+     "STICKY_SHOT"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": true,
+    "unknown": false
+   }
+  },
+  "EYE_WITH_TEETH": {
+   "name": "Eye with Teeth",
+   "hp": [
+    6,
+    6
+   ],
+   "powers": [
+    {
+     "power": "ILLUSION",
+     "amount": 1,
+     "text": "When this dies, it revives next turn at full HP."
+    }
+   ],
+   "moves": {
+    "DISTRACT": {
+     "name": "Distract",
+     "intent": "Status",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "DISTRACT"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "FOGMOG": {
+   "name": "Fogmog",
+   "hp": [
+    78,
+    78
+   ],
+   "powers": [],
+   "moves": {
+    "ILLUSION": {
+     "name": "Illusory Spores",
+     "intent": "Summon",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SWIPE": {
+     "name": "Thwack",
+     "intent": "Attack + Buff",
+     "dmg": 9,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 1,
+       "target": "self"
+      }
+     ]
+    },
+    "SWIPE_RANDOM": {
+     "name": "Swipe Random",
+     "intent": "Attack + Buff",
+     "dmg": 9,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 1,
+       "target": "self"
+      }
+     ]
+    },
+    "HEADBUTT": {
+     "name": "Headbutt",
+     "intent": "Attack",
+     "dmg": 16,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "ILLUSION",
+     "SWIPE",
+     "SWIPE_RANDOM",
+     "HEADBUTT"
+    ],
+    "opening": 2,
+    "loop": null,
+    "random": true,
+    "unknown": false,
+    "odds": {
+     "SWIPE_RANDOM": {
+      "chance": 0.4,
+      "repeat": "never"
+     },
+     "HEADBUTT": {
+      "chance": 0.6,
+      "repeat": "never"
+     }
+    },
+    "then": {
+     "SWIPE_RANDOM": [
+      "HEADBUTT",
+      "SWIPE"
+     ],
+     "HEADBUTT": [
+      "SWIPE"
+     ]
+    }
+   }
+  },
+  "FOSSIL_STALKER": {
+   "name": "Fossil Stalker",
+   "hp": [
+    54,
+    56
+   ],
+   "powers": [
+    {
+     "power": "SUCK",
+     "amount": 3,
+     "text": "Whenever this creature deals unblocked attack damage to a player, it gains Strength."
+    }
+   ],
+   "moves": {
+    "TACKLE": {
+     "name": "Tackle",
+     "intent": "Attack + Debuff",
+     "dmg": 11,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "FRAIL",
+       "amount": 1,
+       "target": "player"
+      }
+     ]
+    },
+    "LATCH": {
+     "name": "Latch",
+     "intent": "Attack",
+     "dmg": 14,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "LASH": {
+     "name": "Lash",
+     "intent": "Attack",
+     "dmg": 4,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "LATCH",
+     "TACKLE",
+     "LASH"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": true,
+    "unknown": false
+   }
+  },
+  "FROG_KNIGHT": {
+   "name": "Frog Knight",
+   "hp": [
+    199,
+    199
+   ],
+   "powers": [
+    {
+     "power": "PLATING",
+     "amount": 19,
+     "text": "At the end of your turn, gain Block. Plating is reduced by 1 at the start of your turn."
+    }
+   ],
+   "moves": {
+    "FOR_THE_QUEEN": {
+     "name": "For the Queen",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 5,
+       "target": "self"
+      }
+     ]
+    },
+    "STRIKE_DOWN_EVIL": {
+     "name": "Strike Down Evil",
+     "intent": "Attack",
+     "dmg": 23,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "TONGUE_LASH": {
+     "name": "Tongue Lash",
+     "intent": "Attack + Debuff",
+     "dmg": 14,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "FRAIL",
+       "amount": 2,
+       "target": "player"
+      }
+     ]
+    },
+    "BEETLE_CHARGE": {
+     "name": "Beetle Charge",
+     "intent": "Attack",
+     "dmg": 40,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "TONGUE_LASH",
+     "STRIKE_DOWN_EVIL",
+     "FOR_THE_QUEEN",
+     "BEETLE_CHARGE"
+    ],
+    "opening": 3,
+    "loop": null,
+    "random": false,
+    "unknown": true,
+    "then": {
+     "BEETLE_CHARGE": [
+      "TONGUE_LASH",
+      "STRIKE_DOWN_EVIL",
+      "FOR_THE_QUEEN"
+     ]
+    }
+   }
+  },
+  "FUZZY_WURM_CRAWLER": {
+   "name": "Fuzzy Wurm Crawler",
+   "hp": [
+    58,
+    59
+   ],
+   "powers": [],
+   "moves": {
+    "FIRST_ACID_GOOP": {
+     "name": "First Acid Goop",
+     "intent": "Attack",
+     "dmg": 6,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "ACID_GOOP": {
+     "name": "Acid Goop",
+     "intent": "Attack",
+     "dmg": 6,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "INHALE": {
+     "name": "Inhale",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 7,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "FIRST_ACID_GOOP",
+     "INHALE",
+     "ACID_GOOP"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false,
+    "inferred": true
+   }
+  },
+  "GLOBE_HEAD": {
+   "name": "Globe Head",
+   "hp": [
+    158,
+    158
+   ],
+   "powers": [
+    {
+     "power": "GALVANIC",
+     "amount": 8,
+     "text": "Powers are afflicted with Galvanized."
+    }
+   ],
+   "moves": {
+    "THUNDER_STRIKE": {
+     "name": "Channel Lightning",
+     "intent": "Attack",
+     "dmg": 7,
+     "hits": 3,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SHOCKING_SLAP": {
+     "name": "Shocking Slap",
+     "intent": "Attack + Debuff",
+     "dmg": 14,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "FRAIL",
+       "amount": 2,
+       "target": "player"
+      }
+     ]
+    },
+    "GALVANIC_BURST": {
+     "name": "Galvanic Burst",
+     "intent": "Attack + Buff",
+     "dmg": 17,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "SHOCKING_SLAP",
+     "THUNDER_STRIKE",
+     "GALVANIC_BURST"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "FAT_GREMLIN": {
+   "name": "Fat Gremlin",
+   "hp": [
+    14,
+    18
+   ],
+   "powers": [],
+   "moves": {
+    "SPAWNED": {
+     "name": "Wake Up",
+     "intent": "Stun",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "FLEE": {
+     "name": "Flee",
+     "intent": "Escape",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "SPAWNED",
+     "FLEE"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "GREMLIN_MERC": {
+   "name": "Gremlin Merc",
+   "hp": [
+    51,
+    53
+   ],
+   "powers": [
+    {
+     "power": "SURPRISE",
+     "amount": 1,
+     "text": "Something is off about this creature..."
+    }
+   ],
+   "moves": {
+    "GIMME": {
+     "name": "Gimme",
+     "intent": "Attack",
+     "dmg": 8,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "DOUBLE_SMASH": {
+     "name": "Double Smash",
+     "intent": "Attack + Debuff",
+     "dmg": 7,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "WEAK",
+       "amount": 2,
+       "target": "player"
+      }
+     ]
+    },
+    "HEHE": {
+     "name": "Hehe",
+     "intent": "Attack + Buff",
+     "dmg": 9,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "GIMME",
+     "DOUBLE_SMASH",
+     "HEHE"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "SNEAKY_GREMLIN": {
+   "name": "Sneaky Gremlin",
+   "hp": [
+    11,
+    15
+   ],
+   "powers": [],
+   "moves": {
+    "SPAWNED": {
+     "name": "Wake Up",
+     "intent": "Stun",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "TACKLE": {
+     "name": "Tackle",
+     "intent": "Attack",
+     "dmg": 10,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "SPAWNED",
+     "TACKLE"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "HAUNTED_SHIP": {
+   "name": "Haunted Ship",
+   "hp": [
+    67,
+    67
+   ],
+   "powers": [],
+   "moves": {
+    "SWIPE": {
+     "name": "Swipe",
+     "intent": "Attack",
+     "dmg": 14,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "STOMP": {
+     "name": "Stomp",
+     "intent": "Attack",
+     "dmg": 5,
+     "hits": 3,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "HAUNT": {
+     "name": "Haunt",
+     "intent": "Debuff + Status",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "WEAK",
+       "amount": 3,
+       "target": "player"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "HAUNT",
+     "SWIPE",
+     "STOMP"
+    ],
+    "loop": 1,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "HUNTER_KILLER": {
+   "name": "Hunter Killer",
+   "hp": [
+    126,
+    126
+   ],
+   "powers": [],
+   "moves": {
+    "TENDERIZING_GOOP": {
+     "name": "Tenderizing Goop",
+     "intent": "Debuff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "TENDER",
+       "amount": 1,
+       "target": "player"
+      }
+     ]
+    },
+    "BITE": {
+     "name": "Bite",
+     "intent": "Attack",
+     "dmg": 19,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "PUNCTURE": {
+     "name": "Puncture",
+     "intent": "Attack",
+     "dmg": 8,
+     "hits": 3,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "TENDERIZING_GOOP",
+     "BITE",
+     "PUNCTURE"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": true,
+    "unknown": false
+   }
+  },
+  "INFESTED_PRISM": {
+   "name": "Infested Prism",
+   "hp": [
+    171,
+    171
+   ],
+   "powers": [
+    {
+     "power": "VITAL_SPARK",
+     "amount": 3,
+     "text": "ALL Skills are Tainted 2."
+    }
+   ],
+   "moves": {
+    "JAB": {
+     "name": "Jab",
+     "intent": "Attack",
+     "dmg": 17,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "JAB_MOVE_2": {
+     "name": "Jab",
+     "intent": "Attack",
+     "dmg": 17,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "WHIRLWIND": {
+     "name": "Whirlwind",
+     "intent": "Attack",
+     "dmg": 6,
+     "hits": 3,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "PULSATE": {
+     "name": "Pulsate",
+     "intent": "Attack + Debuff + Buff",
+     "dmg": 10,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "VULNERABLE",
+       "amount": 1,
+       "target": "player"
+      },
+      {
+       "power": "VITAL_SPARK",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "JAB",
+     "JAB_MOVE_2",
+     "WHIRLWIND",
+     "PULSATE"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "INKLET": {
+   "name": "Inklet",
+   "hp": [
+    12,
+    18
+   ],
+   "powers": [
+    {
+     "power": "SLIPPERY",
+     "amount": 1,
+     "text": "The next 2 times this creature loses HP, it only loses 1 HP instead."
+    }
+   ],
+   "moves": {
+    "JAB": {
+     "name": "Jab",
+     "intent": "Attack",
+     "dmg": 4,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "WHIRLWIND": {
+     "name": "Whirlwind",
+     "intent": "Attack",
+     "dmg": 3,
+     "hits": 3,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "PIERCING_GAZE": {
+     "name": "Piercing Gaze",
+     "intent": "Attack",
+     "dmg": 11,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "WHIRLWIND",
+     "JAB",
+     "PIERCING_GAZE",
+     "WHIRLWIND"
+    ],
+    "opening": 2,
+    "loop": null,
+    "random": true,
+    "unknown": false,
+    "odds": {
+     "PIERCING_GAZE": {
+      "chance": 0.5,
+      "repeat": "never"
+     },
+     "WHIRLWIND": {
+      "chance": 0.5,
+      "repeat": "never"
+     }
+    },
+    "then": {
+     "PIERCING_GAZE": [
+      "JAB"
+     ],
+     "WHIRLWIND": [
+      "JAB"
+     ]
+    }
+   }
+  },
+  "CRUSHER": {
+   "name": "Crusher",
+   "hp": [
+    219,
+    219
+   ],
+   "powers": [
+    {
+     "power": "BACK_ATTACK_LEFT",
+     "amount": 1,
+     "text": "Deals 50% more damage when it is attacking you from behind."
+    },
+    {
+     "power": "CRAB_RAGE",
+     "amount": 1,
+     "text": "When an ally dies, this creature gains 6 Strength and 99 Block."
+    }
+   ],
+   "moves": {
+    "THRASH": {
+     "name": "Thrash",
+     "intent": "Attack",
+     "dmg": 14,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "ENLARGING_STRIKE": {
+     "name": "Enlarging Strike",
+     "intent": "Attack",
+     "dmg": 4,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "BUG_STING": {
+     "name": "Bug Sting",
+     "intent": "Attack + Debuff",
+     "dmg": 7,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "WEAK",
+       "amount": 2,
+       "target": "player"
+      },
+      {
+       "power": "FRAIL",
+       "amount": 2,
+       "target": "player"
+      }
+     ]
+    },
+    "ADAPT": {
+     "name": "Adapt",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    },
+    "GUARDED_STRIKE": {
+     "name": "Guarded Strike",
+     "intent": "Attack + Defend",
+     "dmg": 14,
+     "hits": null,
+     "block": 18,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "THRASH",
+     "ENLARGING_STRIKE",
+     "BUG_STING",
+     "ADAPT",
+     "GUARDED_STRIKE"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "ROCKET": {
+   "name": "Rocket",
+   "hp": [
+    209,
+    209
+   ],
+   "powers": [
+    {
+     "power": "BACK_ATTACK_RIGHT",
+     "amount": 1,
+     "text": "Deals 50% more damage when it is attacking you from behind."
+    },
+    {
+     "power": "CRAB_RAGE",
+     "amount": 1,
+     "text": "When an ally dies, this creature gains 6 Strength and 99 Block."
+    }
+   ],
+   "moves": {
+    "CALCULATING": {
+     "name": "Calculating",
+     "intent": "Attack",
+     "dmg": 4,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "PRECISE_SMASH": {
+     "name": "Precise Smash",
+     "intent": "Attack",
+     "dmg": 20,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "PRECISE_SMASH_MOVE_2": {
+     "name": "Precise Smash",
+     "intent": "Attack",
+     "dmg": 20,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "CHARGE_UP": {
+     "name": "Charge Up",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    },
+    "ROCKET_CLAW": {
+     "name": "Rocket Claw",
+     "intent": "Attack",
+     "dmg": 35,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "RECHARGE": {
+     "name": "Recharge",
+     "intent": "Sleep",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "CALCULATING",
+     "PRECISE_SMASH",
+     "CHARGE_UP",
+     "ROCKET_CLAW",
+     "RECHARGE"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "FLAIL_KNIGHT": {
+   "name": "Flail Knight",
+   "hp": [
+    108,
+    108
+   ],
+   "powers": [],
+   "moves": {
+    "WAR_CHANT": {
+     "name": "War Chant",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 3,
+       "target": "self"
+      }
+     ]
+    },
+    "FLAIL": {
+     "name": "Flail",
+     "intent": "Attack",
+     "dmg": 10,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "RAM": {
+     "name": "Ram",
+     "intent": "Attack",
+     "dmg": 17,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "RAM",
+     "WAR_CHANT",
+     "FLAIL"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": true,
+    "unknown": false
+   }
+  },
+  "MAGI_KNIGHT": {
+   "name": "Magi Knight",
+   "hp": [
+    89,
+    89
+   ],
+   "powers": [],
+   "moves": {
+    "POWER_SHIELD": {
+     "name": "Power Shield",
+     "intent": "Attack + Defend",
+     "dmg": 7,
+     "hits": null,
+     "block": 5,
+     "heal": null,
+     "effects": []
+    },
+    "DAMPEN": {
+     "name": "Dampen",
+     "intent": "Debuff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "PREP": {
+     "name": "Prep",
+     "intent": "Defend",
+     "dmg": null,
+     "hits": null,
+     "block": 5,
+     "heal": null,
+     "effects": []
+    },
+    "MAGIC_BOMB": {
+     "name": "Magic Bomb",
+     "intent": "Attack",
+     "dmg": 40,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "RAM": {
+     "name": "Ram",
+     "intent": "Attack",
+     "dmg": 11,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "POWER_SHIELD",
+     "DAMPEN",
+     "RAM",
+     "PREP",
+     "MAGIC_BOMB"
+    ],
+    "loop": 2,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "SPECTRAL_KNIGHT": {
+   "name": "Spectral Knight",
+   "hp": [
+    97,
+    97
+   ],
+   "powers": [],
+   "moves": {
+    "HEX": {
+     "name": "Hex",
+     "intent": "Debuff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "HEX",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    },
+    "SOUL_SLASH": {
+     "name": "Soul Slash",
+     "intent": "Attack",
+     "dmg": 17,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SOUL_FLAME": {
+     "name": "Soul Flame",
+     "intent": "Attack",
+     "dmg": 4,
+     "hits": 3,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "HEX",
+     "SOUL_SLASH",
+     "SOUL_SLASH",
+     "SOUL_FLAME"
+    ],
+    "opening": 2,
+    "loop": null,
+    "random": true,
+    "unknown": false
+   }
+  },
+  "KNOWLEDGE_DEMON": {
+   "name": "Knowledge Demon",
+   "hp": [
+    399,
+    399
+   ],
+   "powers": [],
+   "moves": {
+    "CURSE_OF_KNOWLEDGE": {
+     "name": "Curse of Knowledge",
+     "intent": "Debuff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SLAP": {
+     "name": "Slap",
+     "intent": "Attack",
+     "dmg": 18,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "KNOWLEDGE_OVERWHELMING": {
+     "name": "Knowledge Overwhelming",
+     "intent": "Attack",
+     "dmg": 9,
+     "hits": 3,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "PONDER": {
+     "name": "Ponder",
+     "intent": "Attack + Heal + Buff",
+     "dmg": 13,
+     "hits": null,
+     "block": null,
+     "heal": 30,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "CURSE_OF_KNOWLEDGE",
+     "SLAP",
+     "KNOWLEDGE_OVERWHELMING",
+     "PONDER"
+    ],
+    "opening": 4,
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "LAGAVULIN_MATRIARCH": {
+   "name": "Lagavulin Matriarch",
+   "hp": [
+    233,
+    233
+   ],
+   "powers": [
+    {
+     "power": "PLATING",
+     "amount": 12,
+     "text": "At the end of your turn, gain Block. Plating is reduced by 1 at the start of your turn."
+    },
+    {
+     "power": "ASLEEP",
+     "amount": 3,
+     "text": "Awakens upon losing HP or after 2 turns."
+    }
+   ],
+   "moves": {
+    "SLEEP": {
+     "name": "Sleep",
+     "intent": "Sleep",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SLASH": {
+     "name": "Slash",
+     "intent": "Attack",
+     "dmg": 21,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SLASH2": {
+     "name": "Slash2",
+     "intent": "Attack + Defend",
+     "dmg": 14,
+     "hits": null,
+     "block": 12,
+     "heal": null,
+     "effects": []
+    },
+    "DISEMBOWEL": {
+     "name": "Disembowel",
+     "intent": "Attack",
+     "dmg": 10,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SOUL_SIPHON": {
+     "name": "Soul Siphon",
+     "intent": "Debuff + Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "SLEEP",
+     "SLASH",
+     "SLASH2",
+     "DISEMBOWEL",
+     "SOUL_SIPHON"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": false,
+    "unknown": true,
+    "then": {
+     "SLASH": [
+      "DISEMBOWEL",
+      "SLASH2",
+      "SOUL_SIPHON"
+     ],
+     "SLASH2": [
+      "SOUL_SIPHON",
+      "SLASH",
+      "DISEMBOWEL"
+     ],
+     "DISEMBOWEL": [
+      "SLASH2",
+      "SOUL_SIPHON",
+      "SLASH"
+     ],
+     "SOUL_SIPHON": [
+      "SLASH",
+      "DISEMBOWEL",
+      "SLASH2"
+     ]
+    }
+   }
+  },
+  "GAS_BOMB": {
+   "name": "Gas Bomb",
+   "hp": [
+    8,
+    8
+   ],
+   "powers": [
+    {
+     "power": "MINION",
+     "amount": 1,
+     "text": "Minions abandon combat without their leader."
+    }
+   ],
+   "moves": {
+    "EXPLODE": {
+     "name": "Explode",
+     "intent": "Special",
+     "dmg": 9,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "EXPLODE"
+    ],
+    "loop": null,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "LIVING_FOG": {
+   "name": "Living Fog",
+   "hp": [
+    82,
+    82
+   ],
+   "powers": [],
+   "moves": {
+    "ADVANCED_GAS": {
+     "name": "Advanced Gas",
+     "intent": "Attack + Debuff",
+     "dmg": 9,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "SMOGGY",
+       "amount": 1,
+       "target": "player"
+      }
+     ]
+    },
+    "BLOAT": {
+     "name": "Bloat",
+     "intent": "Attack + Summon",
+     "dmg": 6,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SUPER_GAS_BLAST": {
+     "name": "Super Gas Blast",
+     "intent": "Attack",
+     "dmg": 9,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "ADVANCED_GAS",
+     "BLOAT",
+     "SUPER_GAS_BLAST"
+    ],
+    "loop": 1,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "LOUSE_PROGENITOR": {
+   "name": "Louse Progenitor",
+   "hp": [
+    138,
+    141
+   ],
+   "powers": [
+    {
+     "power": "CURL_UP",
+     "amount": 18,
+     "text": "When damaged, rolls up and gains block. (Once per combat)"
+    }
+   ],
+   "moves": {
+    "WEB_CANNON": {
+     "name": "Web Cannon",
+     "intent": "Attack + Debuff",
+     "dmg": 10,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "FRAIL",
+       "amount": 2,
+       "target": "player"
+      }
+     ]
+    },
+    "POUNCE": {
+     "name": "Pounce",
+     "intent": "Attack",
+     "dmg": 16,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "CURL_AND_GROW": {
+     "name": "Curl and Grow",
+     "intent": "Defend + Buff",
+     "dmg": null,
+     "hits": null,
+     "block": 14,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 5,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "WEB_CANNON",
+     "CURL_AND_GROW",
+     "POUNCE"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false,
+    "inferred": true
+   }
+  },
+  "MAWLER": {
+   "name": "Mawler",
+   "hp": [
+    76,
+    76
+   ],
+   "powers": [],
+   "moves": {
+    "RIP_AND_TEAR": {
+     "name": "Rip and Tear",
+     "intent": "Attack",
+     "dmg": 16,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "ROAR": {
+     "name": "Roar",
+     "intent": "Debuff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "VULNERABLE",
+       "amount": 3,
+       "target": "player"
+      }
+     ]
+    },
+    "CLAW": {
+     "name": "Claw",
+     "intent": "Attack",
+     "dmg": 5,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "CLAW",
+     "RIP_AND_TEAR",
+     "ROAR",
+     "CLAW"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": true,
+    "unknown": false,
+    "odds": {
+     "RIP_AND_TEAR": {
+      "chance": 0.33,
+      "repeat": "never"
+     },
+     "ROAR": {
+      "chance": 0.33,
+      "repeat": "once"
+     },
+     "CLAW": {
+      "chance": 0.33,
+      "repeat": "never"
+     }
+    }
+   }
+  },
+  "MECHA_KNIGHT": {
+   "name": "Mecha Knight",
+   "hp": [
+    320,
+    320
+   ],
+   "powers": [
+    {
+     "power": "ARTIFACT",
+     "amount": 3,
+     "text": "Negates debuffs."
+    }
+   ],
+   "moves": {
+    "CHARGE": {
+     "name": "Charge",
+     "intent": "Attack",
+     "dmg": 30,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "FLAMETHROWER": {
+     "name": "Flamethrower",
+     "intent": "Attack + Status",
+     "dmg": 12,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "WINDUP": {
+     "name": "Windup",
+     "intent": "Defend + Buff",
+     "dmg": null,
+     "hits": null,
+     "block": 15,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 5,
+       "target": "self"
+      }
+     ]
+    },
+    "HEAVY_CLEAVE": {
+     "name": "Heavy Cleave",
+     "intent": "Attack",
+     "dmg": 40,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "CHARGE",
+     "FLAMETHROWER",
+     "WINDUP",
+     "HEAVY_CLEAVE"
+    ],
+    "loop": 1,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "MYSTERIOUS_KNIGHT": {
+   "name": "Mysterious Knight",
+   "hp": [
+    108,
+    108
+   ],
+   "powers": [],
+   "moves": {
+    "WAR_CHANT": {
+     "name": "War Chant",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 3,
+       "target": "self"
+      }
+     ]
+    },
+    "FLAIL": {
+     "name": "Flail",
+     "intent": "Attack",
+     "dmg": 10,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "RAM": {
+     "name": "Ram",
+     "intent": "Attack",
+     "dmg": 17,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "WAR_CHANT",
+     "FLAIL",
+     "RAM"
+    ],
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "MYTE": {
+   "name": "Myte",
+   "hp": [
+    64,
+    69
+   ],
+   "powers": [],
+   "moves": {
+    "TOXIC": {
+     "name": "Toxic Cornucopia",
+     "intent": "Status",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "BITE": {
+     "name": "Bite",
+     "intent": "Attack",
+     "dmg": 15,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SUCK": {
+     "name": "Suck",
+     "intent": "Attack + Buff",
+     "dmg": 6,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "TOXIC",
+     "BITE",
+     "SUCK"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false,
+    "start": [
+     {
+      "move": "TOXIC",
+      "at": "1st"
+     },
+     {
+      "move": "SUCK",
+      "at": "2nd"
+     }
+    ]
+   }
+  },
+  "NIBBIT": {
+   "name": "Nibbit",
+   "hp": [
+    44,
+    48
+   ],
+   "powers": [],
+   "moves": {
+    "BUTT": {
+     "name": "Butt",
+     "intent": "Attack",
+     "dmg": 13,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SLICE": {
+     "name": "Slice",
+     "intent": "Attack + Defend",
+     "dmg": 7,
+     "hits": null,
+     "block": 5,
+     "heal": null,
+     "effects": []
+    },
+    "HISS": {
+     "name": "Hiss",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "BUTT",
+     "SLICE",
+     "HISS"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false,
+    "start": [
+     {
+      "move": "BUTT",
+      "at": "alone"
+     },
+     {
+      "move": "HISS",
+      "at": "behind"
+     },
+     {
+      "move": "SLICE",
+      "at": "in front"
+     }
+    ]
+   }
+  },
+  "SHRINKER_BEETLE": {
+   "name": "Shrinker Beetle",
+   "hp": [
+    40,
+    42
+   ],
+   "powers": [],
+   "moves": {
+    "SHRINKER": {
+     "name": "Shrinker",
+     "intent": "Debuff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "CHOMP": {
+     "name": "Chomp",
+     "intent": "Attack",
+     "dmg": 8,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "STOMP": {
+     "name": "Stomp",
+     "intent": "Attack",
+     "dmg": 14,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "SHRINKER",
+     "CHOMP",
+     "STOMP"
+    ],
+    "loop": 1,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "OVICOPTER": {
+   "name": "Ovicopter",
+   "hp": [
+    126,
+    132
+   ],
+   "powers": [],
+   "moves": {
+    "LAY_EGGS": {
+     "name": "Lay Eggs",
+     "intent": "Summon",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "MINION",
+       "amount": 1,
+       "target": "self"
+      }
+     ]
+    },
+    "SMASH": {
+     "name": "Smash",
+     "intent": "Attack",
+     "dmg": 17,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "TENDERIZER": {
+     "name": "Tenderizer",
+     "intent": "Attack + Debuff",
+     "dmg": 8,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "VULNERABLE",
+       "amount": 2,
+       "target": "player"
+      }
+     ]
+    },
+    "NUTRITIONAL_PASTE": {
+     "name": "Nutritional Paste",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 3,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "LAY_EGGS",
+     "SMASH",
+     "TENDERIZER",
+     "NUTRITIONAL_PASTE"
+    ],
+    "opening": 3,
+    "loop": null,
+    "random": false,
+    "unknown": true,
+    "then": {
+     "NUTRITIONAL_PASTE": [
+      "SMASH",
+      "TENDERIZER"
+     ]
+    }
+   }
+  },
+  "TOUGH_EGG": {
+   "name": "Tough Egg",
+   "hp": [
+    15,
+    19
+   ],
+   "powers": [],
+   "moves": {
+    "HATCH": {
+     "name": "Hatch",
+     "intent": "Summon",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "NIBBLE": {
+     "name": "Nibble",
+     "intent": "Attack",
+     "dmg": 5,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "HATCH",
+     "NIBBLE"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "OWL_MAGISTRATE": {
+   "name": "Owl Magistrate",
+   "hp": [
+    247,
+    247
+   ],
+   "powers": [],
+   "moves": {
+    "MAGISTRATE_SCRUTINY": {
+     "name": "Magistrate Scrutiny",
+     "intent": "Attack",
+     "dmg": 17,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "PECK_ASSAULT": {
+     "name": "Peck Assault",
+     "intent": "Attack",
+     "dmg": 4,
+     "hits": 6,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "JUDICIAL_FLIGHT": {
+     "name": "Judicial Flight",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "SOAR",
+       "amount": 1,
+       "target": "self"
+      }
+     ]
+    },
+    "VERDICT": {
+     "name": "Verdict",
+     "intent": "Attack + Debuff",
+     "dmg": 36,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "VULNERABLE",
+       "amount": 4,
+       "target": "player"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "MAGISTRATE_SCRUTINY",
+     "PECK_ASSAULT",
+     "JUDICIAL_FLIGHT",
+     "VERDICT"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "PHANTASMAL_GARDENER": {
+   "name": "Phantasmal Gardener",
+   "hp": [
+    27,
+    32
+   ],
+   "powers": [
+    {
+     "power": "SKITTISH",
+     "amount": 7,
+     "text": "The first time this creature is hit each turn, it gains Block."
+    }
+   ],
+   "moves": {
+    "BITE": {
+     "name": "Bite",
+     "intent": "Attack",
+     "dmg": 5,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "LASH": {
+     "name": "Lash",
+     "intent": "Attack",
+     "dmg": 7,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "FLAIL": {
+     "name": "Flail",
+     "intent": "Attack",
+     "dmg": 1,
+     "hits": 3,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "ENLARGE": {
+     "name": "Enlarge",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "FLAIL",
+     "ENLARGE",
+     "BITE",
+     "LASH"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false,
+    "start": [
+     {
+      "move": "FLAIL",
+      "at": "1st"
+     },
+     {
+      "move": "BITE",
+      "at": "2nd"
+     },
+     {
+      "move": "LASH",
+      "at": "3rd"
+     },
+     {
+      "move": "ENLARGE",
+      "at": "4th"
+     }
+    ]
+   }
+  },
+  "PHROG_PARASITE": {
+   "name": "Phrog Parasite",
+   "hp": [
+    66,
+    68
+   ],
+   "powers": [
+    {
+     "power": "INFESTED",
+     "amount": 4,
+     "text": "Upon dying, summons... something."
+    }
+   ],
+   "moves": {
+    "INFECT": {
+     "name": "Infect",
+     "intent": "Status",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "LASH": {
+     "name": "Lash",
+     "intent": "Attack",
+     "dmg": 5,
+     "hits": 4,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "INFECT",
+     "LASH"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "QUEEN": {
+   "name": "Queen",
+   "hp": [
+    419,
+    419
+   ],
+   "powers": [],
+   "moves": {
+    "PUPPET_STRINGS": {
+     "name": "Puppet Strings",
+     "intent": "Debuff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "CHAINS_OF_BINDING",
+       "amount": 3,
+       "target": "player"
+      }
+     ]
+    },
+    "YOU_ARE_MINE": {
+     "name": "You Are Mine",
+     "intent": "Debuff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "FRAIL",
+       "amount": 99,
+       "target": "player"
+      },
+      {
+       "power": "WEAK",
+       "amount": 99,
+       "target": "player"
+      },
+      {
+       "power": "VULNERABLE",
+       "amount": 99,
+       "target": "player"
+      }
+     ]
+    },
+    "DREAD_INITIAL": {
+     "name": "Dread Initial",
+     "intent": "Debuff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "FRAIL",
+       "amount": 99,
+       "target": "player"
+      },
+      {
+       "power": "WEAK",
+       "amount": 99,
+       "target": "player"
+      },
+      {
+       "power": "VULNERABLE",
+       "amount": 99,
+       "target": "player"
+      },
+      {
+       "power": "CHAINS_OF_BINDING",
+       "amount": 3,
+       "target": "player"
+      }
+     ]
+    },
+    "BURN_BRIGHT_FOR_ME": {
+     "name": "Burn Bright for Me",
+     "intent": "Buff + Defend",
+     "dmg": null,
+     "hits": null,
+     "block": 20,
+     "heal": null,
+     "effects": []
+    },
+    "OFF_WITH_YOUR_HEAD": {
+     "name": "Off with Your Head",
+     "intent": "Attack",
+     "dmg": 4,
+     "hits": 5,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "EXECUTION": {
+     "name": "Execution",
+     "intent": "Attack",
+     "dmg": 18,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "ENRAGE": {
+     "name": "Enrage",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "PUPPET_STRINGS",
+     "YOU_ARE_MINE",
+     "DREAD_INITIAL",
+     "OFF_WITH_YOUR_HEAD",
+     "EXECUTION",
+     "BURN_BRIGHT_FOR_ME",
+     "ENRAGE"
+    ],
+    "opening": 0,
+    "loop": null,
+    "random": false,
+    "unknown": true,
+    "then": {
+     "PUPPET_STRINGS": [
+      "YOU_ARE_MINE"
+     ],
+     "OFF_WITH_YOUR_HEAD": [
+      "EXECUTION",
+      "ENRAGE"
+     ],
+     "EXECUTION": [
+      "ENRAGE",
+      "OFF_WITH_YOUR_HEAD"
+     ],
+     "ENRAGE": [
+      "OFF_WITH_YOUR_HEAD",
+      "EXECUTION"
+     ]
+    }
+   }
+  },
+  "TORCH_HEAD_AMALGAM": {
+   "name": "Torch Head Amalgam",
+   "hp": [
+    211,
+    211
+   ],
+   "powers": [
+    {
+     "power": "MINION",
+     "amount": 1,
+     "text": "Minions abandon combat without their leader."
+    }
+   ],
+   "moves": {
+    "STRONG_TACKLE": {
+     "name": "Strong Tackle",
+     "intent": "Attack",
+     "dmg": 32,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "TACKLE_2": {
+     "name": "Tackle 2",
+     "intent": "Attack",
+     "dmg": 32,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "BEAM": {
+     "name": "Beam",
+     "intent": "Attack",
+     "dmg": 8,
+     "hits": 3,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "TACKLE_3": {
+     "name": "Tackle 3",
+     "intent": "Attack",
+     "dmg": 16,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "TACKLE_4": {
+     "name": "Tackle 4",
+     "intent": "Attack",
+     "dmg": 16,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "STRONG_TACKLE",
+     "TACKLE_2",
+     "BEAM",
+     "TACKLE_3",
+     "TACKLE_4"
+    ],
+    "loop": 2,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "ASSASSIN_RUBY_RAIDER": {
+   "name": "Assassin Raider",
+   "hp": [
+    19,
+    24
+   ],
+   "powers": [],
+   "moves": {
+    "KILLSHOT": {
+     "name": "Killshot",
+     "intent": "Attack",
+     "dmg": 11,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "KILLSHOT"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "AXE_RUBY_RAIDER": {
+   "name": "Axe Raider",
+   "hp": [
+    21,
+    23
+   ],
+   "powers": [],
+   "moves": {
+    "SWING_1": {
+     "name": "Swing 1",
+     "intent": "Attack + Defend",
+     "dmg": 6,
+     "hits": null,
+     "block": 5,
+     "heal": null,
+     "effects": []
+    },
+    "SWING_2": {
+     "name": "Swing 2",
+     "intent": "Attack + Defend",
+     "dmg": 6,
+     "hits": null,
+     "block": 5,
+     "heal": null,
+     "effects": []
+    },
+    "BIG_SWING": {
+     "name": "Big Swing",
+     "intent": "Attack",
+     "dmg": 13,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "SWING_1",
+     "SWING_2",
+     "BIG_SWING"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "BRUTE_RUBY_RAIDER": {
+   "name": "Brute Raider",
+   "hp": [
+    31,
+    34
+   ],
+   "powers": [],
+   "moves": {
+    "BEAT": {
+     "name": "Beat",
+     "intent": "Attack",
+     "dmg": 8,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "ROAR": {
+     "name": "Roar",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 3,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "BEAT",
+     "ROAR"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "CROSSBOW_RUBY_RAIDER": {
+   "name": "Crossbow Raider",
+   "hp": [
+    19,
+    22
+   ],
+   "powers": [],
+   "moves": {
+    "FIRE": {
+     "name": "Fire!",
+     "intent": "Attack",
+     "dmg": 16,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "RELOAD": {
+     "name": "Reload",
+     "intent": "Defend",
+     "dmg": null,
+     "hits": null,
+     "block": 3,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "FIRE",
+     "RELOAD"
+    ],
+    "opening": 0,
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "TRACKER_RUBY_RAIDER": {
+   "name": "Tracker Raider",
+   "hp": [
+    22,
+    26
+   ],
+   "powers": [],
+   "moves": {
+    "TRACK": {
+     "name": "Track",
+     "intent": "Debuff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "FRAIL",
+       "amount": 2,
+       "target": "player"
+      }
+     ]
+    },
+    "HOUNDS": {
+     "name": "Unleash the Hounds",
+     "intent": "Attack",
+     "dmg": 1,
+     "hits": 8,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "TRACK",
+     "HOUNDS"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "SCROLL_OF_BITING": {
+   "name": "Scroll of Biting",
+   "hp": [
+    33,
+    39
+   ],
+   "powers": [
+    {
+     "power": "PAPER_CUTS",
+     "amount": 2,
+     "text": "Whenever this creature deals unblocked attack damage to you, you lose Max HP."
+    }
+   ],
+   "moves": {
+    "CHOMP": {
+     "name": "Chomp",
+     "intent": "Attack",
+     "dmg": 16,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "CHEW": {
+     "name": "Chew",
+     "intent": "Attack",
+     "dmg": 6,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "MORE_TEETH": {
+     "name": "More Teeth",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "CHOMP",
+     "CHEW",
+     "MORE_TEETH"
+    ],
+    "opening": 0,
+    "loop": null,
+    "random": true,
+    "unknown": false,
+    "then": {
+     "CHOMP": [
+      "MORE_TEETH",
+      "CHEW"
+     ],
+     "MORE_TEETH": [
+      "CHEW"
+     ]
+    }
+   }
+  },
+  "SEAPUNK": {
+   "name": "Seapunk",
+   "hp": [
+    47,
+    49
+   ],
+   "powers": [],
+   "moves": {
+    "SEA_KICK": {
+     "name": "Sea Kick",
+     "intent": "Attack",
+     "dmg": 13,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SPINNING_KICK": {
+     "name": "Spinning Kick",
+     "intent": "Attack",
+     "dmg": 2,
+     "hits": 4,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "BUBBLE_BURP": {
+     "name": "Bubble Burp",
+     "intent": "Buff + Defend",
+     "dmg": null,
+     "hits": null,
+     "block": 7,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 1,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "SEA_KICK",
+     "SPINNING_KICK",
+     "BUBBLE_BURP"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "SEWER_CLAM": {
+   "name": "Sewer Clam",
+   "hp": [
+    58,
+    58
+   ],
+   "powers": [],
+   "moves": {
+    "PRESSURIZE": {
+     "name": "Pressurize",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 4,
+       "target": "self"
+      }
+     ]
+    },
+    "JET": {
+     "name": "Jet",
+     "intent": "Attack",
+     "dmg": 11,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "PRESSURIZE",
+     "JET"
+    ],
+    "opening": 0,
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "SKULKING_COLONY": {
+   "name": "Skulking Colony",
+   "hp": [
+    80,
+    80
+   ],
+   "powers": [
+    {
+     "power": "HARDENED_SHELL",
+     "amount": 20,
+     "text": "This creature cannot lose more than HP each turn."
+    }
+   ],
+   "moves": {
+    "ZOOM": {
+     "name": "Zoom",
+     "intent": "Attack",
+     "dmg": 16,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "ZOOM_MOVE_2": {
+     "name": "Zoom",
+     "intent": "Attack",
+     "dmg": 16,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "INERTIA": {
+     "name": "Inertia",
+     "intent": "Attack + Buff",
+     "dmg": 11,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    },
+    "PIERCING_STABS": {
+     "name": "Piercing Stabs",
+     "intent": "Attack",
+     "dmg": 8,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "ZOOM",
+     "ZOOM_MOVE_2",
+     "INERTIA",
+     "PIERCING_STABS"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "SLIMED_BERSERKER": {
+   "name": "Slimed Berserker",
+   "hp": [
+    281,
+    281
+   ],
+   "powers": [],
+   "moves": {
+    "VOMIT_ICHOR": {
+     "name": "Vomit Ichor",
+     "intent": "Status",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "LEECHING_HUG": {
+     "name": "Leeching Hug",
+     "intent": "Debuff + Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "WEAK",
+       "amount": 3,
+       "target": "player"
+      },
+      {
+       "power": "STRENGTH",
+       "amount": 3,
+       "target": "self"
+      }
+     ]
+    },
+    "SMOTHER": {
+     "name": "Smother",
+     "intent": "Attack",
+     "dmg": 33,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "FURIOUS_PUMMELING": {
+     "name": "Furious Pummeling",
+     "intent": "Attack",
+     "dmg": 5,
+     "hits": 4,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "VOMIT_ICHOR",
+     "FURIOUS_PUMMELING",
+     "LEECHING_HUG",
+     "SMOTHER"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false,
+    "inferred": true
+   }
+  },
+  "LEAF_SLIME_S": {
+   "name": "Leaf Slime (S)",
+   "hp": [
+    12,
+    16
+   ],
+   "powers": [],
+   "moves": {
+    "TACKLE": {
+     "name": "Tackle",
+     "intent": "Attack",
+     "dmg": 4,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "GOOP": {
+     "name": "Goop",
+     "intent": "Status",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "TACKLE",
+     "GOOP"
+    ],
+    "opening": 0,
+    "loop": null,
+    "random": true,
+    "unknown": false
+   }
+  },
+  "TWIG_SLIME_S": {
+   "name": "Twig Slime (S)",
+   "hp": [
+    8,
+    12
+   ],
+   "powers": [],
+   "moves": {
+    "TACKLE": {
+     "name": "Tackle",
+     "intent": "Attack",
+     "dmg": 5,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "TACKLE"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "SLITHERING_STRANGLER": {
+   "name": "Slithering Strangler",
+   "hp": [
+    54,
+    56
+   ],
+   "powers": [],
+   "moves": {
+    "CONSTRICT": {
+     "name": "Constrict",
+     "intent": "Debuff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "CONSTRICT",
+       "amount": 3,
+       "target": "player"
+      }
+     ]
+    },
+    "THWACK": {
+     "name": "Thwack",
+     "intent": "Attack + Defend",
+     "dmg": 8,
+     "hits": null,
+     "block": 5,
+     "heal": null,
+     "effects": []
+    },
+    "LASH": {
+     "name": "Lash",
+     "intent": "Attack",
+     "dmg": 13,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "CONSTRICT",
+     "THWACK",
+     "LASH"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": true,
+    "unknown": false,
+    "then": {
+     "THWACK": [
+      "CONSTRICT"
+     ],
+     "LASH": [
+      "CONSTRICT"
+     ]
+    }
+   }
+  },
+  "SNAPPING_JAXFRUIT": {
+   "name": "Snapping Jaxfruit",
+   "hp": [
+    34,
+    36
+   ],
+   "powers": [],
+   "moves": {
+    "ENERGY_ORB": {
+     "name": "Energy Orb",
+     "intent": "Attack + Buff",
+     "dmg": 4,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "ENERGY_ORB"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "SLUDGE_SPINNER": {
+   "name": "Sludge Spinner",
+   "hp": [
+    41,
+    42
+   ],
+   "powers": [],
+   "moves": {
+    "OIL_SPRAY": {
+     "name": "Oil Spray",
+     "intent": "Attack + Debuff",
+     "dmg": 9,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "WEAK",
+       "amount": 1,
+       "target": "player"
+      }
+     ]
+    },
+    "SLAM": {
+     "name": "Slam",
+     "intent": "Attack",
+     "dmg": 12,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "RAGE": {
+     "name": "Rage",
+     "intent": "Attack + Buff",
+     "dmg": 7,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 3,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "OIL_SPRAY",
+     "SLAM",
+     "RAGE"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": true,
+    "unknown": false
+   }
+  },
+  "SLUMBERING_BEETLE": {
+   "name": "Slumbering Beetle",
+   "hp": [
+    89,
+    89
+   ],
+   "powers": [
+    {
+     "power": "PLATING",
+     "amount": 18,
+     "text": "At the end of your turn, gain Block. Plating is reduced by 1 at the start of your turn."
+    },
+    {
+     "power": "SLUMBER",
+     "amount": 3,
+     "text": "Awakens upon taking turns or losing HP 3 times."
+    }
+   ],
+   "moves": {
+    "SNORE": {
+     "name": "Snore",
+     "intent": "Sleep",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "ROLL_OUT": {
+     "name": "Roll Out",
+     "intent": "Attack + Buff",
+     "dmg": 18,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "SNORE",
+     "ROLL_OUT"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "SOUL_FYSH": {
+   "name": "Soul Fysh",
+   "hp": [
+    221,
+    221
+   ],
+   "powers": [],
+   "moves": {
+    "BECKON": {
+     "name": "Beckon",
+     "intent": "Status",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "DE_GAS": {
+     "name": "De-Gas",
+     "intent": "Attack",
+     "dmg": 18,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "GAZE": {
+     "name": "Gaze",
+     "intent": "Attack + Status",
+     "dmg": 8,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "FADE": {
+     "name": "Fade",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "INTANGIBLE",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    },
+    "SCREAM": {
+     "name": "Scream",
+     "intent": "Attack + Debuff",
+     "dmg": 15,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "VULNERABLE",
+       "amount": 3,
+       "target": "player"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "BECKON",
+     "DE_GAS",
+     "GAZE",
+     "FADE",
+     "SCREAM"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "SOUL_NEXUS": {
+   "name": "Soul Nexus",
+   "hp": [
+    254,
+    254
+   ],
+   "powers": [],
+   "moves": {
+    "SOUL_BURN": {
+     "name": "Soul Burn",
+     "intent": "Attack",
+     "dmg": 31,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "MAELSTROM": {
+     "name": "Maelstrom",
+     "intent": "Attack",
+     "dmg": 7,
+     "hits": 4,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "DRAIN_LIFE": {
+     "name": "Drain Life",
+     "intent": "Attack + Debuff",
+     "dmg": 19,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "VULNERABLE",
+       "amount": 2,
+       "target": "player"
+      },
+      {
+       "power": "WEAK",
+       "amount": 2,
+       "target": "player"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "SOUL_BURN",
+     "SOUL_BURN",
+     "MAELSTROM",
+     "DRAIN_LIFE"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": true,
+    "unknown": false,
+    "odds": {
+     "SOUL_BURN": {
+      "chance": 0.33,
+      "repeat": "never"
+     },
+     "MAELSTROM": {
+      "chance": 0.33,
+      "repeat": "never"
+     },
+     "DRAIN_LIFE": {
+      "chance": 0.33,
+      "repeat": "never"
+     }
+    }
+   }
+  },
+  "SPINY_TOAD": {
+   "name": "Spiny Toad",
+   "hp": [
+    121,
+    124
+   ],
+   "powers": [],
+   "moves": {
+    "PROTRUDING_SPIKES": {
+     "name": "Protruding Spikes",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "THORNS",
+       "amount": 5,
+       "target": "self"
+      }
+     ]
+    },
+    "SPIKE_EXPLOSION": {
+     "name": "Spike Explosion",
+     "intent": "Attack",
+     "dmg": 25,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "TONGUE_LASH": {
+     "name": "Tongue Lash",
+     "intent": "Attack",
+     "dmg": 19,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "PROTRUDING_SPIKES",
+     "SPIKE_EXPLOSION",
+     "TONGUE_LASH"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "TERROR_EEL": {
+   "name": "Terror Eel",
+   "hp": [
+    150,
+    150
+   ],
+   "powers": [
+    {
+     "power": "SHRIEK",
+     "amount": 75,
+     "text": "The first time this creature's HP reaches or below, it becomes Stunned."
+    }
+   ],
+   "moves": {
+    "CRASH": {
+     "name": "Crash",
+     "intent": "Attack",
+     "dmg": 18,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "THRASH": {
+     "name": "Thrash",
+     "intent": "Attack + Buff",
+     "dmg": 4,
+     "hits": 3,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "VIGOR",
+       "amount": 6,
+       "target": "self"
+      }
+     ]
+    },
+    "STUN": {
+     "name": "Stun",
+     "intent": "Stun",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "TERROR": {
+     "name": "Terrorize",
+     "intent": "Debuff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "VULNERABLE",
+       "amount": 99,
+       "target": "player"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "CRASH",
+     "THRASH"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "TEST_SUBJECT": {
+   "name": "Test Subject",
+   "hp": null,
+   "powers": [
+    {
+     "power": "ADAPTABLE",
+     "amount": 1,
+     "text": "When this creature would be defeated, it instead revives even stronger."
+    },
+    {
+     "power": "ENRAGE",
+     "amount": 3,
+     "text": "Whenever you play a Skill, gains 2 Strength."
+    }
+   ],
+   "moves": {
+    "RESPAWN": {
+     "name": "Respawn",
+     "intent": "Heal + Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "PAINFUL_STABS",
+       "amount": 1,
+       "target": "self"
+      },
+      {
+       "power": "NEMESIS",
+       "amount": 1,
+       "target": "self"
+      }
+     ]
+    },
+    "BITE": {
+     "name": "Bite",
+     "intent": "Attack",
+     "dmg": 22,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SKULL_BASH": {
+     "name": "Skull Bash",
+     "intent": "Attack + Debuff",
+     "dmg": 16,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "VULNERABLE",
+       "amount": 1,
+       "target": "player"
+      }
+     ]
+    },
+    "MULTI_CLAW": {
+     "name": "Multi-Claw",
+     "intent": "Attack",
+     "dmg": 11,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "PHASE3_LACERATE": {
+     "name": "Lacerate",
+     "intent": "Attack",
+     "dmg": 11,
+     "hits": 3,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "BIG_POUNCE": {
+     "name": "Big Pounce",
+     "intent": "Attack",
+     "dmg": 45,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "BURNING_GROWL": {
+     "name": "Burning Growl",
+     "intent": "Status + Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "BITE",
+     "SKULL_BASH"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "THE_INSATIABLE": {
+   "name": "The Insatiable",
+   "hp": [
+    341,
+    341
+   ],
+   "powers": [],
+   "moves": {
+    "LIQUIFY_GROUND": {
+     "name": "Liquify Ground",
+     "intent": "Buff + Status",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "THRASH": {
+     "name": "Thrash",
+     "intent": "Attack",
+     "dmg": 9,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "THRASH_MOVE_2": {
+     "name": "Thrash",
+     "intent": "Attack",
+     "dmg": 9,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "LUNGING_BITE": {
+     "name": "Lunging Bite",
+     "intent": "Attack",
+     "dmg": 31,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SALIVATE": {
+     "name": "Salivate",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "LIQUIFY_GROUND",
+     "THRASH",
+     "LUNGING_BITE",
+     "SALIVATE",
+     "THRASH_MOVE_2"
+    ],
+    "loop": 1,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "KIN_FOLLOWER": {
+   "name": "Kin Follower",
+   "hp": [
+    62,
+    63
+   ],
+   "powers": [
+    {
+     "power": "MINION",
+     "amount": 1,
+     "text": "Minions abandon combat without their leader."
+    }
+   ],
+   "moves": {
+    "QUICK_SLASH": {
+     "name": "Quick Slash",
+     "intent": "Attack",
+     "dmg": 5,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "BOOMERANG": {
+     "name": "Boomerang",
+     "intent": "Attack",
+     "dmg": 2,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "POWER_DANCE": {
+     "name": "Power Dance",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "QUICK_SLASH",
+     "BOOMERANG",
+     "POWER_DANCE"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false,
+    "start": "unknown"
+   }
+  },
+  "KIN_PRIEST": {
+   "name": "Kin Priest",
+   "hp": [
+    199,
+    199
+   ],
+   "powers": [],
+   "moves": {
+    "ORB_OF_FRAILTY": {
+     "name": "Orb of Frailty",
+     "intent": "Attack + Debuff",
+     "dmg": 9,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "FRAIL",
+       "amount": 1,
+       "target": "player"
+      }
+     ]
+    },
+    "ORB_OF_WEAKNESS": {
+     "name": "Orb of Weakness",
+     "intent": "Attack + Debuff",
+     "dmg": 9,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "WEAK",
+       "amount": 1,
+       "target": "player"
+      }
+     ]
+    },
+    "BEAM": {
+     "name": "Soul Beam",
+     "intent": "Attack",
+     "dmg": 3,
+     "hits": 3,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "RITUAL": {
+     "name": "Dark Ritual",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "ORB_OF_FRAILTY",
+     "ORB_OF_WEAKNESS",
+     "BEAM",
+     "RITUAL"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "THE_FORGOTTEN": {
+   "name": "The Forgotten",
+   "hp": [
+    111,
+    111
+   ],
+   "powers": [
+    {
+     "power": "POSSESS_SPEED",
+     "amount": 1,
+     "text": "When killed, return all stolen Dexterity to the player."
+    }
+   ],
+   "moves": {
+    "MIASMA": {
+     "name": "Miasma",
+     "intent": "Debuff + Defend + Buff",
+     "dmg": null,
+     "hits": null,
+     "block": 8,
+     "heal": null,
+     "effects": [
+      {
+       "power": "DEXTERITY",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    },
+    "DREAD": {
+     "name": "Dread",
+     "intent": "Attack",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "MIASMA",
+     "DREAD"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "THE_LOST": {
+   "name": "The Lost",
+   "hp": [
+    99,
+    99
+   ],
+   "powers": [
+    {
+     "power": "POSSESS_STRENGTH",
+     "amount": 1,
+     "text": "When killed, return all stolen Strength to the player."
+    }
+   ],
+   "moves": {
+    "DEBILITATING_SMOG": {
+     "name": "Debilitating Smog",
+     "intent": "Debuff + Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    },
+    "EYE_LASERS": {
+     "name": "Eye Lasers",
+     "intent": "Attack",
+     "dmg": 5,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "DEBILITATING_SMOG",
+     "EYE_LASERS"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "PARAFRIGHT": {
+   "name": "Parafright",
+   "hp": [
+    21,
+    21
+   ],
+   "powers": [
+    {
+     "power": "ILLUSION",
+     "amount": 1,
+     "text": "When this dies, it revives next turn at full HP."
+    }
+   ],
+   "moves": {
+    "SLAM": {
+     "name": "Slam",
+     "intent": "Attack",
+     "dmg": 17,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "SLAM"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "THE_OBSCURA": {
+   "name": "The Obscura",
+   "hp": [
+    129,
+    129
+   ],
+   "powers": [],
+   "moves": {
+    "ILLUSION": {
+     "name": "Illusion",
+     "intent": "Summon",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "PIERCING_GAZE": {
+     "name": "Piercing Gaze",
+     "intent": "Attack",
+     "dmg": 11,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SAIL": {
+     "name": "Sail",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "HARDENING_STRIKE": {
+     "name": "Hardening Strike",
+     "intent": "Attack + Defend",
+     "dmg": 7,
+     "hits": null,
+     "block": 6,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "ILLUSION",
+     "PIERCING_GAZE",
+     "SAIL",
+     "HARDENING_STRIKE"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": true,
+    "unknown": false
+   }
+  },
+  "THIEVING_HOPPER": {
+   "name": "Thieving Hopper",
+   "hp": [
+    84,
+    84
+   ],
+   "powers": [
+    {
+     "power": "ESCAPE_ARTIST",
+     "amount": 5,
+     "text": "Tries to escape the combat after 2 turns."
+    }
+   ],
+   "moves": {
+    "THIEVERY": {
+     "name": "Thievery",
+     "intent": "Attack + Debuff",
+     "dmg": 19,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "NAB": {
+     "name": "Nab",
+     "intent": "Attack",
+     "dmg": 16,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "HAT_TRICK": {
+     "name": "Hat Trick",
+     "intent": "Attack",
+     "dmg": 23,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "FLUTTER": {
+     "name": "Flutter",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "FLUTTER",
+       "amount": 5,
+       "target": "self"
+      }
+     ]
+    },
+    "ESCAPE": {
+     "name": "Escape",
+     "intent": "Escape",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "THIEVERY",
+     "FLUTTER",
+     "HAT_TRICK",
+     "NAB",
+     "ESCAPE"
+    ],
+    "loop": 4,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "TOADPOLE": {
+   "name": "Toadpole",
+   "hp": [
+    22,
+    26
+   ],
+   "powers": [],
+   "moves": {
+    "SPIKE_SPIT": {
+     "name": "Spike Spit",
+     "intent": "Attack",
+     "dmg": 4,
+     "hits": 3,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "WHIRL": {
+     "name": "Whirl",
+     "intent": "Attack",
+     "dmg": 8,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SPIKEN": {
+     "name": "Spiken",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "THORNS",
+       "amount": 2,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "WHIRL",
+     "SPIKEN",
+     "SPIKE_SPIT"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false,
+    "start": [
+     {
+      "move": "WHIRL",
+      "at": "behind"
+     },
+     {
+      "move": "SPIKEN",
+      "at": "in front"
+     }
+    ]
+   }
+  },
+  "TUNNELER": {
+   "name": "Tunneler",
+   "hp": [
+    92,
+    92
+   ],
+   "powers": [],
+   "moves": {
+    "BITE": {
+     "name": "Bite",
+     "intent": "Attack",
+     "dmg": 15,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "BURROW": {
+     "name": "Burrow",
+     "intent": "Buff + Defend",
+     "dmg": null,
+     "hits": null,
+     "block": 32,
+     "heal": null,
+     "effects": [
+      {
+       "power": "BURROWED",
+       "amount": 1,
+       "target": "self"
+      }
+     ]
+    },
+    "FROM_BELOW": {
+     "name": "From Below",
+     "intent": "Attack",
+     "dmg": 28,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "DIZZY": {
+     "name": "Dizzy",
+     "intent": "Stun",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "BITE",
+     "BURROW",
+     "FROM_BELOW"
+    ],
+    "loop": 2,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "LIVING_SHIELD": {
+   "name": "Living Shield",
+   "hp": [
+    65,
+    65
+   ],
+   "powers": [
+    {
+     "power": "RAMPART",
+     "amount": 25,
+     "text": "At the start of the player's turn, Turret Operator gains 25 Block."
+    }
+   ],
+   "moves": {
+    "SHIELD_SLAM": {
+     "name": "Shield Slam",
+     "intent": "Attack",
+     "dmg": 6,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SMASH": {
+     "name": "Smash",
+     "intent": "Attack + Buff",
+     "dmg": 18,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 3,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "SHIELD_SLAM",
+     "SMASH"
+    ],
+    "opening": 1,
+    "loop": null,
+    "random": false,
+    "unknown": true
+   }
+  },
+  "TURRET_OPERATOR": {
+   "name": "Turret Operator",
+   "hp": [
+    51,
+    51
+   ],
+   "powers": [],
+   "moves": {
+    "UNLOAD": {
+     "name": "Unload!",
+     "intent": "Attack",
+     "dmg": 4,
+     "hits": 5,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "UNLOAD_MOVE_2": {
+     "name": "Unload!",
+     "intent": "Attack",
+     "dmg": 4,
+     "hits": 5,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "RELOAD": {
+     "name": "Reload",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STRENGTH",
+       "amount": 1,
+       "target": "self"
+      }
+     ]
+    }
+   },
+   "cycle": {
+    "moves": [
+     "UNLOAD",
+     "UNLOAD_MOVE_2",
+     "RELOAD"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "TWO_TAILED_RAT": {
+   "name": "Two-Tailed Rat",
+   "hp": [
+    18,
+    22
+   ],
+   "powers": [],
+   "moves": {
+    "SCRATCH": {
+     "name": "Scratch",
+     "intent": "Attack",
+     "dmg": 9,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "DISEASE_BITE": {
+     "name": "Disease Bite",
+     "intent": "Attack",
+     "dmg": 7,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SCREECH": {
+     "name": "Screech",
+     "intent": "Debuff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "FRAIL",
+       "amount": 1,
+       "target": "player"
+      }
+     ]
+    },
+    "CALL_FOR_BACKUP": {
+     "name": "Call for Backup",
+     "intent": "Summon",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "SCRATCH",
+     "DISEASE_BITE",
+     "SCREECH",
+     "CALL_FOR_BACKUP"
+    ],
+    "opening": 0,
+    "loop": null,
+    "random": true,
+    "unknown": false
+   }
+  },
+  "VANTOM": {
+   "name": "Vantom",
+   "hp": [
+    183,
+    183
+   ],
+   "powers": [
+    {
+     "power": "SLIPPERY",
+     "amount": 9,
+     "text": "The next 2 times this creature loses HP, it only loses 1 HP instead."
+    }
+   ],
+   "moves": {
+    "INK_BLOT": {
+     "name": "Ink Blot",
+     "intent": "Attack",
+     "dmg": 8,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "INKY_LANCE": {
+     "name": "Inky Lance",
+     "intent": "Attack",
+     "dmg": 7,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "DISMEMBER": {
+     "name": "Dismember",
+     "intent": "Attack + Status",
+     "dmg": 30,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "PREPARE": {
+     "name": "Prepare",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "INK_BLOT",
+     "INKY_LANCE",
+     "DISMEMBER",
+     "PREPARE"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "VINE_SHAMBLER": {
+   "name": "Vine Shambler",
+   "hp": [
+    64,
+    64
+   ],
+   "powers": [],
+   "moves": {
+    "GRASPING_VINES": {
+     "name": "Grasping Vines",
+     "intent": "Attack + Debuff",
+     "dmg": 9,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "TANGLED",
+       "amount": 1,
+       "target": "player"
+      }
+     ]
+    },
+    "SWIPE": {
+     "name": "Swipe",
+     "intent": "Attack",
+     "dmg": 7,
+     "hits": 2,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "CHOMP": {
+     "name": "Chomp",
+     "intent": "Attack",
+     "dmg": 18,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "SWIPE",
+     "GRASPING_VINES",
+     "CHOMP"
+    ],
+    "loop": 0,
+    "random": false,
+    "unknown": false
+   }
+  },
+  "WATERFALL_GIANT": {
+   "name": "Waterfall Giant",
+   "hp": [
+    250,
+    250
+   ],
+   "powers": [],
+   "moves": {
+    "PRESSURIZE": {
+     "name": "Pressurize",
+     "intent": "Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "STEAM_ERUPTION",
+       "amount": 15,
+       "target": "self"
+      }
+     ]
+    },
+    "STOMP": {
+     "name": "Stomp",
+     "intent": "Attack + Debuff + Buff",
+     "dmg": 16,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": [
+      {
+       "power": "WEAK",
+       "amount": 1,
+       "target": "player"
+      }
+     ]
+    },
+    "RAM": {
+     "name": "Ram",
+     "intent": "Attack + Buff",
+     "dmg": 11,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "SIPHON": {
+     "name": "Siphon",
+     "intent": "Heal + Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "PRESSURE_GUN": {
+     "name": "Pressure Gun",
+     "intent": "Attack + Buff",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "PRESSURE_UP": {
+     "name": "Pressure Up",
+     "intent": "Attack + Buff",
+     "dmg": 14,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "ABOUT_TO_BLOW": {
+     "name": "About to Blow",
+     "intent": "Stun",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    },
+    "EXPLODE": {
+     "name": "Explode",
+     "intent": "Special",
+     "dmg": null,
+     "hits": null,
+     "block": null,
+     "heal": null,
+     "effects": []
+    }
+   },
+   "cycle": {
+    "moves": [
+     "PRESSURIZE",
+     "STOMP",
+     "RAM",
+     "SIPHON",
+     "PRESSURE_GUN",
+     "PRESSURE_UP"
+    ],
+    "loop": 1,
+    "random": false,
+    "unknown": false
+   }
+  }
+ },
+ "powers": {
+  "ADAPTABLE": {
+   "name": "Adaptable",
+   "type": "buff",
+   "text": "When this creature would be defeated, it instead revives even stronger."
+  },
+  "ARTIFACT": {
+   "name": "Artifact",
+   "type": "buff",
+   "text": "Negates debuffs."
+  },
+  "ASLEEP": {
+   "name": "Asleep",
+   "type": "buff",
+   "text": "Awakens upon losing HP or after 2 turns."
+  },
+  "BACK_ATTACK_LEFT": {
+   "name": "Back Attack",
+   "type": "buff",
+   "text": "Deals 50% more damage when it is attacking you from behind."
+  },
+  "BACK_ATTACK_RIGHT": {
+   "name": "Back Attack",
+   "type": "buff",
+   "text": "Deals 50% more damage when it is attacking you from behind."
+  },
+  "BATTLEWORN_DUMMY_TIME_LIMIT": {
+   "name": "Time Limit",
+   "type": "buff",
+   "text": "You have 3 more turns to defeat the Battleworn Dummy."
+  },
+  "BURROWED": {
+   "name": "Burrowed",
+   "type": "buff",
+   "text": "Block is not removed at the start of this creature's turn. Stunned if all Block is removed."
+  },
+  "CHAINS_OF_BINDING": {
+   "name": "Chains of Binding",
+   "type": "debuff",
+   "text": "The first cards drawn each turn are Afflicted with Bound."
+  },
+  "CONSTRICT": {
+   "name": "Constrict",
+   "type": "debuff",
+   "text": "While the Slithering Strangler is alive, at the end of your turn, take 1 damage."
+  },
+  "CRAB_RAGE": {
+   "name": "Crab Rage",
+   "type": "buff",
+   "text": "When an ally dies, this creature gains 6 Strength and 99 Block."
+  },
+  "CURL_UP": {
+   "name": "Curl Up",
+   "type": "buff",
+   "text": "When damaged, rolls up and gains block. (Once per combat)"
+  },
+  "DEXTERITY": {
+   "name": "Dexterity",
+   "type": "buff",
+   "text": "Increases Block gained from cards by ."
+  },
+  "ENRAGE": {
+   "name": "Enrage",
+   "type": "buff",
+   "text": "Whenever you play a Skill, gains 2 Strength."
+  },
+  "ESCAPE_ARTIST": {
+   "name": "Escape Artist",
+   "type": "buff",
+   "text": "Tries to escape the combat after 2 turns."
+  },
+  "FLUTTER": {
+   "name": "Flutter",
+   "type": "buff",
+   "text": "Receives 50% less damage from Attacks. Deal attack damage times to Stun it."
+  },
+  "FRAIL": {
+   "name": "Frail",
+   "type": "debuff",
+   "text": "While Frail, gain 25% less Block from cards."
+  },
+  "GALVANIC": {
+   "name": "Galvanic",
+   "type": "buff",
+   "text": "Powers are afflicted with Galvanized."
+  },
+  "HARDENED_SHELL": {
+   "name": "Hardened Shell",
+   "type": "buff",
+   "text": "This creature cannot lose more than HP each turn."
+  },
+  "HARD_TO_KILL": {
+   "name": "Hard to Kill",
+   "type": "buff",
+   "text": "Reduce all HP lost by this creature to ."
+  },
+  "HEX": {
+   "name": "Hex",
+   "type": "debuff",
+   "text": "While Spectral Knight is alive, ALL your cards are Ethereal."
+  },
+  "ILLUSION": {
+   "name": "Illusion",
+   "type": "buff",
+   "text": "When this dies, it revives next turn at full HP."
+  },
+  "IMBALANCED": {
+   "name": "Imbalanced",
+   "type": "debuff",
+   "text": "If this creature's attacks are fully blocked, it becomes Stunned."
+  },
+  "INFESTED": {
+   "name": "Infested",
+   "type": "buff",
+   "text": "Upon dying, summons... something."
+  },
+  "INTANGIBLE": {
+   "name": "Intangible",
+   "type": "buff",
+   "text": "Reduce all damage taken and HP loss to 1 this turn."
+  },
+  "MINION": {
+   "name": "Minion",
+   "type": "buff",
+   "text": "Minions abandon combat without their leader."
+  },
+  "NEMESIS": {
+   "name": "Nemesis",
+   "type": "buff",
+   "text": "At the end of every other turn, gains Intangible 1."
+  },
+  "PAINFUL_STABS": {
+   "name": "Painful Stabs",
+   "type": "buff",
+   "text": "Shuffle 1 Wound into your Discard Pile each time you receive unblocked attack damage."
+  },
+  "PAPER_CUTS": {
+   "name": "Paper Cuts",
+   "type": "buff",
+   "text": "Whenever this creature deals unblocked attack damage to you, you lose Max HP."
+  },
+  "PERSONAL_HIVE": {
+   "name": "Personal Hive",
+   "type": "buff",
+   "text": "Whenever this enemy is hit by an Attack, add Dazed into your Draw Pile."
+  },
+  "PLATING": {
+   "name": "Plating",
+   "type": "buff",
+   "text": "At the end of your turn, gain Block. Plating is reduced by 1 at the start of your turn."
+  },
+  "PLOW": {
+   "name": "Plow",
+   "type": "debuff",
+   "text": "The first time this creature's HP reaches or below, it becomes Stunned and loses all its Strength."
+  },
+  "POSSESS_SPEED": {
+   "name": "Possess Speed",
+   "type": "buff",
+   "text": "When killed, return all stolen Dexterity to the player."
+  },
+  "POSSESS_STRENGTH": {
+   "name": "Possess Strength",
+   "type": "buff",
+   "text": "When killed, return all stolen Strength to the player."
+  },
+  "RAMPART": {
+   "name": "Rampart",
+   "type": "buff",
+   "text": "At the start of the player's turn, Turret Operator gains 25 Block."
+  },
+  "RAVENOUS": {
+   "name": "Ravenous",
+   "type": "buff",
+   "text": "When an enemy dies, Corpse Slug immediately eats it, becoming Stunned and gaining 1 Strength."
+  },
+  "RINGING": {
+   "name": "Ringing",
+   "type": "debuff",
+   "text": "You can only play 1 card this turn."
+  },
+  "RITUAL": {
+   "name": "Ritual",
+   "type": "buff",
+   "text": "Gain Strength at the end of your turn."
+  },
+  "SHRIEK": {
+   "name": "Shriek",
+   "type": "debuff",
+   "text": "The first time this creature's HP reaches or below, it becomes Stunned."
+  },
+  "SKITTISH": {
+   "name": "Skittish",
+   "type": "buff",
+   "text": "The first time this creature is hit each turn, it gains Block."
+  },
+  "SLIPPERY": {
+   "name": "Slippery",
+   "type": "buff",
+   "text": "The next 2 times this creature loses HP, it only loses 1 HP instead."
+  },
+  "SLOW": {
+   "name": "Slow",
+   "type": "debuff",
+   "text": "Whenever you play a card, this enemy receives 10% more damage from Attacks this turn."
+  },
+  "SLUMBER": {
+   "name": "Slumber",
+   "type": "buff",
+   "text": "Awakens upon taking turns or losing HP 3 times."
+  },
+  "SMOGGY": {
+   "name": "Smoggy",
+   "type": "debuff",
+   "text": "You can only play 1 Skill per turn."
+  },
+  "SOAR": {
+   "name": "Soar",
+   "type": "buff",
+   "text": "Receives 50% less attack damage until it lands."
+  },
+  "STEAM_ERUPTION": {
+   "name": "Steam Eruption",
+   "type": "buff",
+   "text": "When killed, deals damage at the end of your next turn."
+  },
+  "STOCK": {
+   "name": "Stock",
+   "type": "buff",
+   "text": "When killed, a new Axebot is summoned in its place."
+  },
+  "STRENGTH": {
+   "name": "Strength",
+   "type": "buff",
+   "text": "Increases attack damage by ."
+  },
+  "SUCK": {
+   "name": "Suck",
+   "type": "buff",
+   "text": "Whenever this creature deals unblocked attack damage to a player, it gains Strength."
+  },
+  "SURPRISE": {
+   "name": "Surprise",
+   "type": "buff",
+   "text": "Something is off about this creature..."
+  },
+  "TANGLED": {
+   "name": "Tangled",
+   "type": "debuff",
+   "text": "Attacks cost an additional [energy:1] for 2 turns."
+  },
+  "TENDER": {
+   "name": "Tender",
+   "type": "debuff",
+   "text": "Whenever you play a card, lose 1 Strength and 1 Dexterity this turn."
+  },
+  "TERRITORIAL": {
+   "name": "Territorial",
+   "type": "buff",
+   "text": "At the end of this creature's turn, it gains Strength."
+  },
+  "THORNS": {
+   "name": "Thorns",
+   "type": "buff",
+   "text": "When hit by an attack, deal damage back."
+  },
+  "VIGOR": {
+   "name": "Vigor",
+   "type": "buff",
+   "text": "This creature's next Attack deals additional damage."
+  },
+  "VITAL_SPARK": {
+   "name": "Vital Spark",
+   "type": "buff",
+   "text": "ALL Skills are Tainted 2."
+  },
+  "VULNERABLE": {
+   "name": "Vulnerable",
+   "type": "debuff",
+   "text": "Receive 50% more damage from Attacks for turns."
+  },
+  "WEAK": {
+   "name": "Weak",
+   "type": "debuff",
+   "text": "Weakened creatures deal 25% less damage with Attacks."
+  }
+ },
+ "events": {
+  "ABYSSAL_BATHS": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "UNDERDOCKS"
+   ]
+  },
+  "AMALGAMATOR": {
+   "ancient": false,
+   "act": 2,
+   "zones": [
+    "HIVE"
+   ]
+  },
+  "AROMA_OF_CHAOS": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "OVERGROWTH"
+   ]
+  },
+  "BATTLEWORN_DUMMY": {
+   "ancient": false,
+   "act": 3,
+   "zones": [
+    "GLORY"
+   ]
+  },
+  "BRAIN_LEECH": {
+   "ancient": false,
+   "act": null,
+   "zones": []
+  },
+  "BUGSLAYER": {
+   "ancient": false,
+   "act": 2,
+   "zones": [
+    "HIVE"
+   ]
+  },
+  "BYRDONIS_NEST": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "OVERGROWTH"
+   ]
+  },
+  "COLORFUL_PHILOSOPHERS": {
+   "ancient": false,
+   "act": 2,
+   "zones": [
+    "HIVE"
+   ]
+  },
+  "COLOSSAL_FLOWER": {
+   "ancient": false,
+   "act": 2,
+   "zones": [
+    "HIVE"
+   ]
+  },
+  "CRYSTAL_SPHERE": {
+   "ancient": false,
+   "act": null,
+   "zones": []
+  },
+  "DARV": {
+   "ancient": true,
+   "act": null,
+   "zones": []
+  },
+  "DENSE_VEGETATION": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "OVERGROWTH"
+   ]
+  },
+  "DOLL_ROOM": {
+   "ancient": false,
+   "act": null,
+   "zones": []
+  },
+  "DOORS_OF_LIGHT_AND_DARK": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "UNDERDOCKS"
+   ]
+  },
+  "DROWNING_BEACON": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "UNDERDOCKS"
+   ]
+  },
+  "ENDLESS_CONVEYOR": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "UNDERDOCKS"
+   ]
+  },
+  "FAKE_MERCHANT": {
+   "ancient": false,
+   "act": null,
+   "zones": []
+  },
+  "FIELD_OF_MAN_SIZED_HOLES": {
+   "ancient": false,
+   "act": 2,
+   "zones": [
+    "HIVE"
+   ]
+  },
+  "GRAVE_OF_THE_FORGOTTEN": {
+   "ancient": false,
+   "act": 3,
+   "zones": [
+    "GLORY"
+   ]
+  },
+  "HUNGRY_FOR_MUSHROOMS": {
+   "ancient": false,
+   "act": 3,
+   "zones": [
+    "GLORY"
+   ]
+  },
+  "INFESTED_AUTOMATON": {
+   "ancient": false,
+   "act": 2,
+   "zones": [
+    "HIVE"
+   ]
+  },
+  "JUNGLE_MAZE_ADVENTURE": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "OVERGROWTH"
+   ]
+  },
+  "LOST_WISP": {
+   "ancient": false,
+   "act": 2,
+   "zones": [
+    "HIVE"
+   ]
+  },
+  "LUMINOUS_CHOIR": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "OVERGROWTH"
+   ]
+  },
+  "MORPHIC_GROVE": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "OVERGROWTH"
+   ]
+  },
+  "MUSEUM_OF_TORTURE": {
+   "ancient": false,
+   "act": null,
+   "zones": []
+  },
+  "NEOW": {
+   "ancient": true,
+   "act": 1,
+   "zones": [
+    "OVERGROWTH",
+    "UNDERDOCKS"
+   ]
+  },
+  "NONUPEIPE": {
+   "ancient": true,
+   "act": 3,
+   "zones": [
+    "GLORY"
+   ]
+  },
+  "OROBAS": {
+   "ancient": true,
+   "act": 2,
+   "zones": [
+    "HIVE"
+   ]
+  },
+  "PAEL": {
+   "ancient": true,
+   "act": 2,
+   "zones": [
+    "HIVE"
+   ]
+  },
+  "POTION_COURIER": {
+   "ancient": false,
+   "act": null,
+   "zones": []
+  },
+  "PUNCH_OFF": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "UNDERDOCKS"
+   ]
+  },
+  "RANWID_THE_ELDER": {
+   "ancient": false,
+   "act": null,
+   "zones": []
+  },
+  "REFLECTIONS": {
+   "ancient": false,
+   "act": 3,
+   "zones": [
+    "GLORY"
+   ]
+  },
+  "RELIC_TRADER": {
+   "ancient": false,
+   "act": null,
+   "zones": []
+  },
+  "ROOM_FULL_OF_CHEESE": {
+   "ancient": false,
+   "act": null,
+   "zones": []
+  },
+  "ROUND_TEA_PARTY": {
+   "ancient": false,
+   "act": 3,
+   "zones": [
+    "GLORY"
+   ]
+  },
+  "SAPPHIRE_SEED": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "OVERGROWTH"
+   ]
+  },
+  "SELF_HELP_BOOK": {
+   "ancient": false,
+   "act": null,
+   "zones": []
+  },
+  "SHRINE_OF_THE_WARLORD": {
+   "ancient": false,
+   "act": 3,
+   "zones": [
+    "GLORY"
+   ]
+  },
+  "SLIPPERY_BRIDGE": {
+   "ancient": false,
+   "act": null,
+   "zones": []
+  },
+  "SPIRALING_WHIRLPOOL": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "UNDERDOCKS"
+   ]
+  },
+  "SPIRIT_GRAFTER": {
+   "ancient": false,
+   "act": 2,
+   "zones": [
+    "HIVE"
+   ]
+  },
+  "STONE_OF_ALL_TIME": {
+   "ancient": false,
+   "act": null,
+   "zones": []
+  },
+  "SUNKEN_STATUE": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "OVERGROWTH",
+    "UNDERDOCKS"
+   ]
+  },
+  "SUNKEN_TREASURY": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "UNDERDOCKS"
+   ]
+  },
+  "SYMBIOTE": {
+   "ancient": false,
+   "act": null,
+   "zones": []
+  },
+  "TABLET_OF_TRUTH": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "OVERGROWTH"
+   ]
+  },
+  "TANX": {
+   "ancient": true,
+   "act": 3,
+   "zones": [
+    "GLORY"
+   ]
+  },
+  "TEA_MASTER": {
+   "ancient": false,
+   "act": null,
+   "zones": []
+  },
+  "TEZCATARA": {
+   "ancient": true,
+   "act": 2,
+   "zones": [
+    "HIVE"
+   ]
+  },
+  "THE_FUTURE_OF_POTIONS": {
+   "ancient": false,
+   "act": null,
+   "zones": []
+  },
+  "THE_LANTERN_KEY": {
+   "ancient": false,
+   "act": 2,
+   "zones": [
+    "HIVE"
+   ]
+  },
+  "THE_LEGENDS_WERE_TRUE": {
+   "ancient": false,
+   "act": null,
+   "zones": []
+  },
+  "THIS_OR_THAT": {
+   "ancient": false,
+   "act": null,
+   "zones": []
+  },
+  "TINKER_TIME": {
+   "ancient": false,
+   "act": 3,
+   "zones": [
+    "GLORY"
+   ]
+  },
+  "TRASH_HEAP": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "UNDERDOCKS"
+   ]
+  },
+  "TRIAL": {
+   "ancient": false,
+   "act": 3,
+   "zones": [
+    "GLORY"
+   ]
+  },
+  "UNREST_SITE": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "OVERGROWTH"
+   ]
+  },
+  "VAKUU": {
+   "ancient": true,
+   "act": 3,
+   "zones": [
+    "GLORY"
+   ]
+  },
+  "WAR_HISTORIAN_REPY": {
+   "ancient": false,
+   "act": null,
+   "zones": []
+  },
+  "WATERFALL_OF_OBVIOUS_SECRETS": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "UNDERDOCKS"
+   ]
+  },
+  "WATERLOGGED_SCRIPTORIUM": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "UNDERDOCKS"
+   ]
+  },
+  "WELCOME_TO_WONGOS": {
+   "ancient": false,
+   "act": null,
+   "zones": []
+  },
+  "WELLSPRING": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "OVERGROWTH"
+   ]
+  },
+  "WHISPERING_HOLLOW": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "OVERGROWTH"
+   ]
+  },
+  "WOOD_CARVINGS": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "OVERGROWTH"
+   ]
+  },
+  "WUPPY_IN_TROUBLE": {
+   "ancient": false,
+   "act": 1,
+   "zones": [
+    "UNDERDOCKS"
+   ]
+  },
+  "ZEN_WEAVER": {
+   "ancient": false,
+   "act": 2,
+   "zones": [
+    "HIVE"
+   ]
+  }
+ }
+}

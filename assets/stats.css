@@ -1,0 +1,56 @@
+/* The Stats tab of Runs (view-stats.js): what History doesn't show, as panels on a six-column
+   grid. No surfaces: each panel is a quiet label over its picture, a hairline above it. */
+.sp-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px 40px; }
+.sp { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding-top: 24px; border-top: 1px solid var(--line-soft); }
+.sp.is-3 { grid-column: span 3; }
+.sp.is-6 { grid-column: 1 / -1; }
+.sp-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
+.sp-lead { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.sp-lead b { font: 700 var(--title-md)/var(--lh-tight) var(--display); }
+.sp-lead span { color: var(--ink-3); font-size: var(--text-sm); }
+
+/* ---- Where runs end ---- */
+/* Each act a stretch of floors, a bar wherever runs ended; the worst stretch is the bright one. */
+.walls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.walls-act { display: flex; flex-direction: column; }
+.walls-act + .walls-act .walls-plot { border-left: 1px solid var(--line-soft); }
+.walls-plot { position: relative; height: 180px; border-bottom: 2px solid var(--line); }
+/* Bars stand in the lower part of the plot; the top is room for their labels. */
+.walls-bars { position: absolute; inset: 40px 0 0; }
+.wall-bar {
+  position: absolute; bottom: 0; width: 8px; min-height: 6px; transform: translateX(-50%); border-radius: var(--r-xs) var(--r-xs) 0 0;
+  background: color-mix(in srgb, var(--bad) 42%, transparent); transition: background-color var(--fast);
+}
+.wall-bar.is-boss { width: 12px; }
+.wall-bar.is-wall { background: var(--bad); }
+a.wall-bar:hover { background: var(--bad-ink); }
+.wall-label {
+  position: absolute; bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 4px;
+  color: var(--ink-2); font-size: var(--text-xs); white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.wall-bar.is-wall .wall-label { color: var(--ink); }
+.wall-label b { font-weight: 700; }
+.wall-label .node-art.is-sm { width: 24px; height: 24px; }
+.walls-foot { display: flex; align-items: baseline; justify-content: center; gap: 6px; padding-top: 8px; color: var(--ink-3); font-size: var(--text-xs); }
+.walls-foot b { color: var(--ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+
+/* ---- Go-to picks and always skipped ---- */
+.pick-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.pick { display: flex; flex-direction: column; align-items: center; gap: 6px; transition: transform .15s; }
+.pick:hover { transform: var(--lift); }
+.pick .gcard.size-xs { width: 72px; }
+
+/* ---- Habits and lifetime ---- */
+.habits { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px 24px; }
+.habit { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.habit-icon { flex: none; width: 32px; display: grid; place-items: center; color: var(--ink-3); }
+.life { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px 24px; }
+
+@media (max-width: 720px) {
+  .sp-grid { gap: 24px; }
+  .sp { padding-top: 20px; }
+  .sp.is-3 { grid-column: 1 / -1; }
+  .walls-plot { height: 150px; }
+  .wall-bar { width: 5px; }
+  .wall-bar.is-boss { width: 9px; }
+}

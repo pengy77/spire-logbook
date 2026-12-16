@@ -1,0 +1,170 @@
+/* The single-run page: banner, review, climb chart and floor log. */
+
+/* The seed copies itself; an achievement says what it was for. Both are marks in the hero's
+   line, so they have no box until pointed at. */
+.seed { font-family: var(--mono); font-weight: 500; letter-spacing: .02em; }
+.seed[data-copied]::after { content: 'Copied'; color: var(--good); font-family: var(--sans); margin-left: 4px; }
+.achievement { display: inline-flex; align-items: center; gap: 4px; color: var(--gold); font-size: var(--text-sm); font-weight: 600; cursor: help; }
+.achievement.is-bronze { color: var(--medal-bronze); }
+.achievement.is-silver { color: var(--medal-silver); }
+
+/* ---- Review ---- */
+.verdict { color: var(--ink-2); font-size: var(--text-xl); margin-top: 4px; max-width: 80ch; }
+.verdict-only .verdict { margin: 0; }
+.details-stack .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 16px; }
+.climb-box .chart-legend { margin-bottom: 8px; }
+
+/* ---- Climb chart ---- */
+.chart-legend, .seg-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--ink-2); font-size: var(--text-sm); }
+.chart-legend { margin-bottom: 8px; }
+.key { display: inline-flex; align-items: center; gap: 6px; }
+.key b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.key-line { display: inline-block; width: 14px; height: 2px; border-radius: var(--r-2xs); }
+.key-line.is-hp { background: var(--hp); }
+.key-line.is-max { background: var(--ink-3); }
+.key-line.is-gold { background: var(--gold); }
+.key-mark { display: inline-block; width: 9px; height: 9px; border-radius: var(--r-2xs); }
+.key-mark.is-elite { background: var(--elite); transform: rotate(45deg); }
+.key-mark.is-boss { background: var(--boss); border-radius: 50%; }
+.key-mark.is-rest { background: var(--rest); }
+.key-mark.is-shop { background: var(--gold); }
+.key-swatch { display: inline-block; width: 10px; height: 10px; border-radius: var(--r-xs); }
+
+.climb-plot { position: relative; }
+.climb-svg { display: block; touch-action: pan-y; }
+.climb-svg text { font-family: var(--sans); }
+.grid { stroke: var(--line-soft); stroke-width: 1; }
+.tick { fill: var(--ink-3); font-size: var(--text-2xs); font-variant-numeric: tabular-nums; }
+.act-band { fill: rgba(255, 255, 255, .018); }
+.act-rule { stroke: var(--line); stroke-width: 1; }
+.act-label { fill: var(--ink-3); font-size: var(--text-xs); font-weight: 500; }
+.small-title { fill: var(--ink-2); font-size: var(--text-xs); font-weight: 500; }
+.direct-label { fill: var(--ink); font-size: var(--text-xs); font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.hp-line { fill: none; stroke: var(--hp); stroke-width: 2px; stroke-linejoin: round; stroke-linecap: round; }
+.hp-area { fill: var(--hp); opacity: .1; }
+.max-line { fill: none; stroke: var(--ink-3); stroke-width: 1px; opacity: .75; }
+.gold-line { fill: none; stroke: var(--gold); stroke-width: 2px; stroke-linejoin: round; }
+.gold-area { fill: var(--gold); opacity: .1; }
+.mark { stroke: var(--surface); stroke-width: 2px; }
+.mark-boss { fill: var(--boss); }
+.mark-elite { fill: var(--elite); }
+.strip { fill: var(--surface-3); }
+.strip-elite { fill: var(--elite); }
+.strip-boss { fill: var(--boss); }
+.strip-rest_site { fill: var(--rest); }
+.strip-shop { fill: var(--gold); }
+.crosshair { stroke: var(--ink-2); stroke-width: 1; }
+.hover-dot { fill: var(--hp); stroke: #fff; stroke-width: 2px; pointer-events: none; }
+.hover-dot.is-gold { fill: var(--gold); }
+.hit { fill: transparent; cursor: pointer; }
+.chart-tip { position: absolute; top: 24px; z-index: 5; min-width: 150px; max-width: 240px; pointer-events: none; }
+.chart-tip[hidden] { display: none; }
+.chart-tip-head strong { display: block; color: var(--ink); font-size: var(--text-md); }
+.chart-tip-head span, .chart-tip-row span { color: var(--ink-3); }
+.chart-tip-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+
+/* ---- Damage split ---- */
+.damage-split { display: flex; flex-direction: column; gap: 8px; }
+.segbar { display: flex; gap: 2px; height: 28px; }
+.segbar-part { min-width: 3px; border-radius: var(--r-xs); display: flex; align-items: center; padding-left: 8px; color: var(--bg); font-size: var(--text-sm); font-weight: 600; }
+.segbar-part.is-boss, .key-swatch.is-boss { background: var(--boss); }
+/* Room colours, the same as on the map. */
+.segbar-part.is-elite, .key-swatch.is-elite { background: var(--elite); }
+.segbar-part.is-hallway, .key-swatch.is-hallway { background: var(--hallway); }
+.segbar-part.is-other, .key-swatch.is-other { background: var(--event); }
+.seg-legend { margin-top: 2px; }
+
+/* ---- Deck, relics and floor log ---- */
+.deck-group + .deck-group { margin-top: 12px; }
+.deck-group-title { display: flex; justify-content: space-between; color: var(--ink-3); font-size: var(--text-sm); font-weight: 500; margin-bottom: 6px; }
+.deck-group-title.is-spaced { margin-top: 12px; }
+.decision-items { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+
+.chip {
+  --gem: var(--rarity-common);
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 8px 4px 8px; border-radius: var(--r-sm);
+  background: var(--surface-3); font-size: var(--text-sm); line-height: 1.45; text-align: left;
+}
+.chip:hover { background: var(--surface-4); }
+.chip .gem { width: 7px; height: 11px; flex: none; border-radius: var(--r-2xs); background: var(--gem); }
+.chip-relic .gem { width: 8px; height: 8px; transform: rotate(45deg); border-radius: var(--r-2xs); }
+.chip-potion { --gem: var(--rich-aqua); }
+.chip-potion .gem { width: 8px; height: 8px; border-radius: 50%; }
+.chip.is-up > span:first-of-type { color: var(--upgrade); }
+.chip.is-dim { background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-3); }
+.chip.is-dim:hover { color: var(--ink); background: var(--surface-2); }
+.chip-count, .chip-floor { color: var(--ink-3); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.chip-ench { color: var(--ancient); font-size: var(--text-2xs); }
+.rarity-basic, .rarity-starter { --gem: var(--rarity-starter); }
+.chip.rarity-basic .gem, .chip.rarity-starter .gem { background: none; box-shadow: inset 0 0 0 2px var(--rarity-common); }
+.rarity-common { --gem: var(--rarity-common); }
+.rarity-uncommon { --gem: var(--rarity-uncommon); }
+.rarity-rare { --gem: var(--gold); }
+.rarity-ancient { --gem: var(--ancient); }
+.rarity-event, .rarity-quest { --gem: var(--good); }
+.rarity-shop { --gem: var(--rarity-shop); }
+.rarity-curse { --gem: var(--rarity-curse); }
+.rarity-status, .rarity-token { --gem: var(--rarity-status); }
+
+.act { display: flex; flex-direction: column; }
+.act + .act { margin-top: 20px; }
+.act-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding-bottom: 8px; }
+.act-head h3 { font: 700 var(--title-sm)/1.3 var(--display); }
+.act-head h3 span { color: var(--ink-3); font: 500 var(--text-md) var(--sans); margin-left: 8px; }
+.act-head p { color: var(--ink-3); font-size: var(--text-sm); }
+.act-head p.is-bad { color: var(--bad); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.floor { --k: var(--hallway); display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; scroll-margin-top: 80px; }
+.kind-elite { --k: var(--elite); }
+.kind-boss { --k: var(--boss); }
+.kind-rest_site { --k: var(--rest); }
+.kind-shop { --k: var(--gold); }
+.kind-treasure { --k: var(--treasure); }
+.kind-event { --k: var(--event); }
+.kind-ancient { --k: var(--ancient); }
+.floor-rail { position: relative; display: flex; justify-content: center; }
+.floor-rail::before { content: ''; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--line-soft); }
+.act .floor:last-child .floor-rail::before { bottom: auto; height: 22px; }
+.floor-node {
+  position: relative; width: 30px; height: 30px; margin-top: 8px; display: grid; place-items: center; border-radius: 50%;
+  background: color-mix(in srgb, var(--k) 20%, var(--surface)); color: var(--k); box-shadow: 0 0 0 3px var(--bg);
+}
+.floor-card { padding: 8px 12px; margin-bottom: 6px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line-soft); min-width: 0; }
+.floor.is-flag-review .floor-card { border-color: rgba(233, 180, 76, .4); }
+.floor-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; }
+.floor-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; min-width: 0; }
+.floor-num { color: var(--ink-3); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.floor-name h4 { font: 600 var(--text-lg)/1.5 var(--sans); }
+.floor-kind { color: var(--ink-3); font-size: var(--text-sm); }
+.flag-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); align-self: center; }
+.floor-stats { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-size: var(--text-sm); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.fl-stat.is-bad { color: var(--bad); font-weight: 600; }
+.fl-stat.is-good { color: var(--good); font-weight: 600; }
+.fl-stat.is-gold { color: var(--gold); }
+.floor-hp { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.hp-track { width: 44px; height: 5px; border-radius: var(--r-pill); background: var(--surface-3); overflow: hidden; }
+.hp-track i { display: block; height: 100%; background: var(--hp); border-radius: var(--r-pill); }
+.floor-body { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.decision { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.decision-label { color: var(--ink-3); font-size: var(--text-sm); }
+.plain { font-size: var(--text-md); color: var(--ink-2); }
+.shelf summary { color: var(--ink-3); font-size: var(--text-sm); cursor: pointer; }
+.shelf summary:hover { color: var(--ink); }
+.shelf .decision-items { margin-top: 4px; }
+.pager { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line-soft); padding-top: 16px; }
+.pager-link { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-weight: 500; }
+.pager-link:hover { color: var(--gold); }
+.pager-link .char-icon { width: 24px; height: 24px; }
+
+@media (max-width: 560px) {
+  .details-stack .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .floor { grid-template-columns: 26px minmax(0, 1fr); gap: 8px; }
+  .floor-node { width: 26px; height: 26px; }
+  .floor-node .icon { width: 14px; height: 14px; }
+  .floor-card { padding: 8px 8px; }
+  .decision { grid-template-columns: 1fr; gap: 4px; }
+}
+
+/* Run stats: a campfire choice keeps its game icon beside the count. */
+.more-body .stat b { display: inline-flex; align-items: center; gap: 4px; }
+.more-body .stat b .icon { color: var(--ink-3); }

@@ -1,0 +1,87 @@
+/* Discoveries (view-discoveries.js, design/rebuild-spec.md §3.13): your finds grouped by what a
+   deck needs, each group a left column (dot, name, question, counts) beside its find rows. The
+   find row itself is kit.css; what opens under it is here. Also the find links on a run page.
+   --k is a kind's colour, the same as the find rows' marks: gold combos, red traps, blue lessons. */
+.disc-link, .seg-item.is-combo, .find-more { --k: var(--gold); }
+.disc-link.is-trap, .seg-item.is-trap, .find[data-kind='trap'] > .find-more { --k: var(--bad-ink); }
+.disc-link.is-lesson, .seg-item.is-lesson, .find[data-kind='lesson'] > .find-more { --k: var(--info-ink); }
+.seg-item.is-combo, .seg-item.is-trap, .seg-item.is-lesson { --sc: var(--k); }
+/* Choices & route is not one of the five needs: a quiet dot. */
+.t-route { --t: var(--ink-3); --t-ink: var(--ink-2); }
+
+/* ---- Head: the kinds' counts, and one line under the title ---- */
+.seg-count { margin-left: 2px; color: var(--ink-3); font-size: var(--text-xs); font-weight: 600; font-variant-numeric: tabular-nums; }
+.seg-item[aria-current='true'] .seg-count { color: var(--ink-2); }
+.page-lede { color: var(--ink-2); font-size: var(--text-lg); }
+
+/* ---- A need's group: its left column beside its rows, groups on a hairline ---- */
+.need-group { display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; gap: 16px 40px; padding-top: 32px; border-top: 1px solid var(--line-soft); scroll-margin-top: var(--topbar-h); }
+/* The left column stays in view while a long group scrolls by. */
+.need-side {
+  position: sticky; top: calc(var(--topbar-h) + 16px);
+  display: grid; grid-template-columns: 10px minmax(0, 1fr); align-items: center; gap: 4px 12px;
+}
+.need-side > .test-dot { width: 10px; height: 10px; background: var(--t); }
+.need-side > .test-dot > * { display: none; }
+.need-side > :not(.test-dot) { grid-column: 2; }
+.need-side > .need-q { color: var(--ink-2); font-size: var(--text-md); line-height: var(--lh-snug); }
+.need-count { margin-top: 4px; color: var(--ink-3); font-size: var(--text-sm); }
+.need-side > .need-lack { color: var(--ink-3); font-size: var(--text-sm); }
+.need-side > .need-lack b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.need-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.need-main > .finds > .find:first-child { padding-top: 0; }
+/* What the guide and the game offer: labels, potions and links over the rows' words column. */
+.need-main > :is(h3.label, .potion-strip, .need-links) { margin-left: calc(var(--thumb-col) + 24px); }
+.need-main > h3.label { margin-top: 16px; }
+.need-main > h3.label:first-child { margin-top: 0; }
+.potion-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.potion-strip > .item.is-compact { padding: 0; background: none; }
+.potion-strip > .item.is-compact .item-art { width: 40px; height: 40px; filter: var(--art-drop); }
+.need-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; }
+/* The groups with nothing to show, as one closing line. */
+.need-rest { padding-top: 24px; border-top: 1px solid var(--line-soft); color: var(--ink-3); font-size: var(--text-md); }
+.need-rest > .go { display: inline; }
+
+/* ---- A find, opened under its row (noteMore) ---- */
+.find-more > :not(.find-groups) { max-width: 75ch; }
+.find-more .label { margin-bottom: 4px; }
+/* A lesson: the belief going in, struck through, then what the run showed. */
+.find-shift { display: flex; flex-direction: column; gap: 12px; }
+.find-thought p:not(.label) { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--bad); }
+.find-learned .label { color: var(--k); }
+/* The pieces in full, each group under its label; a trap's breaker in red. */
+.find-groups { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 32px; }
+.find-group.is-breaker .label { color: var(--bad-ink); }
+.find-working { display: flex; flex-direction: column; gap: 8px; }
+.find-hook { color: var(--ink); }
+.find-tips ul { display: flex; flex-direction: column; gap: 6px; }
+.find-tips li { position: relative; padding-left: 16px; color: var(--ink-2); font-size: var(--text-md); line-height: var(--lh-body); }
+.find-tips li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: var(--r-2xs); background: var(--k); transform: rotate(45deg); }
+.find-story blockquote { margin: 0; padding-left: 16px; border-left: 2px solid var(--line); color: var(--ink-2); font-style: italic; }
+.find-for { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.find-for > .label { flex-basis: 100%; margin-bottom: 0; }
+.find-for > .go { gap: 8px; }
+.find-for-foe { width: 32px; height: 32px; object-fit: contain; filter: var(--art-drop); }
+.find-held { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--ink-3); font-size: var(--text-sm); }
+
+/* ---- On a run page: the finds from this run, as links ---- */
+.disc-links { display: flex; flex-direction: column; gap: 6px; }
+.disc-link-row { display: flex; gap: 6px; }
+.disc-link-row .disc-link { flex: 1; min-width: 0; }
+.disc-link-floor {
+  flex: none; padding: 0 12px; border: 0; border-radius: var(--r-sm); background: var(--surface-2);
+  color: var(--ink-2); font: 600 var(--text-sm)/1 var(--sans); white-space: nowrap; cursor: pointer;
+}
+.disc-link-floor:hover { background: var(--surface-3); color: var(--ink); }
+.disc-link { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: var(--r-sm); background: var(--surface-2); font-size: var(--text-md); font-weight: 500; line-height: 1.35; }
+.disc-link:hover { background: var(--surface-3); }
+.disc-link .icon { color: var(--k); }
+.disc-link-kind { margin-left: auto; padding-left: 6px; color: var(--ink-3); font-size: var(--text-xs); white-space: nowrap; }
+
+@media (max-width: 720px) {
+  /* The group's left column goes above its rows; pictures in a row cap at 40px. */
+  .need-group { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 24px; }
+  .need-side { position: static; }
+  .need-main > :is(h3.label, .potion-strip, .need-links) { margin-left: 0; }
+  .need-main .find-art .thumb { width: 40px; }
+}

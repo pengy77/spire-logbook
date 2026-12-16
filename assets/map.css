@@ -1,0 +1,262 @@
+/* The run map and side panel. */
+
+.run-hero {
+  position: relative; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 16px 24px; min-height: 132px;
+  border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); isolation: isolate; background: var(--sunk);
+}
+.run-hero::before {
+  content: ''; position: absolute; inset: 0; z-index: -2;
+  background: var(--portrait) center 22% / cover no-repeat; opacity: .6;
+}
+.run-hero::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(12, 15, 26, .94) 0%, rgba(12, 15, 26, .72) 48%, rgba(12, 15, 26, .35) 100%);
+}
+.run-hero-char { height: 116px; width: auto; flex: none; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .6)); }
+.run-hero-text { flex: 1 1 280px; min-width: 0; }
+.run-hero-title { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.run-hero h1 { font: 700 var(--title-xl)/1.05 var(--display); }
+.run-hero p { color: var(--ink-2); margin-top: 4px; }
+.run-hero .run-hero-outcome { color: var(--ink); font-size: var(--text-xl); font-weight: 500; margin-top: 4px; }
+/* A line of marks: icon and value, no boxes. The seed and achievements are the same, and only
+   show a surface when pointed at. */
+.run-hero-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 12px; }
+.hero-mark { font-weight: 500; cursor: default; }
+.hero-mark.is-gold, .hero-mark.is-gold .icon { color: var(--gold); }
+.run-hero-extra .seed { margin: 0 -8px; color: var(--ink-2); }
+
+/* The floors your verdict is about, one tap from the map. */
+.run-hero-floors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.hero-floor {
+  display: inline-flex; align-items: center; gap: 6px; height: var(--h-md); padding: 0 12px 0 4px; border-radius: var(--r-pill);
+  background: var(--scrim); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: var(--text-sm); font-variant-numeric: tabular-nums;
+  transition: box-shadow var(--fast), background-color var(--fast);
+}
+.hero-floor:hover { background: rgba(30, 36, 56, .85); box-shadow: inset 0 0 0 1px var(--gold-line); }
+.hero-floor .kind-mark { width: 22px; height: 22px; }
+.hero-floor b { font-weight: 700; }
+.hf-what { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+.hf-what.is-bad { color: var(--bad); }
+.hf-what.is-warn { color: var(--warn); }
+
+/* Wide: the map and details on the left, the panel beside both. Narrow: map, panel, details. */
+.explorer-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) 420px; grid-template-rows: auto 1fr;
+  grid-template-areas: 'map side' 'details side'; gap: 16px; align-items: start;
+}
+.explorer-layout > .explorer { grid-area: map; }
+.explorer-layout > .side-panel { grid-area: side; }
+.explorer-layout > .details-stack { grid-area: details; }
+.explorer { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.map-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.map-flag-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); flex: none; }
+
+/* Replay: a small set of quiet controls beside the filters */
+.map-player { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.ctl.is-speed { min-width: 36px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.rt-at { min-width: 52px; color: var(--ink-3); font-size: var(--text-sm); text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* The route: one plain panel, an act per row, a column per floor */
+.route-map { container: route / inline-size; background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r-lg); }
+.rt-act { padding: 12px 12px 8px; }
+.rt-act + .rt-act { border-top: 1px solid var(--line-soft); }
+.rt-head { display: flex; align-items: baseline; gap: 16px; padding: 0 4px 6px; min-width: 0; }
+.rt-name { flex: none; font: 700 var(--title-xs)/1.3 var(--display); color: var(--ink); }
+.rt-name span { margin-left: 8px; color: var(--ink-3); font: 500 var(--text-sm) var(--sans); }
+.rt-info { flex: 1 1 auto; min-width: 0; overflow: hidden; color: var(--ink-3); font-size: var(--text-sm); text-align: right; white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.rt-info.is-reading { color: var(--ink-2); }
+.rt-info > * + *::before { content: ' · '; color: var(--ink-3); font-weight: 400; }
+.rt-info > em:only-child { font-weight: 600; }
+.rt-info b { color: var(--ink); font-weight: 600; }
+.rt-info em { font-style: normal; font-weight: 600; }
+.rt-info .is-bad { color: var(--bad); }
+.rt-info .is-good { color: var(--good); }
+.rt-info .is-warn { color: var(--warn); }
+
+.rt-floors { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.rt-floor {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 0 4px; border-radius: var(--r-sm);
+  transition: background .12s ease, opacity .15s ease; touch-action: manipulation; scroll-margin: 90px 0 120px;
+}
+/* A hairline joins the floors through the middle of each mark. */
+.rt-floor::before { content: ''; position: absolute; top: 19px; left: 0; right: 0; height: 1px; background: var(--line); }
+.rt-floor:first-child::before { left: 50%; }
+.rt-floor:last-child::before { right: 50%; }
+.rt-floor:hover { background: var(--surface-2); }
+.rt-floor:focus-visible { outline-offset: -2px; }
+.rt-mark { position: relative; z-index: 1; display: grid; }
+.rt-flag { position: absolute; top: -1px; right: -2px; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 2px var(--surface); }
+.rt-hp { position: relative; width: 5px; height: 30px; border-radius: var(--r-pill); background: var(--surface-3); overflow: hidden; }
+.rt-hp i { position: absolute; left: 0; right: 0; }
+.rt-hp-fill { bottom: 0; background: var(--hallway); }
+.rt-hp-lost { background: var(--bad); }
+.rt-num { color: var(--ink-3); font-size: var(--text-2xs); line-height: 1; font-variant-numeric: tabular-nums; opacity: .7; }
+/* HP after the floor, above its bar: plain while healthy, amber when hurt, red in danger. */
+.rt-hpnum { margin-bottom: -4px; color: var(--ink-2); font-size: var(--text-2xs); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.rt-hpnum.is-warn { color: var(--warn); }
+.rt-hpnum.is-bad { color: var(--bad); }
+.rt-floor.is-selected .rt-hpnum { color: var(--ink); }
+.rt-boss-in { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-2); font-weight: 600; }
+.rt-info > .rt-boss-in::before { margin-right: 2px; white-space: pre; }
+.rt-boss-in .icon { color: var(--ink-3); }
+.rt-boss-in.is-warn { color: var(--warn); }
+.rt-boss-in.is-bad { color: var(--bad); }
+.rt-info.is-reading .rt-boss-in { display: none; }
+
+.rt-floor .kind-mark { transition: transform .12s ease, box-shadow .12s ease; }
+/* The pinned floor: outlined in gold, its mark lifted and lit, its number on a gold pill. */
+.rt-floor.is-selected, .rt-floor.is-selected:hover {
+  background: var(--gold-soft); box-shadow: inset 0 0 0 1.5px rgba(231, 190, 106, .8);
+}
+.rt-floor.is-selected .kind-mark { transform: scale(1.14); box-shadow: 0 0 0 2px var(--gold), 0 0 14px rgba(231, 190, 106, .55); }
+.rt-floor.is-selected .rt-hp-fill { background: var(--ink); }
+.rt-floor.is-selected .rt-num { margin: -2px 0; padding: 2px 6px; border-radius: var(--r-pill); background: var(--gold); color: var(--bg); font-weight: 700; }
+.rt-floor.is-dim { opacity: .25; }
+/* A filter never hides the floor the panel is showing. */
+.rt-floor.is-selected.is-dim { opacity: 1; }
+.rt-floor.is-future { opacity: .35; }
+.rt-floor.is-flash { animation: rtflash 1.4s ease-out; }
+@keyframes rtflash { 0%, 40% { background: rgba(231, 190, 106, .28); } }
+
+/* Room types: a line icon in a circle. Colour is kept for the floors that shape a run. */
+.kind-mark {
+  display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%;
+  background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-3);
+}
+.kind-mark.kind-elite, .kind-mark.kind-boss, .kind-mark.kind-rest_site, .kind-mark.kind-ancient {
+  color: var(--k); background: color-mix(in srgb, var(--k) 15%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 40%, transparent);
+}
+
+/* The game's own node icons carry their colour and frame. */
+.kind-mark.is-art { background: none; box-shadow: none; color: var(--ink-3); }
+.kind-art { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .7)); }
+.kind-mark.is-art.kind-boss { transform: scale(1.25); }
+.rt-floor.is-selected .kind-mark.is-art { box-shadow: 0 0 0 2px var(--gold), 0 0 14px rgba(231, 190, 106, .55); }
+
+@container route (max-width: 560px) {
+  /* Narrow: the floors wrap onto more rows instead of shrinking past a fingertip. */
+  .rt-floors { grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); row-gap: 4px; }
+  .rt-head { flex-wrap: wrap; gap: 2px 8px; }
+  .rt-info { flex-basis: 100%; text-align: left; }
+}
+
+/* Side panel */
+.side-panel {
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--topbar-h) + 10px); max-height: calc(100vh - var(--topbar-h) - 24px); display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden;
+}
+/* The panel's tabs are kit tabs with .is-panel (kit.css). */
+.side-tabs { display: flex; align-items: center; gap: 2px; padding: 4px 8px 0; border-bottom: 1px solid var(--line-soft); flex: none; }
+.side-close { display: none; }
+.side-body { overflow-y: auto; scrollbar-width: thin; min-height: 0; }
+.tab-body { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+.tab-body.is-empty { align-items: center; text-align: center; padding: 48px 24px; color: var(--ink-3); }
+.at-floor { display: flex; justify-content: space-between; color: var(--ink-3); font-size: var(--text-sm); font-weight: 600; }
+.at-floor b { color: var(--ink); font: 700 var(--title-sm)/1.2 var(--display); font-variant-numeric: tabular-nums; }
+.deck-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.relic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+
+/* Sections in the run panel: a quiet label, then the content. Color is kept for what needs a look. */
+.side-section { display: flex; flex-direction: column; gap: 8px; }
+.side-label { display: flex; align-items: center; gap: 8px; color: var(--ink-3); font: var(--label); letter-spacing: var(--label-track); text-transform: uppercase; }
+.side-label b { color: var(--bad); font: 700 var(--text-sm) var(--sans); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.side-section.is-review .side-label::before, .side-section.is-ending .side-label::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--warn); }
+.side-section.is-ending .side-label::before { background: var(--bad); }
+.panel-empty { color: var(--ink-3); font-size: var(--text-sm); }
+.more-link { align-self: flex-start; padding: 4px 0; color: var(--ink-3); font-size: var(--text-sm); font-weight: 600; }
+.more-link:hover { color: var(--gold); }
+
+/* Moments has its own stylesheet, moments.css. */
+
+/* Combos: name, the one number, the pieces as card art, and a line of why */
+.combo-list { display: flex; flex-direction: column; gap: 8px; }
+.combo { display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); text-align: left; }
+.combo-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.combo-title { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.combo-title h4 { font: 600 var(--text-lg)/1.3 var(--sans); }
+.combo-since { color: var(--ink-3); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.combo-figure { display: flex; flex-direction: column; align-items: flex-end; flex: none; max-width: 55%; text-align: right; }
+.combo-figure b { font: 700 var(--title-sm)/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.combo-figure span { color: var(--ink-3); font-size: var(--text-xs); line-height: 1.3; }
+.combo-pieces { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.combo-join { padding: 0 1px; color: var(--ink-3); font-size: var(--text-md); }
+.combo-more { padding-left: 2px; color: var(--ink-3); font-size: var(--text-sm); font-weight: 600; }
+.combo .item.is-compact .item-art, .meter-missed .item.is-compact .item-art { width: 32px; height: 32px; }
+.gcard.size-mini { width: 46px; border-radius: var(--r-xs); }
+.gcard.size-mini .gcard-count { right: -4px; top: -4px; padding: 0 4px; background: var(--ink-2); font-size: var(--text-3xs); }
+.gcard.size-mini .gcard-text { min-height: 64px; padding: 4px; font-size: var(--text-3xs); }
+.gcard.size-mini .gcard-text span { display: none; }
+button.gcard.size-mini:hover { transform: translateY(-2px) scale(1.06); }
+
+/* Build: the act picker and the deck shape as one list of meters */
+.build-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.build-at { color: var(--ink-3); font-size: var(--text-sm); font-weight: 600; }
+.build-at b { color: var(--ink); font: 700 var(--title-sm)/1.2 var(--display); font-variant-numeric: tabular-nums; }
+.build-at span { display: inline-flex; align-items: center; height: 22px; margin-left: 8px; padding: 0 8px; border-radius: var(--r-pill); background: var(--surface-3); color: var(--ink-2); font-size: var(--text-xs); vertical-align: 2px; }
+.build-top .seg-item { height: var(--h-sm); }
+.build-top .seg { padding: 2px; }
+.meters { display: flex; flex-direction: column; }
+.meter + .meter { border-top: 1px solid var(--line-soft); }
+.meter-head { display: grid; grid-template-columns: 148px minmax(0, 1fr) 24px 14px; align-items: center; gap: 8px; width: 100%; padding: 8px 0; color: var(--ink-3); text-align: left; }
+.meter-name { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--ink-2); font-size: var(--text-md); font-weight: 500; white-space: nowrap; }
+.meter-name > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.meter-name .test-dot { width: 20px; height: 20px; }
+.meter-num { color: var(--ink-2); font-size: var(--text-sm); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.is-weak .meter-num { color: var(--bad); }
+.meter-head:hover .meter-name { color: var(--ink); }
+.meter-track { position: relative; height: 8px; border-radius: var(--r-pill); background: var(--surface-3); }
+.meter-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit; background: var(--meter); }
+.is-strong .meter-fill { background: var(--ink-2); }
+.is-weak .meter-fill { background: var(--bad); }
+.meter-tick { position: absolute; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: var(--surface); }
+.is-weak .meter-name { color: var(--ink); font-weight: 600; }
+.meter-head .icon { transition: transform .15s ease; }
+.meter-head[aria-expanded='true'] .icon { transform: rotate(90deg); }
+.meter-detail { display: flex; flex-direction: column; gap: 8px; padding: 0 0 12px; }
+.meter-detail[hidden] { display: none; }
+.meter-amount { color: var(--ink-3); font-size: var(--text-sm); }
+.meter-combos, .meter-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.meter-missed { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.meter-combo { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px 4px 8px; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--text-sm); font-weight: 500; }
+.meter-combo .icon { color: var(--ink-3); }
+.meter-missed > span { color: var(--ink-3); font-size: var(--text-sm); }
+.meter-detail .chip.is-up > span:first-of-type { color: inherit; }
+.chip-more { color: var(--ink-2); font-weight: 600; }
+.meter-all { align-self: flex-start; }
+
+/* Collapsed detail */
+.details-stack { display: flex; flex-direction: column; gap: 8px; }
+.more { border: 1px solid var(--line-soft); border-radius: var(--r-lg); background: var(--surface); }
+.more > summary { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; padding: 12px 16px; cursor: pointer; font: 700 var(--title-sm)/1.3 var(--display); transition: color var(--fast); }
+.more > summary:hover { color: var(--gold); }
+.more > summary span { color: var(--ink-3); font: 400 var(--text-sm) var(--sans); }
+.more-body { display: flex; flex-direction: column; gap: 16px; padding: 4px 16px 16px; }
+
+/* The floor panel (floor-card.js, laid out in cards.css): small icon marks in the stat line. */
+.fstats .fstat { display: inline-flex; align-items: center; gap: 4px; }
+.fstats .fstat .icon { opacity: .8; }
+.fstat.is-hp .icon { color: var(--hp); opacity: 1; }
+.against { display: inline-flex; align-items: center; gap: 4px; cursor: help; }
+.fsec-gold { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; color: var(--gold); font-variant-numeric: tabular-nums; }
+.fsec-label > span { display: inline-flex; align-items: center; }
+
+@media (max-width: 1100px) {
+  .explorer-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: 'map' 'side' 'details'; }
+  .side-panel { position: static; max-height: none; }
+  .side-panel.is-sheet {
+    position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; top: auto; max-height: 76vh;
+    border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: 0 -14px 40px rgba(0, 0, 0, .6); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .side-panel.is-sheet .side-close { display: inline-flex; }
+}
+
+@media (max-width: 560px) {
+  /* Narrow: the bar drops under the name. */
+  .meter-head { grid-template-columns: minmax(0, 1fr) 24px 14px; gap: 6px 8px; }
+  .meter-track { grid-column: 1 / -1; grid-row: 2; }
+  .gcard.size-mini { width: 40px; }
+  .run-hero { padding: 16px; gap: 12px; }
+  .run-hero-char { height: 82px; }
+  .run-hero h1 { font-size: var(--title-lg); }
+}

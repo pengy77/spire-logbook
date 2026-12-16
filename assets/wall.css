@@ -1,0 +1,13 @@
+/* What the Cards and Relics walls need beyond the kit (walls, tiles and the rail are in kit.css):
+   rarity as a gem. */
+
+/* Rarity as a gem in the banner's colour. */
+.rarity-gem { width: 11px; height: 11px; transform: rotate(45deg); border-radius: var(--r-2xs); flex: none; background: var(--gem); }
+/* Basic and Starter are where a deck begins, not a reward's rarity: the grey gem, empty. */
+.rarity-gem.is-starter, .rarity-gem.is-basic { background: none; box-shadow: inset 0 0 0 2px var(--rarity-common); }
+.rarity-gem.is-common { --gem: var(--rarity-common); }
+.rarity-gem.is-uncommon { --gem: var(--rarity-uncommon); }
+.rarity-gem.is-rare { --gem: var(--gold); }
+.rarity-gem.is-ancient { --gem: var(--ancient); }
+.rarity-gem.is-shop { --gem: var(--good); }
+.rarity-gem.is-event { --gem: var(--rich-orange); }

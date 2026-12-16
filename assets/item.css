@@ -1,0 +1,146 @@
+/* The card, relic and event pages (view-card.js, card-details.js, view-event.js), on detailPage.
+   The frame, hero, sections, record bars and find rows are kit.css; counter rows are monster.css;
+   compact run rows are home.css. This file has only what these three pages add. */
+
+/* ---- The hero's picture: a relic at its own size, an event's scene, an Ancient's face ---- */
+.hero-art > .hero-relic { width: 132px; height: 132px; }
+/* A scene is a painting, wider than a figure: masked softly at its edges, as on the Events wall.
+   Lighten lets its near-black corners sink into the night, so a dark scene isn't a black hole. */
+.hero-art:has(> .hero-scene) { max-width: 360px; }
+.hero-art > .hero-scene {
+  width: 360px; max-height: none; aspect-ratio: 16 / 9; object-fit: cover; filter: none; mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, transparent 75%); mask-image: radial-gradient(ellipse at center, #000 40%, transparent 75%);
+}
+.hero-art > .hero-ancient { width: 160px; height: 160px; }
+/* No art: the map's event icon, large. */
+.hero-art > .node-art { width: 96px; height: 96px; }
+
+/* ---- Take or skip: what you chose instead, each a thumb over its count ---- */
+.trades { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; }
+.trade { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
+.trade > b { color: var(--ink-2); font: 700 var(--text-sm)/1 var(--sans); font-variant-numeric: tabular-nums; }
+/* An Ancient relic's page: the Ancients that offer it, as links. */
+.offer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+/* Combos in your decks (combosIn): each combo as a row on a hairline, the runs it came up in at
+   the right. The run page draws the same combo as a card; here it loses the card. */
+.use-combos { display: flex; flex-direction: column; }
+.use-combo { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px 24px; padding: 12px 0; border-top: 1px solid var(--line-soft); }
+.use-combo:first-child { border-top: 0; }
+.use-combo > .combo { padding: 0; border-radius: 0; background: none; }
+.use-combo-runs { display: flex; align-items: center; gap: 8px; color: var(--ink-3); font-size: var(--text-xs); }
+
+/* ==== The event page ==== */
+/* Who met it: each character's icon, name and count, on one line. */
+.detail-sec > .char-counts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; max-width: none; color: var(--ink-2); font-size: var(--text-md); }
+.char-count { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.char-count b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* What a visit or a choice did, signed and coloured (the .gain marks are kit.css). */
+.gains { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; }
+.gains:not(:has(.gain)) { color: var(--ink-3); font-size: var(--text-sm); }
+
+/* What you chose: a glance per choice, its words, a bar for how often and what it did on average.
+   The counts and how those runs went open in its peek (view-event.js). */
+.choice-rows, .offer-rows { display: flex; flex-direction: column; }
+.choice-row {
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(48px, 1fr) minmax(0, 1.2fr); align-items: center; gap: 4px 16px;
+  min-height: 48px; padding: 8px 0; border-top: 1px solid var(--line-soft);
+}
+.choice-row:first-child, .offer-row:first-child { border-top: 0; }
+.choice-text { font: 700 var(--title-xs)/var(--lh-snug) var(--display); }
+.choice-bar { height: 6px; overflow: hidden; border-radius: var(--r-pill); background: var(--surface-3); }
+.choice-bar > i { display: block; width: var(--w, 0%); height: 100%; border-radius: inherit; background: var(--meter); }
+.choice-row .gain { font-size: var(--text-sm); }
+
+/* What an Ancient offered: a glance per relic, its picture, its name and how the runs you took it
+   in went, as pips. What it does and the counts open in its peek. */
+.offer-row {
+  display: grid; grid-template-columns: 40px minmax(140px, 220px) minmax(0, 1fr); align-items: center; gap: 4px 16px;
+  min-height: 52px; padding: 6px 0; border-top: 1px solid var(--line-soft);
+}
+.offer-art { width: 40px; height: 40px; object-fit: contain; filter: var(--art-drop); }
+.offer-name { font: 700 var(--title-xs)/var(--lh-snug) var(--display); }
+
+/* An event's choices (event-choices.js): steps of option rows, every row the same slots: the
+   chance it's offered, its picture, then its words (name and your picks, what it costs or gives,
+   what it does, conditions, a result bar, a table). The chance and picture columns exist only when
+   some row in the list has them. A step of branches sets them side by side, one grid row per
+   option across every branch (subgrid), so the columns line up. */
+.opt-steps { display: flex; flex-direction: column; }
+.opt-draw { margin: 4px 0 4px; color: var(--ink-3); font-size: var(--text-sm); }
+.opts { display: flex; flex-direction: column; }
+.opt { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 0 12px; padding: 8px 0; border-top: 1px solid var(--line-soft); }
+.opt:first-child { border-top: 0; }
+.opts.has-chance > .opt { grid-template-columns: 52px minmax(0, 1fr); }
+.opts.has-pic > .opt { grid-template-columns: 44px minmax(0, 1fr); }
+.opts.has-chance.has-pic > .opt { grid-template-columns: 52px 44px minmax(0, 1fr); }
+.opt-chance { padding-top: 4px; }
+.opt-pic { display: flex; justify-content: center; }
+.opt-relic { width: 40px; height: 40px; object-fit: contain; filter: var(--art-drop); }
+.opt-card { width: 56px; max-width: none; height: auto; margin: -8px -8px -12px; filter: var(--art-drop); }
+.opt-words { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.opt-name { display: inline-flex; align-items: center; gap: 8px; font: 700 var(--title-xs)/var(--lh-snug) var(--display); }
+.opt-name > .is-mine, .opt-name > .is-mine .icon { color: var(--gold); }
+.opt-gains { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; }
+.opt-gains .gain { font-size: var(--text-sm); }
+.gain.is-curse { color: var(--rarity-curse); text-decoration: none; }
+.gain.is-item { color: var(--ink); text-decoration: none; }
+.gain.is-item .icon { color: var(--ink-3); }
+a.gain:hover { text-decoration: underline; }
+.opt-text { color: var(--ink-2); font-size: var(--text-sm); line-height: var(--lh-snug); }
+.opt-cond { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-3); font-size: var(--text-xs); }
+.opt-note { color: var(--ink-3); font-size: var(--text-xs); }
+.opt-fight { font-size: var(--text-sm); }
+.opt-foot { margin-top: 12px; color: var(--ink-3); font-size: var(--text-sm); }
+
+/* A random result: what it rolls, a bar split by the odds, then each part named with its %. */
+.roll { display: grid; grid-template-columns: auto minmax(80px, 160px); justify-content: start; align-items: center; gap: 4px 8px; margin-top: 4px; }
+#choices > .roll { margin: 0 0 8px; }
+.roll-label { color: var(--ink-3); font-size: var(--text-xs); }
+.roll-bar { display: flex; gap: 2px; height: 8px; }
+.roll-bar > i { flex: var(--part) 1 0; border-radius: var(--r-2xs); }
+.roll-key { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 12px; color: var(--ink-2); font-size: var(--text-xs); }
+.roll-key > span { display: inline-flex; align-items: center; gap: 4px; }
+.roll-key b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.roll-dot { width: 8px; height: 8px; border-radius: var(--r-2xs); }
+:is(.roll-bar > i, .roll-dot).is-common { background: var(--rarity-common); }
+:is(.roll-bar > i, .roll-dot).is-uncommon { background: var(--rarity-uncommon); }
+:is(.roll-bar > i, .roll-dot).is-rare { background: var(--rarity-rare); }
+:is(.roll-bar > i, .roll-dot).is-part0 { background: var(--ink-2); }
+:is(.roll-bar > i, .roll-dot).is-part1 { background: var(--ink-4); }
+:is(.roll-bar > i, .roll-dot).is-part2 { background: var(--line-strong); }
+
+/* A cost that grows each time. */
+.grow { margin-top: 4px; border-collapse: collapse; font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.grow th, .grow td { padding: 2px 8px 2px 0; text-align: right; }
+.grow thead th { color: var(--ink-3); font-weight: 600; }
+.grow tbody th { color: var(--ink-3); font-weight: 600; text-align: left; }
+.grow td { color: var(--ink-2); }
+
+.opt-branches { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), auto); gap: 0 24px; }
+.opt-branch { display: grid; grid-row: span var(--rows); grid-template-rows: subgrid; align-content: start; }
+.opt-branch > .opts { display: contents; }
+.opt-branch > .opts > .opt:first-of-type { border-top: 0; }
+.branch-head { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center; gap: 4px 12px; padding: 8px 0 4px; border-bottom: 1px solid var(--line); }
+.branch-head > .opt-draw { flex-basis: 100%; margin: 0; }
+.branch-name { font: 700 var(--title-xs)/var(--lh-snug) var(--display); }
+
+@media (max-width: 720px) {
+  /* One branch after another. */
+  .opt-branches { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 16px; }
+  .opt-branch { display: flex; flex-direction: column; }
+  .opt-branch > .opts { display: flex; }
+}
+
+@media (max-width: 720px) {
+  .hero-art > .hero-scene { width: 100%; }
+  .hero-art > .hero-ancient { width: 120px; height: 120px; }
+  .use-combo { grid-template-columns: minmax(0, 1fr); }
+  /* A choice on two lines: the choice and what it did, then the bar. */
+  .choice-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .choice-bar { grid-column: 1 / -1; grid-row: 2; }
+  /* An offer: the relic beside its name, the pips under the name. */
+  .offer-row { grid-template-columns: 40px minmax(0, 1fr); }
+  .offer-art { grid-row: span 2; }
+}

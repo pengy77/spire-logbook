@@ -1,0 +1,224 @@
+/* A run, act by act (view-run.js, run-lines.js). The frame, the banner's surface, the peek, group
+   heads, stats and the deck-shape bars are the kit's (kit.css, map.css .meter-*): this sheet places
+   the run's own pieces. No boxes: the act columns are space and hairlines, the only surfaces are the
+   banner and each act's HP panel (its scene). Colours are tokens; an engine's colour is its test's
+   (--t from .t-fd and the rest, kit.css). */
+
+/* ---- The banner: one of three, by how the run ended (outcomes.js) ---- */
+.run-banner .hero-art { max-width: 400px; }
+.run-duel { display: flex; align-items: flex-end; gap: 8px; }
+.run-char { height: 120px; width: auto; filter: var(--art-drop-lg); }
+.run-foe .stage.is-sm { --stage-h: 112px; --stage-w: 136px; gap: 4px; }
+.run-foe .stage.is-sm:not([data-n='1']) { --stage-h: 88px; --stage-w: 80px; }
+.run-banner .kicker .icon { flex: none; }
+/* A win: gold, the character lit, the boss it beat in shadow. */
+.run-banner.is-win { border-color: var(--gold-line); }
+.run-banner.is-win .kicker { color: var(--gold); }
+.run-banner.is-win .run-char { filter: var(--art-drop-lg) drop-shadow(0 0 24px var(--gold-soft)); }
+.run-banner.is-win .run-foe { filter: grayscale(1) brightness(.45); }
+/* A loss: the character in shadow, what killed it lit. At the Act 3 boss, warn; before it, bad. */
+.run-banner:is(.is-boss, .is-early) .run-char { filter: var(--art-drop-lg) grayscale(.9) brightness(.55); }
+.run-banner.is-boss { --tone: var(--warn); border-color: var(--warn-line); }
+.run-banner.is-early { --tone: var(--bad); border-color: var(--bad-line); }
+.run-banner.is-win { --tone: var(--gold); }
+.run-banner:is(.is-boss, .is-early) .kicker { color: var(--tone); }
+.run-banner:is(.is-boss, .is-early) .run-foe { filter: drop-shadow(0 0 20px color-mix(in srgb, var(--bad) 35%, transparent)); }
+.run-banner .run-hero-floors { margin-top: 4px; }
+.run-killer { color: var(--ink); transition: color var(--fast); }
+.run-killer:hover { color: var(--gold-hover); }
+/* How far up the Spire: an act a bar, filled as far as the run went. */
+.run-climb { display: flex; gap: 4px; width: 160px; margin-top: 8px; }
+.run-climb > i { flex: 1; height: 4px; border-radius: var(--r-pill); background: linear-gradient(var(--tone), var(--tone)) 0 0 / var(--fill) 100% no-repeat, var(--line); }
+.run-marks { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 4px; color: var(--ink-2); font-size: var(--text-sm); }
+.run-marks .seed { margin: 0 -8px; color: var(--ink-2); }
+
+/* ---- The strip: the whole climb, then what you started with ---- */
+.run-strip { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 48px; padding-bottom: 16px; border-bottom: 1px solid var(--line-soft); }
+.run-strip .stats { gap: 8px 40px; }
+.run-smithed { display: flex; flex-direction: column; gap: 4px; }
+.run-smithed-cards { display: flex; gap: 4px; }
+.run-smithed .gcard.size-mini { width: 36px; }
+.run-start { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 12px; }
+.run-start-cards, .run-start-relics { display: flex; align-items: center; gap: 4px; }
+.run-start .gcard.size-mini { width: 36px; }
+.run-start-relics .item-art { width: 32px; height: 32px; }
+.run-grew-row { display: flex; gap: 8px; margin-left: auto; }
+.run-grew { gap: 4px; }
+.run-grew b { color: var(--ink); font: var(--num); font-variant-numeric: tabular-nums; }
+.run-grew.is-open { color: var(--gold); }
+/* In their peeks: the final deck as a grid of small cards, the relics in a row. */
+.run-deck { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.run-deck .gcard.size-mini { width: 100%; }
+.run-relics { display: flex; flex-wrap: wrap; gap: 4px; }
+
+/* ---- The acts: three columns whose rows line up (subgrid), each row a cell under a hairline ---- */
+.run-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); gap: 24px; }
+.run-act { grid-row: span 5; display: grid; grid-template-rows: subgrid; min-width: 0; }
+.run-act > * { min-width: 0; }
+.run-act > * + :not(:empty) { padding-top: 16px; border-top: 1px solid var(--line-soft); }
+/* A cell that opens with a group head has that head's line: no second one over it. */
+.run-act > :is(.act-shape, .act-took, .act-moments:has(> .findings:first-child)) { border-top: 0; }
+.run-act-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 8px; }
+.act-title { font: 700 var(--title-sm)/1 var(--display); }
+.act-sub { color: var(--ink-3); font-size: var(--text-sm); }
+.run-act.is-unreached .run-act-head { opacity: .5; }
+
+/* An act's HP over its scene (run-lines.js actPanel). The line is SVG stretched to the width; the
+   numbers and dots are placed over it in %. */
+.act-panel { position: relative; overflow: hidden; isolation: isolate; border-radius: var(--r-md); background: var(--sunk); }
+.act-panel::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--scene, none) center / cover no-repeat; opacity: .32; }
+.act-panel::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg) 55%, transparent)); }
+.act-panel.is-empty { display: grid; place-items: center; }
+.act-svg, .shave-svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+.act-half { stroke: var(--ink-4); stroke-dasharray: 2 4; vector-effect: non-scaling-stroke; }
+.act-area { fill: color-mix(in srgb, var(--hp) 16%, transparent); }
+.act-shade { fill: none; stroke: var(--bg); stroke-opacity: .7; stroke-width: 5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.act-hp { fill: none; stroke: var(--hp); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.act-flag-stalk { stroke: var(--gold); stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+.act-half-label { position: absolute; color: var(--ink-3); font-size: var(--text-3xs); }
+.act-end { position: absolute; display: flex; flex-direction: column; gap: 2px; line-height: 1; text-shadow: var(--outline); }
+.act-end.is-start { left: 8px; }
+.act-end.is-end { right: 8px; align-items: flex-end; }
+.act-end .label { color: var(--ink-2); font-size: var(--text-3xs); }
+.act-end b { font: var(--num); font-variant-numeric: tabular-nums; }
+.act-end.is-end b { color: var(--good); font-size: var(--title-sm); }
+.act-end.is-low b { color: var(--bad); }
+.act-end.is-dead .label { color: var(--bad-ink); }
+.act-end small { color: var(--ink-2); font: 400 var(--text-xs)/1 var(--sans); }
+.act-dot { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--bad); }
+.act-low { position: absolute; margin-left: 8px; color: var(--ink-2); font-size: var(--text-2xs); white-space: nowrap; text-shadow: var(--outline); }
+.act-low b { color: var(--bad); font: 700 var(--text-md)/1 var(--display); }
+.act-low.is-left { margin-left: -8px; transform: translateX(-100%); }
+.act-flag { position: absolute; top: 4px; display: grid; place-items: center; width: 20px; height: 20px; transform: translateX(-50%); border-radius: 50%; background: var(--gold); color: var(--bg); font: 700 var(--text-xs)/1 var(--display); }
+/* Under the panel, every floor's map icon: a tap opens the floor. No wider than the step between
+   floors (--step, set by run-lines.js), so neighbours never overlap. A gold tick marks a moment's
+   floor, a red one a floor a finding points at. */
+.act-floors { position: relative; height: 40px; margin-top: 4px; }
+.act-floor { position: absolute; top: 0; display: grid; place-items: center; width: min(24px, var(--step)); height: 24px; transform: translateX(-50%); border-radius: var(--r-xs); transition: background-color var(--fast); }
+.act-floor .kind-mark { width: min(18px, 100%); height: auto; aspect-ratio: 1; }
+button.act-floor:hover { background: var(--surface-3); }
+.act-floor:is(.is-marked, .is-moment)::after { content: ''; position: absolute; left: 4px; right: 4px; bottom: -4px; height: 2px; border-radius: var(--r-pill); background: var(--bad); }
+.act-floor.is-moment::after { background: var(--gold); }
+.act-floor.is-death .kind-mark { filter: drop-shadow(0 0 4px var(--bad)); }
+.act-floor-n { position: absolute; top: 28px; transform: translateX(-50%); color: var(--ink-4); font-size: var(--text-3xs); }
+
+/* ---- Where the act's HP went, and came back from: two lists, each a total (stat) over its parts,
+   each part a row that opens its peek (words gold while open, kit.css) ---- */
+.act-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 0 24px; }
+.hp-term { display: flex; flex-direction: column; min-width: 0; }
+.hp-rows { display: flex; flex-direction: column; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line-soft); }
+:is(.hp-row, .finding, .shape-row) { width: 100%; padding: 4px 0; color: var(--ink-2); text-align: left; }
+.hp-row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.hp-row-pic { display: grid; place-items: center; width: 20px; height: 20px; }
+.hp-row-pic .item { padding: 0; background: none; }
+.hp-row-pic :is(.item-art, .node-art) { width: 20px; height: 20px; object-fit: contain; }
+.hp-row-name { overflow: hidden; font-size: var(--text-md); text-overflow: ellipsis; white-space: nowrap; }
+.hp-row-num { font: var(--num); font-variant-numeric: tabular-nums; }
+.hp-row-num.is-bad { color: var(--bad); }
+.hp-row-num.is-good { color: var(--good); }
+/* A row in a peek: the picture, the name and its line, the number. */
+.run-peek-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.run-peek-pic { display: flex; justify-content: center; align-items: flex-end; height: 40px; }
+.run-peek-words { display: flex; flex-direction: column; min-width: 0; }
+.run-peek-words > b, .run-peek-words > .go { font-weight: 600; }
+.run-peek-words > span { color: var(--ink-3); font-size: var(--text-xs); }
+.run-peek-num { display: flex; flex-direction: column; align-items: flex-end; }
+.run-peek-num > span + span { color: var(--ink-3); font-size: var(--text-2xs); white-space: nowrap; }
+.foe-pics { display: flex; align-items: flex-end; }
+.foe-pic { width: auto; height: 36px; max-width: 48px; object-fit: contain; filter: var(--art-drop); }
+.foe-pics.is-group .foe-pic { height: 30px; }
+.foe-pics.is-group .foe-pic + .foe-pic { margin-left: -12px; }
+
+/* ---- Moments: a close shave, a combo, a lesson; for a lost run, what to do better ---- */
+.act-moments { display: flex; flex-direction: column; gap: 24px; }
+.moment { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.moment-tag { display: flex; align-items: baseline; gap: 8px; color: var(--ink-3); font-size: var(--text-xs); }
+.moment-k { color: var(--gold); font: 700 var(--title-xs)/1 var(--display); }
+.moment-title { font: 700 var(--text-lg)/var(--lh-snug) var(--display); text-wrap: balance; }
+.moment-title a { transition: color var(--fast); }
+.moment-title a:hover { color: var(--gold-hover); }
+.moment-open { font: inherit; text-wrap: balance; }
+.moment .thumbs > .thumb { width: 44px; }
+.shave-chart { position: relative; }
+.shave-without { fill: none; stroke: var(--bad); stroke-width: 2; stroke-dasharray: 5 4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.shave-end { position: absolute; right: 0; display: flex; align-items: baseline; gap: 4px; color: var(--hp); font-size: var(--text-2xs); white-space: nowrap; }
+.shave-end b { font: var(--num); font-variant-numeric: tabular-nums; }
+.shave-with { display: inline-flex; }
+.shave-with .item { padding: 0; background: none; }
+.shave-with .item.is-compact .item-art { width: 16px; height: 16px; }
+.shave-end.is-without { color: var(--bad); }
+.shave-dead { position: absolute; margin-left: -8px; color: var(--bad); }
+.shave-foes { position: relative; height: 52px; margin-top: 4px; }
+.shave-foe { position: absolute; top: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; transform: translateX(-50%); color: var(--ink-3); font-size: var(--text-3xs); }
+.shave-foe:hover { color: var(--ink); }
+.shave-foe .foe-pic { height: 28px; }
+.shave-foe .foe-pics.is-group .foe-pic { height: 24px; }
+.findings { display: flex; flex-direction: column; gap: 2px; }
+.finding { display: flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: var(--text-md); }
+.finding .icon { flex: none; color: var(--bad); }
+.finding-art { display: flex; gap: 2px; margin-left: auto; }
+.finding-potion { width: 20px; height: 20px; object-fit: contain; }
+
+/* ---- The deck's shape as the act ended: the five tests as bars (map.css .meter-*) ---- */
+.act-shape { display: flex; flex-direction: column; gap: 2px; }
+.act-group { display: flex; align-items: baseline; gap: 8px; }
+.act-group > .group-head { flex: 1; }
+.act-group-aside { color: var(--ink-3); font-size: var(--text-xs); }
+.shape-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 8px; }
+.shape-row .meter-track { grid-column: 1 / -1; }
+
+
+/* ---- What else you took ---- */
+.act-took { display: flex; flex-direction: column; gap: 8px; }
+.took-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 4px; }
+.took-cards .gcard.size-mini { width: 100%; }
+.took.is-gone { opacity: .35; }
+.took-relics .took { display: flex; }
+.took-relics { display: flex; flex-wrap: wrap; gap: 4px; }
+.took-relics .item-art { width: 32px; height: 32px; }
+
+/* ---- The engines: a line along the climb per engine (run-lines.js engineLines), in the acts'
+   three columns. Dashed before its first piece, thin while it's built, full once it works. ---- */
+.eng-keys { display: flex; flex-direction: column; gap: 4px; }
+.eng-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--ink-3); font-size: var(--text-sm); }
+.eng-key > :is(a, b) { color: var(--ink); font-weight: 600; transition: color var(--fast); }
+.eng-key > a:hover { color: var(--gold-hover); }
+.eng-key .test-dot { width: 20px; height: 20px; }
+.eng-lines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 8px; }
+.eng-col { position: relative; min-width: 0; }
+.eng-line { position: absolute; height: 0; margin-top: -1px; border-top: 2px solid var(--t); opacity: .55; }
+.eng-line.is-none { border-top: 1px dashed var(--ink-4); opacity: 1; }
+.eng-line.is-working { margin-top: -2px; border-top-width: 4px; opacity: 1; box-shadow: 0 0 12px color-mix(in srgb, var(--t) 45%, transparent); }
+.eng-dot { position: absolute; width: 10px; height: 10px; transform: translate(-50%, -50%); border: 2px solid var(--t); border-radius: 50%; background: var(--bg); }
+.eng-dot.is-shared { border-color: var(--ink); }
+.eng-stalk { position: absolute; width: 0; border-left: 1px solid color-mix(in srgb, var(--t) 60%, transparent); }
+.eng-stalk.is-shared { border-left: 1px dashed var(--ink-3); }
+.eng-up { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; transform: rotate(45deg); background: var(--t); }
+.eng-up-label { position: absolute; display: flex; align-items: center; gap: 2px; transform: translateX(-50%); color: var(--ink-3); font-size: var(--text-3xs); white-space: nowrap; }
+.eng-up-label .item { padding: 0; background: none; }
+.eng-up-label .item.is-compact .item-art { width: 14px; height: 14px; }
+.station { position: absolute; z-index: 1; display: flex; justify-content: center; align-items: flex-end; width: 56px; transform: translateX(-50%); border-radius: var(--r-sm); transition: background-color var(--fast); }
+.station:hover { background: var(--surface-2); }
+.station.is-shared { background: var(--bg); }
+.station-face { display: flex; flex-direction: column; align-items: center; gap: 2px; padding-bottom: 2px; }
+.station .gcard.size-xs { width: 36px; }
+.station .item { padding: 0; background: none; }
+.station .item-art { width: 36px; height: 36px; }
+.station-floor { display: flex; align-items: center; gap: 2px; color: var(--ink-3); font-size: var(--text-3xs); }
+.station-floor .kind-mark { width: 12px; height: 12px; }
+/* In a piece's peek: when it was upgraded, by what. */
+.run-up { display: flex; align-items: center; gap: 8px; }
+.run-up .item.is-compact { padding: 0; }
+.run-up .item.is-compact .item-art { width: 20px; height: 20px; }
+
+@media (max-width: 720px) {
+  .run-char { height: 88px; }
+  .run-foe .stage.is-sm { --stage-h: 80px; --stage-w: 96px; }
+  .run-grew-row { margin-left: 0; }
+  /* One act after another, each act's cells in order. */
+  .run-acts { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 40px; }
+  .run-act { grid-row: auto; display: flex; flex-direction: column; gap: 24px; }
+  /* The engines keep their line: it scrolls sideways. */
+  .eng-scroll { overflow-x: auto; margin: 0 calc(-1 * var(--page-x)); padding: 0 var(--page-x); }
+  .eng-lines { min-width: 960px; }
+}

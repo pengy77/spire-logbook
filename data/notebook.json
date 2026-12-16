@@ -1,0 +1,427 @@
+{
+  "notes": [
+    {
+      "id": "tungsten-rod-self-damage",
+      "kind": "trap",
+      "character": "IRONCLAD",
+      "need": "sd",
+      "added": "2026-12-08",
+      "title": "Tungsten Rod vs. self-damage",
+      "subtitle": "Every 1 HP loss becomes 0, so Rupture and Inferno never fire",
+      "pieces": [
+        { "label": "Your engine", "items": [{ "card": "CRIMSON_MANTLE" }, { "card": "INFERNO" }, { "card": "RUPTURE" }] },
+        { "label": "Breaks it", "items": [{ "relic": "TUNGSTEN_ROD" }] }
+      ],
+      "math": [
+        { "value": "1 HP", "label": "Crimson Mantle or Inferno, every turn" },
+        { "value": "−1", "label": "Tungsten Rod" },
+        { "value": "0", "label": "HP lost, so no payoff fires", "result": true }
+      ],
+      "hook": "Crimson Mantle and Inferno each cost 1 HP a turn, and that HP loss is what Rupture, Inferno, Spite and Tear Asunder feed on. Tungsten Rod makes every HP loss 1 smaller, so the 1 becomes 0 and the engine never starts.",
+      "tips": [
+        "Skip Tungsten Rod once Rupture, Inferno, Spite or Tear Asunder is part of the plan.",
+        "Everything that costs exactly 1 HP stops counting: Crimson Mantle, Inferno, Breakthrough and Brand.",
+        "Cards that cost 2 HP or more (Blood Wall, Hemokinesis, Bloodletting, Offering) still trigger, for 1 HP less."
+      ],
+      "story": "Lost a run to this. The deck was thriving on hurting itself, and picking up Tungsten Rod halted the whole run."
+    },
+    {
+      "id": "lethality-debilitate-vulnerable",
+      "kind": "combo",
+      "character": "NECROBINDER",
+      "need": "fd",
+      "added": "2026-12-08",
+      "title": "Lethality+ with Debilitate",
+      "subtitle": "Your first Attack each turn hits about 3.5 times as hard",
+      "pieces": [
+        { "items": [{ "card": "LETHALITY", "up": 1 }] },
+        { "items": [{ "card": "DEBILITATE" }] },
+        { "label": "Any Vulnerable", "items": [{ "card": "FEAR" }, { "card": "HIGH_FIVE" }, { "card": "PUTREFY" }, { "relic": "BAG_OF_MARBLES" }] }
+      ],
+      "math": [
+        {
+          "label": "How Vulnerable reaches ×2",
+          "steps": [
+            { "value": "+50%", "label": "Vulnerable on its own" },
+            { "op": "+", "value": "+50%", "label": "Debilitate: Vulnerable counts twice" },
+            { "value": "×2", "label": "damage the enemy takes", "result": true }
+          ]
+        },
+        {
+          "label": "Then Lethality+ on the first Attack",
+          "steps": [
+            { "value": "×1.75", "label": "Lethality+: +75%" },
+            { "op": "×", "value": "×2", "label": "Vulnerable and Debilitate, from above" },
+            { "value": "×3.5", "label": "first Attack each turn", "result": true }
+          ]
+        }
+      ],
+      "hook": "Lethality+ adds 75% to your first Attack each turn. Vulnerable normally adds 50%, and Debilitate makes it twice as effective, so the enemy takes double. Stacked, the first Attack lands for about 3.5 times its damage.",
+      "tips": [
+        "Fear, High Five and Debilitate are Attacks, so playing one first spends Lethality on a small hit. Set Vulnerable and Debilitate up the turn before, then lead with your biggest Attack.",
+        "Putrefy and Bag of Marbles apply Vulnerable without being Attacks, so they leave Lethality for the big hit.",
+        "Debilitate lasts 2 turns (3 upgraded), so one cast covers more than one big hit."
+      ],
+      "story": "Huge damage output whenever all three came together."
+    },
+    {
+      "id": "second-copy-of-the-big-hit",
+      "kind": "lesson",
+      "character": "NECROBINDER",
+      "need": "fd",
+      "added": "2026-12-08",
+      "from": { "run": "1796687226", "floor": 42 },
+      "title": "A second Pull From Below",
+      "subtitle": "You see it every 4 turns instead of every 7, and the deck barely notices",
+      "pieces": [
+        { "label": "Passed on a second copy", "items": [{ "card": "PULL_FROM_BELOW" }] }
+      ],
+      "thought": "A second Pull From Below would crowd my deck.",
+      "learned": "Filler crowds a deck, not copies of your best card. At 37 cards, one more card makes every other card show up about 3% less often, while a second copy doubles how often the big hit turns up. Aeonglass lasted 8 turns: about one draw of Pull From Below with one copy, about two with two.",
+      "math": [
+        { "value": "1 turn in 7", "label": "you draw it, with 1 copy in 37 cards and 5 cards a turn" },
+        { "value": "1 turn in 4", "label": "with 2 copies in 38 cards", "vs": true }
+      ],
+      "tips": [
+        "Before skipping a card to keep the deck small, ask whether it beats an average card in your deck. A second copy of your best damage card does, so it makes your draws better, not worse.",
+        "The bigger the deck, the rarer a single copy is, and the more a second one is worth.",
+        "Pull From Below grows with every Ethereal card played, so long boss fights are where an extra copy hits hardest.",
+        "Upgrade it: 7 damage per Ethereal card instead of 5. This run's copy was never upgraded."
+      ],
+      "story": "Turned down a second Pull From Below at the floor 42 shop, with 270 gold to spend, because I thought it would crowd my deck. Lost to Aeonglass on floor 49. I needed more than one way to hit big, and I think a second copy would have won it."
+    },
+    {
+      "id": "rattle-cheap-osty-attacks",
+      "kind": "combo",
+      "character": "NECROBINDER",
+      "need": "fd",
+      "added": "2026-12-08",
+      "title": "Rattle after free Osty attacks",
+      "subtitle": "Each free attack adds a hit to Rattle, and Dredge lets you go again",
+      "pieces": [
+        { "label": "Cheap Osty attacks", "items": [{ "card": "POKE" }, { "card": "FETCH" }, { "card": "FLATTEN" }, { "card": "RIGHT_HAND_HAND" }] },
+        { "items": [{ "card": "RATTLE" }] },
+        { "label": "Brings them back", "items": [{ "card": "DREDGE" }, { "card": "NEOWS_FURY" }, { "card": "GRAVEBLAST" }, { "card": "HOLOGRAM" }] }
+      ],
+      "math": [
+        { "value": "28", "label": "Rattle after Poke, Fetch and Flatten: 4 hits of 7" },
+        { "value": "+49", "label": "Dredge returns Rattle, Poke and Flatten: replay them, 7 hits" },
+        { "value": "77", "label": "from two Rattles, on 3 energy", "result": true }
+      ],
+      "hook": "Rattle hits once, plus once more for every time Osty has already attacked this turn. Poke and Fetch cost 0, and Flatten costs 0 once Osty has attacked, so three free attacks first make Rattle hit 4 times. Dredge then puts Rattle, Poke and Flatten back in your hand: replay the free two and Rattle hits at least 7 times.",
+      "tips": [
+        "Order matters: every cheap Osty attack goes before Rattle, and Flatten goes after Poke or Fetch, when it costs 0.",
+        "Dredge is the best fetch: 3 cards is Rattle plus two free attacks. Neow's Fury returns 2 (3 upgraded), Graveblast and Hologram 1, so with those take Rattle itself back.",
+        "Take back Poke or Flatten, not Fetch: Fetch only draws the first time it's played each turn.",
+        "Calcify adds 4 damage (6 upgraded) to every hit Osty makes, so it lands on each of Rattle's hits: 4 hits become 44 instead of 28. Upgrading Rattle adds 2 to every hit.",
+        "Rattle needs Osty alive. Bone Shards and Sacrifice kill him, so play them after the Rattle turn.",
+        "Hologram is a Defect card, so it only turns up when something offers you another character's cards."
+      ],
+      "story": "An idea for another way to deal damage, not a build I've made on purpose yet: pile up cheap Osty attacks, play Rattle, then bring them back with Dredge or a card like it and go again."
+    },
+    {
+      "id": "one-greedy-choice-before-a-boss",
+      "kind": "lesson",
+      "character": "IRONCLAD",
+      "need": "route",
+      "added": "2026-12-08",
+      "from": { "run": "1796708553", "floor": 15 },
+      "title": "One greedy choice before a boss",
+      "subtitle": "Bathing and skipping a rest sent me in at 45/88 instead of 71",
+      "pieces": [
+        { "label": "The healing I counted on", "items": [{ "relic": "BURNING_BLOOD" }, { "relic": "MEAT_ON_THE_BONE" }, { "relic": "BLOOD_VIAL" }] }
+      ],
+      "thought": "With Burning Blood, Meat on the Bone and Blood Vial, I had so much healing that I could bathe for max HP and still upgrade instead of resting.",
+      "learned": "All three heal as a fight starts or ends, so none of it carries you through the boss. Over the act they healed 76 HP, and only 2 of that came during the Waterfall Giant. Bathing cost 10 HP and upgrading skipped a 26 HP rest, so I went in at 45/88. Either greedy choice on its own would have been fine: 65 HP after Abstain and an upgrade, or 71 after bathing and resting. The Giant and its eruption dealt 47.",
+      "math": [
+        {
+          "label": "How I reached the boss",
+          "steps": [
+            { "value": "55/80", "label": "HP after the last elite" },
+            { "value": "−10", "label": "4 baths: +8 max HP, then 3, 4, 5 and 6 damage" },
+            { "value": "+0", "label": "upgraded Pommel Strike instead of resting" },
+            { "value": "45/88", "label": "into the Giant, which dealt 47", "result": true }
+          ]
+        },
+        {
+          "label": "Abstain, then upgrade",
+          "steps": [
+            { "value": "45", "label": "HP I had" },
+            { "value": "65/80", "label": "heal 10, keep the upgrade", "vs": true }
+          ]
+        },
+        {
+          "label": "Bathe, then rest",
+          "steps": [
+            { "value": "45", "label": "HP I had" },
+            { "value": "71/88", "label": "HP into the boss, keeping the max HP", "vs": true }
+          ]
+        }
+      ],
+      "tips": [
+        "Before a boss, count only the HP you walk in with. Burning Blood and Meat on the Bone heal after a fight and Blood Vial gives 2 as it starts, so none of them helps you through the boss.",
+        "Allow one greedy choice before a boss: bathe and then rest, or Abstain and then upgrade.",
+        "Abyssal Baths gets worse each time: +2 max HP for 3 damage, then 4, 5, 6. Four baths cost 18 HP for 8 max HP.",
+        "Max HP pays off over the rest of the run. HP pays off in the next fight, and right before a boss the next fight decides the run."
+      ],
+      "story": "Greed to the max. I had so much healing: Meat on the Bone, Blood Vial and the Ironclad's own Burning Blood. So I got greedy and bathed to increase my max HP, which would have been fine if I had rested. Or if I wanted to upgrade instead, I should have just taken the 10 HP heal and not taken damage for max HP. A greed moment."
+    },
+    {
+      "id": "prismatic-gem-costs-scaling",
+      "kind": "lesson",
+      "character": "IRONCLAD",
+      "need": "sd",
+      "added": "2026-12-10",
+      "from": { "run": "1796881006", "floor": 18 },
+      "title": "Prismatic Gem can cost you scaling",
+      "subtitle": "After it, 7 of 39 cards offered were Ironclad, and none of them scaled",
+      "pieces": [
+        { "label": "Took at Orobas, over Driftwood", "items": [{ "relic": "PRISMATIC_GEM" }] }
+      ],
+      "thought": "Other characters' cards are just more options, so the Gem's extra energy comes for free, and I can pick up their scaling too.",
+      "learned": "The Gem deals card rewards from all six characters, so only about 1 card in 6 is mine. Before it, 30 of 30 cards offered were Ironclad; after it, 7 of 39, and none of those 7 scaled. Other characters' scaling turned up instead, 7 cards of it, but 6 of the 7 were built on their own engine: orbs, Shivs or Status cards. Only Wrought in War would have worked on its own. I reached the Act 3 bosses with no scaling and lost to Aeonglass.",
+      "math": [
+        {
+          "label": "Ironclad cards in my card rewards",
+          "steps": [
+            { "value": "30/30", "label": "floors 2–17, before the Gem" },
+            { "value": "7/39", "label": "floors 19–42, after it, and none of the 7 scaled", "vs": true }
+          ]
+        },
+        {
+          "label": "Scaling an Ironclad can use, shown in 13 card rewards",
+          "steps": [
+            { "value": "≈ 5", "label": "with Prismatic Gem: 12.6% of 39 cards" },
+            { "value": "≈ 7", "label": "with Ironclad cards only: 17% of 39", "vs": true },
+            { "value": "up to 13", "label": "with Driftwood: 78 Ironclad cards if every reward is rerolled", "vs": true }
+          ]
+        },
+        {
+          "label": "What this run was offered after the Gem",
+          "steps": [
+            { "value": "7", "label": "scaling cards, all from other characters" },
+            { "value": "−6", "label": "needed orbs (4), Shivs (1) or Status cards (1)" },
+            { "value": "1", "label": "worked on its own: Wrought in War, a single Forge", "result": true }
+          ]
+        }
+      ],
+      "tips": [
+        "Take the Gem once your scaling is already in the deck. Its energy makes every turn bigger, but it doesn't make turn 8 bigger than turn 1.",
+        "The trade, in cards: about 2 fewer usable scaling cards over Acts 2 and 3 than plain Ironclad rewards (5 instead of 7), and about 8 fewer than Driftwood (5 instead of up to 13).",
+        "Shops don't change. All three shops after the Gem still sold Ironclad cards (Stone Armor twice, Stampede), so with the Gem, shops are where Ironclad scaling comes from.",
+        "Poison works for anyone: Noxious Fumes, Deadly Poison and Bouncing Flask apply it themselves. Silent's cards are the best other source, at 19% usable scaling, more than Ironclad's own 17%. What fails is a payoff for something you don't make: Accuracy needs Shivs, Accelerant and Bubble Bubble need Poison already on the enemy.",
+        "Defect's cards are the worst for an Ironclad: 28 of its 37 scaling cards are built on orbs. The Fool's are close behind: 5 of its 6 need Melodies, Arrows or Sadness."
+      ],
+      "story": "Lost the Act 3 double boss without any real scaling. I think Prismatic Gem might cost scaling: it gives you other characters' cards, and you can definitely get their scaling, but some of it totally doesn't work, like poison."
+    },
+    {
+      "id": "music-box-one-copy-combo",
+      "kind": "lesson",
+      "character": "FOOL",
+      "need": "fd",
+      "added": "2026-12-10",
+      "from": { "run": "1796834215", "floor": 34 },
+      "title": "Music Box copies only the first Attack",
+      "subtitle": "My double Divine Shot turn came together about once in Act 3",
+      "pieces": [
+        { "label": "Took at Vakuu, over Fiddle and Distinguished Cape", "items": [{ "relic": "MUSIC_BOX" }] },
+        { "label": "The turn I planned", "items": [{ "card": "DIVINE_SHOT" }, { "card": "RECALL", "up": 1 }] },
+        { "label": "What I played first, for Vulnerable", "items": [{ "card": "HOBBLING_SHOT", "up": 1 }, { "card": "WAH_TOUCH", "up": 1 }] }
+      ],
+      "thought": "With Music Box, Divine Shot hits twice: shoot it for 40, pull the Arrow back with Recall for 0, then shoot the free copy for another 40.",
+      "learned": "Music Box copies whichever Attack you play first, so the plan needed Divine Shot and Recall in the same hand, with Divine Shot played before anything else. With one copy of each in a 28-card deck and no Retain, the two started a turn together about once in Act 3's 35 turns. And every Vulnerable in the deck came from an Attack, so on turns I played Vulnerable first, Music Box copied that instead.",
+      "math": [
+        {
+          "label": "The turn I planned",
+          "steps": [
+            { "value": "40", "label": "Divine Shot, 0 energy" },
+            { "op": "+", "value": "0", "label": "Recall pulls the Arrow back, 0 energy" },
+            { "op": "+", "value": "40", "label": "Music Box's copy of Divine Shot, 0 energy" },
+            { "value": "80", "label": "damage for 0 energy", "result": true }
+          ]
+        },
+        {
+          "label": "How often it was there, Act 3 after Music Box",
+          "steps": [
+            { "value": "35", "label": "turns in 7 fights, floors 35–48" },
+            { "value": "≈ 6", "label": "opening hands with Divine Shot" },
+            { "value": "≈ 1", "label": "opening hand with Recall too", "result": true }
+          ]
+        }
+      ],
+      "tips": [
+        "Music Box copies whichever Attack goes first. Every Vulnerable in this deck was an Attack (Hobbling Shot+, Wah Touch+), so it was Vulnerable first or two Divine Shots, never both.",
+        "Uproot does both: a 0-cost Skill that pulls the Arrow back and applies 3 Vulnerable. Divine Shot, Uproot, then the copy hits for 60: 100 damage for 0 energy.",
+        "The Arrow also comes back after 3 more hits on that enemy, so Celestial Might can stand in for Recall, for 2 energy.",
+        "Two named cards with one copy each share a 5-card opening hand about 1 time in 38 in a 28-card deck. A second copy, more draw or Retain is what makes a two-card turn happen, and this deck had no Retain.",
+        "Neither of the other offers needed particular cards. Fiddle draws 2 more every turn but stops Ki Hop, Deep Stretch, Encore and Centennial Puzzle drawing mid-turn. Distinguished Cape adds 3 Apparitions (1 Intangible each) and 2 random curses."
+      ],
+      "story": "I think my ancient relic choice was wrong. I thought I had the opportunity to play the card that does big damage, dislodge it with the 0 cost, and then hit again. But it didn't work out. Often it wasn't the first card I played: I played some Vulnerable for scaling first. And I don't have enough Retain to keep doing it reliably."
+    },
+    {
+      "id": "thrash-aggression-scaling",
+      "kind": "combo",
+      "character": "IRONCLAD",
+      "need": "sd",
+      "added": "2026-12-14",
+      "from": {
+        "run": "1797210312",
+        "floor": 28
+      },
+      "title": "Thrash with Aggression",
+      "subtitle": "Aggression hands Thrash an upgraded Attack to eat every turn",
+      "pieces": [
+        {
+          "items": [
+            {
+              "card": "AGGRESSION"
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "card": "THRASH"
+            }
+          ]
+        }
+      ],
+      "math": [
+        {
+          "value": "4 ×2",
+          "label": "Thrash on its own"
+        },
+        {
+          "op": "+",
+          "value": "9",
+          "label": "eats the Strike+ Aggression handed you"
+        },
+        {
+          "value": "13 ×2",
+          "label": "26 damage this turn, and it keeps growing",
+          "result": true
+        }
+      ],
+      "hook": "At the start of each turn Aggression puts a random Attack from your Discard Pile into your Hand and upgrades it. Thrash exhausts a random Attack in your Hand and adds that Attack’s damage to itself, and Thrash hits twice. So every turn Aggression serves Thrash a bigger meal.",
+      "tips": [
+        "Hold Thrash until Aggression has handed you an Attack, so it has something upgraded to eat.",
+        "Thrash eats Attacks for good, so a deck with 11 to 13 Attacks, as in the winning runs, keeps feeding it through a long fight.",
+        "Aggression can hand you Thrash itself, upgraded: 6 ×2 before anything is eaten."
+      ],
+      "story": "OP scaling combo. Used it in at least two winning runs."
+    },
+    {
+      "id": "meat-on-the-bone-detour",
+      "kind": "lesson",
+      "character": "NECROBINDER",
+      "need": "route",
+      "added": "2026-12-15",
+      "from": { "run": "1797307725", "floor": 10 },
+      "title": "Detour so Meat on the Bone can heal",
+      "subtitle": "At 12/66, one extra fight before the elite gave back 12 HP",
+      "pieces": [
+        { "label": "The heal", "items": [{ "relic": "MEAT_ON_THE_BONE" }] }
+      ],
+      "thought": "At 12/66 after the Phantasmal Gardeners, with an elite on my planned path, I thought the run was over.",
+      "learned": "Meat on the Bone heals 12 after any fight you end at half HP or less, so while you are low, a fight you can survive is also a heal. I took one more fight first: Punch Construct cost 3 and gave back 12, so I met the Terror Eel at 21. It healed 12 after the elite and again after the next fight, so I was at 42/66 by floor 13. Over the whole run it healed 120 HP.",
+      "math": [
+        {
+          "label": "Floors 10 to 13",
+          "steps": [
+            { "value": "12/66", "label": "after the Gardeners" },
+            { "op": "+", "value": "+9", "label": "floor 11 fight: −3, then +12" },
+            { "op": "+", "value": "+9", "label": "Terror Eel: −3, then +12" },
+            { "op": "+", "value": "+12", "label": "floor 13 fight: no damage, +12" },
+            { "value": "42/66", "label": "into the shop and the next elite", "result": true }
+          ]
+        }
+      ],
+      "tips": [
+        "While you are at or below half HP, every fight you survive heals 12 with Meat on the Bone, so an easy normal fight can be worth more than a ? room.",
+        "It stops once you end a fight above half HP, so it keeps you alive but never tops you up. Plan a rest for the rest.",
+        "Before a low-HP elite, count the heals: one extra fight took 12 HP to 21, and the elite paid back another 12."
+      ],
+      "story": "I thought I was going to lose, but Meat on the Bone saved me. I abandoned my original path to take one more fight, hoping to survive it and heal before fighting the elite."
+    },
+    {
+      "id": "ice-cream-call-of-the-void",
+      "kind": "combo",
+      "character": "NECROBINDER",
+      "need": "mo",
+      "added": "2026-12-15",
+      "from": { "run": "1797307725", "floor": 33 },
+      "title": "Ice Cream with Call of the Void+",
+      "subtitle": "A free random card every turn, and banked energy to play it",
+      "pieces": [
+        { "items": [{ "relic": "ICE_CREAM" }] },
+        { "items": [{ "card": "CALL_OF_THE_VOID", "up": 1 }] }
+      ],
+      "hook": "Call of the Void+ is Innate, so it is in your opening hand, and from then on it adds a random card with Ethereal to your hand at the start of every turn. An Ethereal card is exhausted if you end the turn holding it, so it needs energy now. Ice Cream keeps whatever energy you did not spend, so the extra card rarely goes to waste.",
+      "tips": [
+        "Upgrade Call of the Void early: the upgrade adds Innate, so it starts working on turn 1.",
+        "Its cards are random, so it is best in a deck that can use most cards, with banked energy to play the expensive ones."
+      ],
+      "story": "Having Ice Cream and then the Innate card that gives Ethereal cards was huge for my card draw, and for enabling more random synergies."
+    },
+    {
+      "id": "pen-nib-eradicate-finisher",
+      "kind": "combo",
+      "character": "NECROBINDER",
+      "need": "fd",
+      "added": "2026-12-15",
+      "from": { "run": "1797307725", "floor": 45 },
+      "title": "Pen Nib on a banked Eradicate",
+      "subtitle": "803 damage from one card killed Aeonglass on turn 3",
+      "pieces": [
+        { "items": [{ "card": "ERADICATE", "up": 1 }] },
+        { "items": [{ "relic": "PEN_NIB" }] },
+        { "items": [{ "relic": "ICE_CREAM" }] },
+        { "label": "First-Attack boosts", "items": [{ "card": "LETHALITY", "up": 1 }, { "card": "FEAR" }] }
+      ],
+      "math": [
+        {
+          "label": "One hit",
+          "steps": [
+            { "value": "14", "label": "Eradicate+" },
+            { "op": "×", "value": "×1.75", "label": "Lethality+: it was the first Attack" },
+            { "op": "×", "value": "×1.5", "label": "Vulnerable from Fear" },
+            { "op": "×", "value": "×2", "label": "Pen Nib’s 10th Attack" },
+            { "value": "73", "label": "damage a hit", "result": true }
+          ]
+        },
+        {
+          "label": "The whole card",
+          "steps": [
+            { "value": "73", "label": "a hit" },
+            { "op": "×", "value": "×11", "label": "X = 11, from energy Ice Cream banked" },
+            { "value": "803", "label": "damage, into Aeonglass’s 535 HP", "result": true }
+          ]
+        }
+      ],
+      "hook": "Eradicate+ deals 14 damage X times and has Retain, so it can wait in your hand while Ice Cream banks the energy you don’t spend. Pen Nib doubles every 10th Attack, and Lethality+ adds 75% to your first Attack each turn. When the 10th Attack is also the first of the turn, every hit gets both, on top of Vulnerable.",
+      "tips": [
+        "Count your Attacks: end a turn on the 9th, so the next turn opens with Pen Nib’s 10th and Lethality lands on it too.",
+        "Eradicate costs X, so every energy you bank is one more hit at full strength.",
+        "Fear is a Skill, so it applies Vulnerable without spending Lethality. Aeonglass starts with 3 Artifact, which blocks your first 3 debuffs: use those up before Fear."
+      ],
+      "story": "In my latest win I did something I hadn’t done before. I picked Pen Nib at the last stage and combined Lethality, Vulnerable and Ice Cream to hit for around 73 per hit, 11 times or so, on my third turn. It was the first Attack I played that round, and it killed him instantly."
+    },
+    {
+      "id": "ice-cream-eradicate-engine",
+      "kind": "combo",
+      "character": "NECROBINDER",
+      "need": "fd",
+      "added": "2026-12-15",
+      "from": { "run": "1797307725", "floor": 18 },
+      "title": "Ice Cream banks energy for Eradicate",
+      "subtitle": "Velvet Choker and Friendship add energy every turn, and Eradicate spends all of it",
+      "pieces": [
+        { "items": [{ "relic": "ICE_CREAM" }] },
+        { "items": [{ "card": "ERADICATE" }] },
+        { "items": [{ "relic": "VELVET_CHOKER" }] },
+        { "items": [{ "card": "FRIENDSHIP" }] }
+      ],
+      "story": "My damage engine was Ice Cream with Eradicate, the relic that gives me one more energy, and the card that trades Strength for energy."
+    }
+  ]
+}

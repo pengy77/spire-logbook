@@ -1,0 +1,200 @@
+/* Spire Logbook design tokens: the only place a raw colour, size or radius is written.
+   Every other stylesheet uses these names, and test/design.test.mjs keeps it that way.
+
+   The idea: a climber's ledger by candlelight. Navy night is the page, parchment ink is the
+   writing, and gold is the one light: it marks only what is yours, picked, won or open. The
+   game's colours (rooms, tests, characters, intents) are the only other colours, and each keeps
+   one meaning everywhere. Kreon, the ledger's hand, writes names and numbers; Inter writes the
+   interface and the sentences. */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Night: the page and its surfaces, darkest first ---- */
+  --bg: #0e1220;
+  --sunk: #12172a;               /* behind game art: heroes, portraits, scenes */
+  --surface: #181d2c;            /* one item: a tile, a panel, a row list */
+  --surface-2: #1f2537;          /* hover; a row inside a surface */
+  --surface-3: #2a3148;          /* picked; a raised control; an empty track */
+  --surface-4: #3b4462;          /* hover on surface-3 */
+  --peek-bg: #1a2036;            /* the peek beside a tile, and phone sheets */
+  --float: #262d42;              /* tooltips and pop-overs */
+  --float-line: #3a425d;
+  --scrim: rgba(14, 18, 32, .62);  /* a control sitting on art */
+
+  --line-soft: #232a3d;          /* a surface's resting edge, dividers */
+  --line: #2b3249;               /* a control's edge */
+  --line-strong: #49526f;        /* hover, and the ring of a picked choice */
+
+  /* ---- Parchment: text, strongest first ---- */
+  --ink: #f1ece0;
+  --ink-2: #bcbeca;              /* secondary text */
+  --ink-3: #8f94a8;              /* labels, meta, quiet icons */
+  --ink-4: #5b6380;              /* separators and disabled marks only */
+
+  /* ---- Candle: the one light ---- */
+  --gold: #e7be6a;
+  --gold-ink: #1a1408;           /* text on gold */
+  --gold-hover: #f0cb80;
+  --gold-soft: rgba(231, 190, 106, .16);
+  --gold-line: rgba(231, 190, 106, .45);
+  /* The same line in warn and bad: a banner's edge for a loss. */
+  --warn-line: rgba(233, 180, 76, .4);
+  --bad-line: rgba(240, 115, 106, .4);
+  --art-glow: drop-shadow(0 0 10px rgba(231, 190, 106, .75));   /* open art with no frame: a tile on a wall */
+
+  /* ---- Tones: base (fills, marks), ink (text on night), soft (a tinted background) ---- */
+  --good: #4fcb98;  --good-ink: #79dcb2;  --good-soft: rgba(79, 203, 152, .15);
+  --bad: #f0736a;   --bad-ink: #f59a93;   --bad-soft: rgba(240, 115, 106, .16);  --bad-deep: #4a2023;  --bad-on: #2a100d;
+  --loss-mark: #c9584f;          /* a lost pip: darker, so the won ones stand out */
+  --warn: #e9b44c;  --warn-ink: #f2c97a;  --warn-soft: rgba(233, 180, 76, .16);
+  --info: #6aa8f0;  --info-ink: #a9cdf8;  --info-soft: rgba(106, 168, 240, .15);
+  --hp: #4cc9a0;
+
+  /* ---- The game's colours ---- */
+  /* Rooms on the map. */
+  --elite: #d79a2b;
+  --boss: #e0564a;
+  --rest: #3fb58e;
+  --event: #9e8ce0;
+  --ancient: #b58cf0;
+  --treasure: #c9a35a;
+  --hallway: #7d8498;
+  --boss-art: radial-gradient(circle at 40% 35%, #7a2a24, #3b1210);  --boss-art-ink: #ffb3a8;
+  --colorless: radial-gradient(circle at 35% 35%, #f4f1e8, #9a9aa6 70%);
+  /* The five tests a deck answers, and the twists; each a colour and its readable ink. */
+  --test-fd: #f2915e;  --test-fd-ink: #ffc3a3;   /* Damage */
+  --test-fb: #6aa8f0;  --test-fb-ink: #b3d3fa;   /* Block */
+  --test-sd: #c08af2;  --test-sd-ink: #dcc0fa;   /* Scaling damage */
+  --test-sb: #4fcb98;  --test-sb-ink: #9fe6c6;   /* Scaling block */
+  --test-mo: #e7be6a;  --test-mo-ink: #f3dba8;   /* Draw & energy */
+  --test-twist: #8ea3c8;  --test-twist-ink: #cdd8ec;
+  /* A monster as the game draws it in a fight: its HP bar, and the dark outline round a number
+     printed on the game's own icons (an intent's damage, a power's amount). */
+  --hp-bar: #c43c35;
+  --hp-bar-hi: #ec6a5f;
+  --hp-track: #2a1012;
+  --outline: 0 0 2px #000, 0 0 2px #000, 0 1px 3px #000;
+  /* A monster's intents. */
+  --intent-attack: var(--bad);
+  --intent-block: var(--info);
+  --intent-buff: var(--gold);
+  --intent-debuff: var(--ancient);
+  --intent-status: #a7ad9b;
+  --intent-heal: var(--good);
+  /* Card types and rarities. */
+  --type-attack: #e0695e;
+  --type-skill: #5c9be6;
+  --type-power: var(--gold);
+  --type-curse: #9b6ad6;
+  --rarity-starter: #6f7589;
+  --rarity-common: #a4a9b8;
+  --rarity-uncommon: #5aa9e6;
+  --rarity-rare: var(--gold);
+  --rarity-ancient: var(--ancient);
+  --rarity-event: var(--good);
+  --rarity-shop: #d6a35b;
+  --rarity-curse: #c8605a;
+  --rarity-status: #7f8596;
+  --upgrade: var(--good-ink);
+  /* The energy orb a card's cost sits in, dark and lit (picked). */
+  --orb: radial-gradient(circle at 35% 30%, #6a5a3a, #2e2717 75%);
+  --orb-lit: radial-gradient(circle at 35% 30%, #f6d58a, #b8862e 75%);
+  --orb-line: #8a7444;
+  --orb-ink: #fff3d6;
+  --medal-bronze: #e0a97a;
+  --medal-silver: #cdd3de;
+  /* Colours inside the game's own card text. */
+  --rich-blue: #80baf2;
+  --rich-orange: #eda35c;
+  --rich-aqua: #6fd6d6;
+  /* A neutral bar: a deck meter, an HP chart. */
+  --meter: #6c7287;
+
+  /* ---- Type ---- */
+  --display: 'Kreon', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Inter, for the interface and sentences. */
+  --text-3xs: 10px;              /* printed on game art: stamps, counts on small cards */
+  --text-2xs: 11px;              /* small caps labels, ticks, floor numbers */
+  --text-xs: 12px;               /* captions under numbers, meta */
+  --text-sm: 13px;               /* secondary lines, chips, list detail */
+  --text-md: 14px;               /* the interface: buttons, tabs, rows, panel text */
+  --text-lg: 15px;               /* sentences meant to be read */
+  --text-xl: 16px;               /* the one line under a hero's name */
+  /* Kreon, for names and numbers. */
+  --title-xs: 15px;              /* a tile's name */
+  --title-sm: 18px;              /* a heading inside a page or panel */
+  --title-md: 22px;              /* a section's heading; a stat */
+  --title-lg: 28px;              /* a page's or panel's name */
+  --title-xl: 40px;              /* a hero's name */
+  --title-2xl: 64px;             /* the one headline number, or a character's name on its own page */
+  --lh-tight: 1.15;
+  --lh-snug: 1.3;
+  --lh-body: 1.5;
+  /* The ledger label: small caps over a group. */
+  --label: 700 var(--text-2xs)/1.3 var(--sans);
+  /* A number in a line or a row: the display face, tight. */
+  --num: 700 var(--text-lg)/1 var(--display);
+  --label-track: .08em;
+
+  /* ---- Space: a 4px grid, with 2 and 6 for the inside of small marks ---- */
+  /* 2 4 6 8 12 16 20 24 32 40 48 64. Plain px, checked by the design test. */
+  --page-x: 24px;                /* the page's side margin */
+  /* The page frame (page() in kit.js) is the only thing that spaces a page's blocks, so every
+     page has the same rhythm and nothing moves when you switch between them. */
+  --page-gap: 24px;              /* between a page's blocks: head, tools, hero, tabs, content */
+  --back-gap: 12px;              /* from a detail page's way back to the hero it leads from */
+  --section-gap: 32px;           /* between titled sections inside a page's content */
+  --grid-gap: 12px;              /* between tiles in a wall or cards in a row */
+  --pad: 16px;                   /* inside a surface */
+  --pad-lg: 20px;                /* inside a panel (the run page) */
+
+  /* ---- Shape ---- */
+  --r-2xs: 2px;                  /* pips, bar ends */
+  --r-xs: 4px;                   /* tiny marks, tags on art */
+  --r-sm: 8px;                   /* chips, buttons, choices in a segment */
+  --r-md: 12px;                  /* fields, segments, tiles, rows */
+  --r-lg: 16px;                  /* panels, heroes, sheets */
+  --r-pill: 999px;               /* badges and tracks */
+  --h-sm: 28px;                  /* small controls */
+  --h-md: 32px;                  /* buttons, choices */
+  --h-lg: 40px;                  /* fields, segments, page tools */
+  --head-h: 36px;                /* a page's title row, with tabs or without, so the title never moves */
+  --field-w: 220px;              /* a page's search box and sort menu: the same width on every page */
+  --topbar-h: 60px;
+  /* The walls and the detail pages (design/rebuild-spec.md §2). */
+  --rail-w: 228px;               /* a wall's left rail of filters */
+  --peek-w: 380px;               /* the peek beside a tapped tile */
+  --side-w: 360px;               /* a detail page's side column: your record, runs, finds */
+  --side-gap: 64px;              /* between a detail page's main column and its side column */
+  --thumb-col: 200px;            /* the art column of a find, an answer or a counter row */
+  --hero-art: 280px;             /* a detail page's picture beside its name */
+
+  /* ---- Depth ---- */
+  --shadow-1: 0 2px 6px rgba(0, 0, 0, .5);           /* a small mark on art */
+  --shadow-2: 0 10px 26px rgba(0, 0, 0, .45);        /* a lifted tile, a pop-over */
+  --shadow-3: 0 18px 50px rgba(0, 0, 0, .55);        /* the peek, the review bar, sheets */
+  --art-drop: drop-shadow(0 3px 6px rgba(0, 0, 0, .7));
+  --art-drop-lg: drop-shadow(0 12px 22px rgba(0, 0, 0, .85));
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(.2, .7, .3, 1);
+  --fast: .12s;
+  --slow: .22s;
+  --lift: translateY(-3px);
+}
+
+/* Characters: --c is the character's colour wherever one appears. */
+.c-ironclad { --c: #e0564a; }
+.c-defect { --c: #3f8fe8; }
+.c-regent { --c: #c4861e; }
+.c-necrobinder { --c: #a65fe0; }
+.c-silent { --c: #1fa97f; }
+.c-fool { --c: #cdb22c; }
+.c-unknown { --c: #7d8498; }
+
+@media (max-width: 560px) {
+  :root { --page-x: 16px; --page-gap: 20px; --pad-lg: 16px; --topbar-h: 55px; }
+}

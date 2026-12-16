@@ -1,0 +1,124 @@
+/* The Characters stage and a character's page (view-characters.js; design/rebuild-spec.md §3.11
+   and §3.12). Each character's colour is --c (tokens.css), set by its .c-<id> class. The frame,
+   hero and sections are kit.css; find rows are kit.css; answer rows are monster.css. */
+
+/* ==== The stage: six heroes in game order, over the game's menu scene ==== */
+.char-stage { position: relative; isolation: isolate; }
+/* The menu scene, faint and soft, fading out at every edge so it is a mood, not a box. */
+.char-stage-bg {
+  position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .16; filter: blur(4px); pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 35%, transparent 72%); mask-image: radial-gradient(ellipse at center, #000 35%, transparent 72%);
+}
+.char-heroes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 16px; padding: 48px 0 32px; }
+/* A hero: the figure standing in a pool of its colour, its name, wins of runs, the last ten. */
+.char-hero {
+  --art-h: 320px;
+  position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0;
+  text-align: center; transition: translate var(--slow) var(--ease);
+}
+.char-hero::before {
+  content: ''; position: absolute; z-index: -1; top: calc(var(--art-h) - 20px); left: 50%; width: min(190px, 100%); height: 36px; translate: -50% 0;
+  border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 66%, transparent), transparent);
+  transition: opacity var(--slow);
+}
+.char-hero-art {
+  height: var(--art-h); max-width: 100%; object-fit: contain; object-position: bottom;
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--c) 34%, transparent)) var(--art-drop);
+}
+.char-hero-name { margin-top: 12px; font: 700 var(--title-md)/var(--lh-tight) var(--display); transition: color var(--fast); }
+.char-hero-record { color: var(--ink-2); font-size: var(--text-md); }
+.char-hero-record b { color: color-mix(in srgb, var(--c) 70%, var(--ink)); font: 700 var(--title-sm)/1 var(--display); font-variant-numeric: tabular-nums; }
+.char-hero-record.is-none { color: var(--ink-3); }
+.char-hero > .outcomes { width: min(120px, 100%); }
+.char-hero:hover { translate: 0 -6px; }
+.char-hero:hover .char-hero-name { color: var(--gold-hover); }
+
+/* ==== A character's page ==== */
+/* The hero: the character's select art behind the words, top right, fading to the page. */
+/* It starts under the top bar and fades out on every side before the sections begin. */
+.is-character .hero { position: relative; isolation: isolate; grid-template-columns: minmax(0, 1fr); min-height: 200px; align-content: end; }
+.is-character .hero-art {
+  position: absolute; z-index: -1; top: calc(-1 * var(--page-gap)); right: 0; width: min(900px, 72%); height: calc(100% + var(--page-gap) + 24px);
+  max-width: none; pointer-events: none;
+}
+.hero-art > .char-portrait {
+  width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: 75% 25%; opacity: .7; filter: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%, #000 88%, transparent), linear-gradient(180deg, #000 55%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 45%, #000 88%, transparent), linear-gradient(180deg, #000 55%, transparent);
+  mask-composite: intersect;
+}
+.is-character .detail-title { font-size: var(--title-2xl); line-height: .95; }
+/* The coins: every character, the open one ringed in its colour. They sit in the kicker row. */
+.char-coins { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; }
+.char-coin { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; opacity: .5; transition: opacity var(--fast), box-shadow var(--fast); }
+.char-coin:hover { opacity: .9; }
+.char-coin[aria-current='page'] { opacity: 1; box-shadow: 0 0 0 2px var(--c); }
+.char-coin-art { width: 28px; height: 28px; object-fit: contain; }
+/* The record: the rate in gold, then every run as a mark. */
+.hero-rate { color: var(--gold); font: 700 var(--title-md)/1 var(--display); font-variant-numeric: tabular-nums; }
+.char-strip { width: min(480px, 100%); }
+.char-strip > .outcomes { gap: 4px; height: 14px; }
+.char-strip > .outcomes > i { flex: 0 1 8px; }
+
+/* ---- Answers by need: one block per need, worst gap first ---- */
+.need-block { display: flex; flex-direction: column; gap: 4px; padding-top: 32px; border-top: 1px solid var(--line-soft); }
+.need-head { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: start; gap: 4px 12px; margin-bottom: 8px; }
+.need-head > .test-dot { width: 10px; height: 10px; margin-top: 8px; background: var(--t); }
+.need-head > .test-dot > * { display: none; }
+.need-words { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.need-title { font: 700 var(--title-md)/var(--lh-tight) var(--display); }
+.need-q { color: var(--ink-2); font-size: var(--text-md); }
+.need-head > .need-lack { padding-top: 4px; color: var(--ink-3); font-size: var(--text-sm); text-align: right; white-space: nowrap; }
+.need-head > .need-lack b { color: var(--ink); font: 700 var(--title-sm)/1 var(--display); font-variant-numeric: tabular-nums; }
+/* "Your finds" and "Standard answers" sit over the words column of the rows under them. */
+.need-block > h3.label { margin: 12px 0 0 calc(var(--thumb-col) + 24px); }
+.answer-rows { display: flex; flex-direction: column; }
+.need-none { color: var(--ink-3); font-size: var(--text-md); }
+/* Twists: the fights that test more, as tags after a hairline. */
+.detail-sec:has(> .twist-chips) { padding-top: 24px; border-top: 1px solid var(--line-soft); }
+.twist-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---- Side: what your wins kept, the fights that end you, and the walls ---- */
+.kept-grid.is-cards { display: grid; grid-template-columns: repeat(auto-fill, 74px); gap: 16px 12px; }
+.kept-grid.is-relics { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 8px; }
+.kept { display: flex; flex-direction: column; align-items: center; gap: 4px; transition: transform var(--fast) var(--ease); }
+.kept:hover { transform: var(--lift); }
+.kept > .gcard { width: 74px; }
+.kept > .item.is-compact { padding: 0; }
+.kept > .item.is-compact .item-art { width: 46px; height: 46px; filter: var(--art-drop); }
+.kept-n { color: var(--gold); font: 700 var(--text-sm)/1.2 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hard-rows { display: flex; flex-direction: column; }
+.hard-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 64px; padding: 4px 0; border-top: 1px solid var(--line-soft); }
+.hard-row:first-child { border-top: 0; }
+.hard-art { display: flex; justify-content: center; align-items: flex-end; height: 56px; }
+.hard-art[data-n='3'] > .foe-img { max-width: 40%; }
+.hard-name { font: 700 var(--title-xs)/var(--lh-snug) var(--display); transition: color var(--fast); }
+.hard-row:hover .hard-name { color: var(--gold-hover); }
+.hard-n { color: var(--bad-ink); font: 700 var(--text-md)/1 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.char-links { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+
+@media (max-width: 1100px) {
+  .char-heroes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .char-hero { --art-h: 260px; }
+}
+@media (max-width: 720px) {
+  .char-heroes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; padding: 24px 0; }
+  .char-hero { --art-h: 200px; }
+  .char-hero-name { margin-top: 8px; }
+  /* The art stays behind the words, shorter; the hero is no longer stacked over it. */
+  .is-character .hero { min-height: 200px; }
+  .is-character .hero-art { left: calc(-1 * var(--page-x)); right: calc(-1 * var(--page-x)); width: auto; height: 280px; max-width: none; }
+  .hero-art > .char-portrait {
+    opacity: .4; object-position: 70% 20%;
+    -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent); mask-image: linear-gradient(180deg, #000 45%, transparent);
+  }
+  .is-character .detail-title { font-size: var(--title-xl); }
+  /* The coins scroll sideways if the row runs out of room. */
+  .is-character .kicker { flex-wrap: nowrap; max-width: 100%; }
+  /* The padding keeps the open coin's ring inside the scroller, which would clip it. */
+  .char-coins { min-width: 0; overflow-x: auto; scrollbar-width: none; margin: -2px 0; padding: 2px; }
+  .need-block > h3.label { margin-left: 0; }
+  .need-head { grid-template-columns: 10px minmax(0, 1fr); }
+  .need-head > .need-lack { grid-column: 2; padding-top: 0; text-align: left; }
+}
